@@ -22,7 +22,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/omec-project/openapi/v2"
 )
 
 // GetPPDataEntryUeIdParameter struct for GetPPDataEntryUeIdParameter

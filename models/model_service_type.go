@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"slices"
 
-	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/omec-project/openapi/v2"
 )
 
 // ServiceType Possible values are - AF_GUIDANCE_FOR_URSP
