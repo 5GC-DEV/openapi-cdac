@@ -31,7 +31,7 @@ var _ openapi.MappedNullable = &EeMonitoringRevoked{}
 type EeMonitoringRevoked struct {
 	// A map (list of key-value pairs where ReferenceId serves as key) of MonitoringEvents
 	RevokedMonitoringEventList map[string]MonitoringEvent `json:"revokedMonitoringEventList" yaml:"revokedMonitoringEventList"`
-	// String identifying a Gpsi shall contain either an External Id or an MSISDN.  It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid'  shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an  External Identifier.
+	// String identifying a Gpsi shall contain either an External Id or an MSISDN. It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid' shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an External Identifier.
 	RemovedGpsi     *string  `json:"removedGpsi,omitempty" yaml:"removedGpsi,omitempty" validate:"regexp=^(msisdn-[0-9]{5,15}|extid-[^@]+@[^@]+|.+)$"`
 	ExcludeGpsiList []string `json:"excludeGpsiList,omitempty" yaml:"excludeGpsiList,omitempty"`
 }
@@ -140,6 +140,14 @@ func (o *EeMonitoringRevoked) HasExcludeGpsiList() bool {
 // SetExcludeGpsiList gets a reference to the given []string and assigns it to the ExcludeGpsiList field.
 func (o *EeMonitoringRevoked) SetExcludeGpsiList(v []string) {
 	o.ExcludeGpsiList = v
+}
+
+func (o EeMonitoringRevoked) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EeMonitoringRevoked) ToMap() (map[string]any, error) {

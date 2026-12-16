@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &N1N2MessageTransferRspData{}
 // N1N2MessageTransferRspData Data within a N1/N2 message transfer response
 type N1N2MessageTransferRspData struct {
 	Cause N1N2MessageTransferCause `json:"cause" yaml:"cause"`
-	// A string used to indicate the features supported by an API that is used as defined in clause  6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in  hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\",  \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in  table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
+	// A string used to indicate the features supported by an API that is used as defined in clause 6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\", \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
 	SupportedFeatures *string `json:"supportedFeatures,omitempty" yaml:"supportedFeatures,omitempty" validate:"regexp=^[A-Fa-f0-9]*$"`
 }
 
@@ -106,6 +106,14 @@ func (o *N1N2MessageTransferRspData) HasSupportedFeatures() bool {
 // SetSupportedFeatures gets a reference to the given string and assigns it to the SupportedFeatures field.
 func (o *N1N2MessageTransferRspData) SetSupportedFeatures(v string) {
 	o.SupportedFeatures = &v
+}
+
+func (o N1N2MessageTransferRspData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N1N2MessageTransferRspData) ToMap() (map[string]any, error) {

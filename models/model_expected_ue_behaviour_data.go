@@ -43,8 +43,8 @@ type ExpectedUeBehaviourData struct {
 	BatteryIndication *BatteryIndication `json:"batteryIndication,omitempty" yaml:"batteryIndication,omitempty"`
 	// string with format 'date-time' as defined in OpenAPI.
 	ValidityTime    *time.Time `json:"validityTime,omitempty" yaml:"validityTime,omitempty"`
-	ConfidenceLevel *string    `json:"confidenceLevel,omitempty" yaml:"confidenceLevel,omitempty" validate:"regexp=^[0]\\\\.[0-9]{2}$|^1\\\\.00$"`
-	AccuracyLevel   *string    `json:"accuracyLevel,omitempty" yaml:"accuracyLevel,omitempty" validate:"regexp=^[0]\\\\.[0-9]{2}$|^1\\\\.00$"`
+	ConfidenceLevel *string    `json:"confidenceLevel,omitempty" yaml:"confidenceLevel,omitempty" validate:"regexp=^[0]\\.[0-9]{2}$|^1\\.00$"`
+	AccuracyLevel   *string    `json:"accuracyLevel,omitempty" yaml:"accuracyLevel,omitempty" validate:"regexp=^[0]\\.[0-9]{2}$|^1\\.00$"`
 }
 
 // NewExpectedUeBehaviourData instantiates a new ExpectedUeBehaviourData object
@@ -414,6 +414,14 @@ func (o *ExpectedUeBehaviourData) HasAccuracyLevel() bool {
 // SetAccuracyLevel gets a reference to the given string and assigns it to the AccuracyLevel field.
 func (o *ExpectedUeBehaviourData) SetAccuracyLevel(v string) {
 	o.AccuracyLevel = &v
+}
+
+func (o ExpectedUeBehaviourData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ExpectedUeBehaviourData) ToMap() (map[string]any, error) {

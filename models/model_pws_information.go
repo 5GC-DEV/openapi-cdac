@@ -38,7 +38,7 @@ type PwsInformation struct {
 	SendRanResponse *bool             `json:"sendRanResponse,omitempty" yaml:"sendRanResponse,omitempty"`
 	// Represents the OMC Identifier
 	OmcId *string `json:"omcId,omitempty" yaml:"omcId,omitempty"`
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	NfId *string `json:"nfId,omitempty" yaml:"nfId,omitempty"`
 }
 
@@ -264,6 +264,14 @@ func (o *PwsInformation) HasNfId() bool {
 // SetNfId gets a reference to the given string and assigns it to the NfId field.
 func (o *PwsInformation) SetNfId(v string) {
 	o.NfId = &v
+}
+
+func (o PwsInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PwsInformation) ToMap() (map[string]any, error) {

@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &AmfInfoUdm{}
 
 // AmfInfoUdm struct for AmfInfoUdm
 type AmfInfoUdm struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	AmfInstanceId string      `json:"amfInstanceId" yaml:"amfInstanceId"`
 	Guami         Guami       `json:"guami" yaml:"guami"`
 	AccessType    *AccessType `json:"accessType,omitempty" yaml:"accessType,omitempty"`
@@ -132,6 +132,14 @@ func (o *AmfInfoUdm) HasAccessType() bool {
 // SetAccessType gets a reference to the given AccessType and assigns it to the AccessType field.
 func (o *AmfInfoUdm) SetAccessType(v AccessType) {
 	o.AccessType = &v
+}
+
+func (o AmfInfoUdm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AmfInfoUdm) ToMap() (map[string]any, error) {

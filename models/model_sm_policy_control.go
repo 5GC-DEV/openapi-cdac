@@ -27,7 +27,7 @@ import (
 // checks if the SmPolicyControl type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &SmPolicyControl{}
 
-// SmPolicyControl Contains the parameters used to request the SM policies and the SM policies authorized by  the PCF.
+// SmPolicyControl Contains the parameters used to request the SM policies and the SM policies authorized by the PCF.
 type SmPolicyControl struct {
 	Context SmPolicyContextData `json:"context" yaml:"context"`
 	Policy  SmPolicyDecision    `json:"policy" yaml:"policy"`
@@ -98,6 +98,14 @@ func (o *SmPolicyControl) GetPolicyOk() (*SmPolicyDecision, bool) {
 // SetPolicy sets field value
 func (o *SmPolicyControl) SetPolicy(v SmPolicyDecision) {
 	o.Policy = v
+}
+
+func (o SmPolicyControl) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmPolicyControl) ToMap() (map[string]any, error) {

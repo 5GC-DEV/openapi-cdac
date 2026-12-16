@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &ExceptionInfo{}
 
 // ExceptionInfo Represents the exceptions information provided by the AF.
 type ExceptionInfo struct {
-	IpTrafficFilter  *FlowInfo
-	EthTrafficFilter *EthFlowDescription
-	Exceps           []Exception
+	IpTrafficFilter  *FlowInfo           `json:"ipTrafficFilter,omitempty" yaml:"ipTrafficFilter,omitempty"`
+	EthTrafficFilter *EthFlowDescription `json:"ethTrafficFilter,omitempty" yaml:"ethTrafficFilter,omitempty"`
+	Exceps           []Exception         `json:"exceps" yaml:"exceps"`
 }
 
 // NewExceptionInfo instantiates a new ExceptionInfo object
@@ -137,6 +137,14 @@ func (o *ExceptionInfo) GetExcepsOk() ([]Exception, bool) {
 // SetExceps sets field value
 func (o *ExceptionInfo) SetExceps(v []Exception) {
 	o.Exceps = v
+}
+
+func (o ExceptionInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ExceptionInfo) ToMap() (map[string]any, error) {

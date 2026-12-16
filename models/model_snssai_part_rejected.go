@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &SnssaiPartRejected{}
 
 // SnssaiPartRejected Represents the list of the S-NSSAI(s) rejected partially in the RA.
 type SnssaiPartRejected struct {
-	Snssai          Snssai
-	AllowedTaiList  []Tai
-	RejectedTaiList []Tai
+	Snssai          Snssai `json:"snssai" yaml:"snssai"`
+	AllowedTaiList  []Tai  `json:"allowedTaiList,omitempty" yaml:"allowedTaiList,omitempty"`
+	RejectedTaiList []Tai  `json:"rejectedTaiList,omitempty" yaml:"rejectedTaiList,omitempty"`
 }
 
 // NewSnssaiPartRejected instantiates a new SnssaiPartRejected object
@@ -137,6 +137,14 @@ func (o *SnssaiPartRejected) HasRejectedTaiList() bool {
 // SetRejectedTaiList gets a reference to the given []Tai and assigns it to the RejectedTaiList field.
 func (o *SnssaiPartRejected) SetRejectedTaiList(v []Tai) {
 	o.RejectedTaiList = v
+}
+
+func (o SnssaiPartRejected) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SnssaiPartRejected) ToMap() (map[string]any, error) {

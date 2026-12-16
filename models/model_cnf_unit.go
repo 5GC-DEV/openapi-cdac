@@ -27,7 +27,7 @@ import (
 // checks if the CnfUnit type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &CnfUnit{}
 
-// CnfUnit During the processing of cnfUnits attribute, all the members in the array shall be  interpreted as logically concatenated with logical \"AND\".
+// CnfUnit During the processing of cnfUnits attribute, all the members in the array shall be interpreted as logically concatenated with logical \"AND\".
 type CnfUnit struct {
 	CnfUnit []Atom `json:"cnfUnit" yaml:"cnfUnit"`
 }
@@ -72,6 +72,14 @@ func (o *CnfUnit) GetCnfUnitOk() ([]Atom, bool) {
 // SetCnfUnit sets field value
 func (o *CnfUnit) SetCnfUnit(v []Atom) {
 	o.CnfUnit = v
+}
+
+func (o CnfUnit) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o CnfUnit) ToMap() (map[string]any, error) {

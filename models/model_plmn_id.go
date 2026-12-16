@@ -30,9 +30,9 @@ var _ openapi.MappedNullable = &PlmnId{}
 // PlmnId When PlmnId needs to be converted to string (e.g. when used in maps as key), the string shall be composed of three digits \"mcc\" followed by \"-\" and two or three digits \"mnc\".
 type PlmnId struct {
 	// Mobile Country Code part of the PLMN, comprising 3 digits, as defined in clause 9.3.3.5 of 3GPP TS 38.413.
-	Mcc string `json:"mcc" yaml:"mcc" validate:"regexp=^\\\\d{3}$"`
+	Mcc string `json:"mcc" yaml:"mcc" validate:"regexp=^\\d{3}$"`
 	// Mobile Network Code part of the PLMN, comprising 2 or 3 digits, as defined in clause 9.3.3.5 of 3GPP TS 38.413.
-	Mnc string `json:"mnc" yaml:"mnc" validate:"regexp=^\\\\d{2,3}$"`
+	Mnc string `json:"mnc" yaml:"mnc" validate:"regexp=^\\d{2,3}$"`
 }
 
 // NewPlmnId instantiates a new PlmnId object
@@ -100,6 +100,14 @@ func (o *PlmnId) GetMncOk() (*string, bool) {
 // SetMnc sets field value
 func (o *PlmnId) SetMnc(v string) {
 	o.Mnc = v
+}
+
+func (o PlmnId) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PlmnId) ToMap() (map[string]any, error) {

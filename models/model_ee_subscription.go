@@ -40,9 +40,9 @@ type EeSubscription struct {
 	ContextInfo       *ContextInfo `json:"contextInfo,omitempty" yaml:"contextInfo,omitempty"`
 	EpcAppliedInd     *bool        `json:"epcAppliedInd,omitempty" yaml:"epcAppliedInd,omitempty"`
 	// Fully Qualified Domain Name
-	ScefDiamHost *string `json:"scefDiamHost,omitempty" yaml:"scefDiamHost,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	ScefDiamHost *string `json:"scefDiamHost,omitempty" yaml:"scefDiamHost,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	// Fully Qualified Domain Name
-	ScefDiamRealm       *string `json:"scefDiamRealm,omitempty" yaml:"scefDiamRealm,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	ScefDiamRealm       *string `json:"scefDiamRealm,omitempty" yaml:"scefDiamRealm,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	NotifyCorrelationId *string `json:"notifyCorrelationId,omitempty" yaml:"notifyCorrelationId,omitempty"`
 	// String providing an URI formatted according to RFC 3986.
 	SecondCallbackRef *string `json:"secondCallbackRef,omitempty" yaml:"secondCallbackRef,omitempty"`
@@ -576,6 +576,14 @@ func (o *EeSubscription) HasUdrRestartInd() bool {
 // SetUdrRestartInd gets a reference to the given bool and assigns it to the UdrRestartInd field.
 func (o *EeSubscription) SetUdrRestartInd(v bool) {
 	o.UdrRestartInd = &v
+}
+
+func (o EeSubscription) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EeSubscription) ToMap() (map[string]any, error) {

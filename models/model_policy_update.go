@@ -35,18 +35,18 @@ type PolicyUpdate struct {
 	Triggers      []RequestTrigger                `json:"triggers,omitempty" yaml:"triggers,omitempty"`
 	ServAreaRes   *ServiceAreaRestriction         `json:"servAreaRes,omitempty" yaml:"servAreaRes,omitempty"`
 	WlServAreaRes *WirelineServiceAreaRestriction `json:"wlServAreaRes,omitempty" yaml:"wlServAreaRes,omitempty"`
-	// Unsigned integer representing the \"Subscriber Profile ID for RAT/Frequency Priority\"  as specified in 3GPP TS 36.413.
+	// Unsigned integer representing the \"Subscriber Profile ID for RAT/Frequency Priority\" as specified in 3GPP TS 36.413.
 	Rfsp *int32 `json:"rfsp,omitempty" yaml:"rfsp,omitempty"`
 	// indicating a time in seconds.
 	RfspValTime *int32 `json:"rfspValTime,omitempty" yaml:"rfspValTime,omitempty"`
-	// Unsigned integer representing the \"Subscriber Profile ID for RAT/Frequency Priority\"  as specified in 3GPP TS 36.413.
+	// Unsigned integer representing the \"Subscriber Profile ID for RAT/Frequency Priority\" as specified in 3GPP TS 36.413.
 	TargetRfsp *int32                   `json:"targetRfsp,omitempty" yaml:"targetRfsp,omitempty"`
 	SmfSelInfo NullableSmfSelectionData `json:"smfSelInfo" yaml:"smfSelInfo,omitempty"`
 	UeAmbr     *Ambr                    `json:"ueAmbr,omitempty" yaml:"ueAmbr,omitempty"`
 	// One or more UE-Slice-MBR(s) for S-NSSAI(s) of serving PLMN the allowed NSSAI as part of the AMF Access and Mobility Policy as determined by the PCF.
 	UeSliceMbrs []UeSliceMbr `json:"ueSliceMbrs,omitempty" yaml:"ueSliceMbrs,omitempty"`
 	// Contains the presence reporting area(s) for which reporting was requested. The praId attribute within the PresenceInfo data type is the key of the map.
-	Pras           map[string]PresenceInfoRm       `json:"pras,omitempty" yaml:"pras,omitempty"`
+	Pras           map[string]*PresenceInfoRm      `json:"pras,omitempty" yaml:"pras,omitempty"`
 	PcfUeInfo      NullablePcfUeCallbackInfo       `json:"pcfUeInfo" yaml:"pcfUeInfo,omitempty"`
 	MatchPdus      []PduSessionInfo                `json:"matchPdus,omitempty" yaml:"matchPdus,omitempty"`
 	AsTimeDisParam NullableAsTimeDistributionParam `json:"asTimeDisParam" yaml:"asTimeDisParam,omitempty"`
@@ -54,7 +54,7 @@ type PolicyUpdate struct {
 	SnssaiReplInfos map[string]SnssaiReplaceInfo `json:"snssaiReplInfos,omitempty" yaml:"snssaiReplInfos,omitempty"`
 	// Represents the updated network slice usage control information. The key of the map shall be set to the on-demand S-NSSAI (within the \"snssai\" attribute of the corresponding map entry encoded using the SliceUsgCtrlInfo data structure) to which the network slice usage control information is related.
 	SliceUsgCtrlInfoSets *map[string]SliceUsgCtrlInfo `json:"sliceUsgCtrlInfoSets,omitempty" yaml:"sliceUsgCtrlInfoSets,omitempty"`
-	// A string used to indicate the features supported by an API that is used as defined in clause  6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in  hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\",  \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in  table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
+	// A string used to indicate the features supported by an API that is used as defined in clause 6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\", \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
 	SuppFeat *string `json:"suppFeat,omitempty" yaml:"suppFeat,omitempty" validate:"regexp=^[A-Fa-f0-9]*$"`
 }
 
@@ -401,9 +401,9 @@ func (o *PolicyUpdate) SetUeSliceMbrs(v []UeSliceMbr) {
 }
 
 // GetPras returns the Pras field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PolicyUpdate) GetPras() map[string]PresenceInfoRm {
+func (o *PolicyUpdate) GetPras() map[string]*PresenceInfoRm {
 	if o == nil {
-		var ret map[string]PresenceInfoRm
+		var ret map[string]*PresenceInfoRm
 		return ret
 	}
 	return o.Pras
@@ -412,7 +412,7 @@ func (o *PolicyUpdate) GetPras() map[string]PresenceInfoRm {
 // GetPrasOk returns a tuple with the Pras field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PolicyUpdate) GetPrasOk() (*map[string]PresenceInfoRm, bool) {
+func (o *PolicyUpdate) GetPrasOk() (*map[string]*PresenceInfoRm, bool) {
 	if o == nil || openapi.IsNil(o.Pras) {
 		return nil, false
 	}
@@ -428,8 +428,8 @@ func (o *PolicyUpdate) HasPras() bool {
 	return false
 }
 
-// SetPras gets a reference to the given map[string]PresenceInfoRm and assigns it to the Pras field.
-func (o *PolicyUpdate) SetPras(v map[string]PresenceInfoRm) {
+// SetPras gets a reference to the given map[string]*PresenceInfoRm and assigns it to the Pras field.
+func (o *PolicyUpdate) SetPras(v map[string]*PresenceInfoRm) {
 	o.Pras = v
 }
 
@@ -647,6 +647,14 @@ func (o *PolicyUpdate) HasSuppFeat() bool {
 // SetSuppFeat gets a reference to the given string and assigns it to the SuppFeat field.
 func (o *PolicyUpdate) SetSuppFeat(v string) {
 	o.SuppFeat = &v
+}
+
+func (o PolicyUpdate) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PolicyUpdate) ToMap() (map[string]any, error) {

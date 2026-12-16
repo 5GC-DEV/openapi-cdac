@@ -30,10 +30,10 @@ var _ openapi.MappedNullable = &TopApplication{}
 // TopApplication Top application that contributes the most to the traffic.
 type TopApplication struct {
 	// String providing an application identifier.
-	AppId           *string
-	IpTrafficFilter *FlowInfo
+	AppId           *string   `json:"appId,omitempty" yaml:"appId,omitempty"`
+	IpTrafficFilter *FlowInfo `json:"ipTrafficFilter,omitempty" yaml:"ipTrafficFilter,omitempty"`
 	// Unsigned integer indicating Sampling Ratio (see clauses 4.15.1 of 3GPP TS 23.502), expressed in percent.
-	Ratio *int32
+	Ratio *int32 `json:"ratio,omitempty" yaml:"ratio,omitempty"`
 }
 
 // NewTopApplication instantiates a new TopApplication object
@@ -147,6 +147,14 @@ func (o *TopApplication) HasRatio() bool {
 // SetRatio gets a reference to the given int32 and assigns it to the Ratio field.
 func (o *TopApplication) SetRatio(v int32) {
 	o.Ratio = &v
+}
+
+func (o TopApplication) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TopApplication) ToMap() (map[string]any, error) {

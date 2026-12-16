@@ -30,9 +30,9 @@ var _ openapi.MappedNullable = &AccNetChargingAddress{}
 // AccNetChargingAddress Describes the network entity within the access network performing charging
 type AccNetChargingAddress struct {
 	// String identifying a IPv4 address formatted in the 'dotted decimal' notation as defined in RFC 1166.
-	AnChargIpv4Addr *string
+	AnChargIpv4Addr *string `json:"anChargIpv4Addr,omitempty" yaml:"anChargIpv4Addr,omitempty" validate:"regexp=^(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])$"`
 	// String identifying an IPv6 address formatted according to clause 4 of RFC5952. The mixed IPv4 IPv6 notation according to clause 5 of RFC5952 shall not be used.
-	AnChargIpv6Addr *string
+	AnChargIpv6Addr *string `json:"anChargIpv6Addr,omitempty" yaml:"anChargIpv6Addr,omitempty" validate:"regexp=^((((:|(0?|([1-9a-f][0-9a-f]{0,3}))):)((0?|([1-9a-f][0-9a-f]{0,3})):){0,6}(:|(0?|([1-9a-f][0-9a-f]{0,3}))))|((([^:]+:){7}([^:]+))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)))$"`
 }
 
 // NewAccNetChargingAddress instantiates a new AccNetChargingAddress object
@@ -114,6 +114,14 @@ func (o *AccNetChargingAddress) HasAnChargIpv6Addr() bool {
 // SetAnChargIpv6Addr gets a reference to the given string and assigns it to the AnChargIpv6Addr field.
 func (o *AccNetChargingAddress) SetAnChargIpv6Addr(v string) {
 	o.AnChargIpv6Addr = &v
+}
+
+func (o AccNetChargingAddress) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AccNetChargingAddress) ToMap() (map[string]any, error) {

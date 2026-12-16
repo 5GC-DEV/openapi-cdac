@@ -32,11 +32,11 @@ type PcscfInfo struct {
 	AccessType []AccessType `json:"accessType,omitempty" yaml:"accessType,omitempty"`
 	DnnList    []string     `json:"dnnList,omitempty" yaml:"dnnList,omitempty"`
 	// Fully Qualified Domain Name
-	GmFqdn          *string  `json:"gmFqdn,omitempty" yaml:"gmFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	GmFqdn          *string  `json:"gmFqdn,omitempty" yaml:"gmFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	GmIpv4Addresses []string `json:"gmIpv4Addresses,omitempty" yaml:"gmIpv4Addresses,omitempty"`
 	GmIpv6Addresses []string `json:"gmIpv6Addresses,omitempty" yaml:"gmIpv6Addresses,omitempty"`
 	// Fully Qualified Domain Name
-	MwFqdn                  *string            `json:"mwFqdn,omitempty" yaml:"mwFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	MwFqdn                  *string            `json:"mwFqdn,omitempty" yaml:"mwFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	MwIpv4Addresses         []string           `json:"mwIpv4Addresses,omitempty" yaml:"mwIpv4Addresses,omitempty"`
 	MwIpv6Addresses         []string           `json:"mwIpv6Addresses,omitempty" yaml:"mwIpv6Addresses,omitempty"`
 	ServedIpv4AddressRanges []Ipv4AddressRange `json:"servedIpv4AddressRanges,omitempty" yaml:"servedIpv4AddressRanges,omitempty"`
@@ -378,6 +378,14 @@ func (o *PcscfInfo) HasServedIpv6PrefixRanges() bool {
 // SetServedIpv6PrefixRanges gets a reference to the given []Ipv6PrefixRange and assigns it to the ServedIpv6PrefixRanges field.
 func (o *PcscfInfo) SetServedIpv6PrefixRanges(v []Ipv6PrefixRange) {
 	o.ServedIpv6PrefixRanges = v
+}
+
+func (o PcscfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PcscfInfo) ToMap() (map[string]any, error) {

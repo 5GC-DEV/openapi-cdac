@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &NiddInformation{}
 // NiddInformation struct for NiddInformation
 type NiddInformation struct {
 	AfId string `json:"afId" yaml:"afId"`
-	// String identifying a Gpsi shall contain either an External Id or an MSISDN.  It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid'  shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an  External Identifier.
+	// String identifying a Gpsi shall contain either an External Id or an MSISDN. It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid' shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an External Identifier.
 	Gpsi *string `json:"gpsi,omitempty" yaml:"gpsi,omitempty" validate:"regexp=^(msisdn-[0-9]{5,15}|extid-[^@]+@[^@]+|.+)$"`
 	// String identifying External Group Identifier that identifies a group made up of one or more  subscriptions associated to a group of IMSIs, as specified in clause 19.7.3 of 3GPP TS 23.003.
 	ExtGroupId *string `json:"extGroupId,omitempty" yaml:"extGroupId,omitempty" validate:"regexp=^extgroupid-[^@]+@[^@]+$"`
@@ -140,6 +140,14 @@ func (o *NiddInformation) HasExtGroupId() bool {
 // SetExtGroupId gets a reference to the given string and assigns it to the ExtGroupId field.
 func (o *NiddInformation) SetExtGroupId(v string) {
 	o.ExtGroupId = &v
+}
+
+func (o NiddInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NiddInformation) ToMap() (map[string]any, error) {

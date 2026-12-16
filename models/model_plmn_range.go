@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &PlmnRange{}
 
 // PlmnRange Range of PLMN IDs
 type PlmnRange struct {
-	Start   *string
-	End     *string
-	Pattern *string
+	Start   *string `json:"start,omitempty" yaml:"start,omitempty" validate:"regexp=^[0-9]{3}[0-9]{2,3}$"`
+	End     *string `json:"end,omitempty" yaml:"end,omitempty" validate:"regexp=^[0-9]{3}[0-9]{2,3}$"`
+	Pattern *string `json:"pattern,omitempty" yaml:"pattern,omitempty"`
 }
 
 // NewPlmnRange instantiates a new PlmnRange object
@@ -145,6 +145,14 @@ func (o *PlmnRange) HasPattern() bool {
 // SetPattern gets a reference to the given string and assigns it to the Pattern field.
 func (o *PlmnRange) SetPattern(v string) {
 	o.Pattern = &v
+}
+
+func (o PlmnRange) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PlmnRange) ToMap() (map[string]any, error) {

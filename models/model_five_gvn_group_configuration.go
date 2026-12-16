@@ -38,7 +38,7 @@ type FiveGVnGroupConfiguration struct {
 	InternalGroupIdentifier *string `json:"internalGroupIdentifier,omitempty" yaml:"internalGroupIdentifier,omitempty" validate:"regexp=^[A-Fa-f0-9]{8}-[0-9]{3}-[0-9]{2,3}-([A-Fa-f0-9][A-Fa-f0-9]){1,10}$"`
 	// String uniquely identifying MTC provider information.
 	MtcProviderInformation *string `json:"mtcProviderInformation,omitempty" yaml:"mtcProviderInformation,omitempty"`
-	// Contains the list of 5G VN Group members, each member is identified by GPSI. A map (list of key-value pairs where Gpsi serves as key) of GpsiInfo.  The value in each entries of the map shall be an empty JSON object.
+	// Contains the list of 5G VN Group members, each member is identified by GPSI. A map (list of key-value pairs where Gpsi serves as key) of GpsiInfo. The value in each entries of the map shall be an empty JSON object.
 	MembersData map[string]map[string]any `json:"membersData,omitempty" yaml:"membersData,omitempty"`
 }
 
@@ -281,6 +281,14 @@ func (o *FiveGVnGroupConfiguration) HasMembersData() bool {
 // SetMembersData gets a reference to the given map[string]map[string]any and assigns it to the MembersData field.
 func (o *FiveGVnGroupConfiguration) SetMembersData(v map[string]map[string]any) {
 	o.MembersData = v
+}
+
+func (o FiveGVnGroupConfiguration) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o FiveGVnGroupConfiguration) ToMap() (map[string]any, error) {

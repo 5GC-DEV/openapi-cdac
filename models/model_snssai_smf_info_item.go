@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &SnssaiSmfInfoItem{}
 
 // SnssaiSmfInfoItem Set of parameters supported by SMF for a given S-NSSAI
 type SnssaiSmfInfoItem struct {
-	SNssai           Snssai
-	DnnSmfInfoList   []DnnSmfInfoItem
-	DnnSmfInfoListId *int32
+	SNssai           Snssai           `json:"sNssai" yaml:"sNssai"`
+	DnnSmfInfoList   []DnnSmfInfoItem `json:"dnnSmfInfoList,omitempty" yaml:"dnnSmfInfoList,omitempty"`
+	DnnSmfInfoListId *int32           `json:"dnnSmfInfoListId,omitempty" yaml:"dnnSmfInfoListId,omitempty"`
 }
 
 // NewSnssaiSmfInfoItem instantiates a new SnssaiSmfInfoItem object
@@ -137,6 +137,14 @@ func (o *SnssaiSmfInfoItem) HasDnnSmfInfoListId() bool {
 // SetDnnSmfInfoListId gets a reference to the given int32 and assigns it to the DnnSmfInfoListId field.
 func (o *SnssaiSmfInfoItem) SetDnnSmfInfoListId(v int32) {
 	o.DnnSmfInfoListId = &v
+}
+
+func (o SnssaiSmfInfoItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SnssaiSmfInfoItem) ToMap() (map[string]any, error) {

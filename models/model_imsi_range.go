@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &ImsiRange{}
 
 // ImsiRange A range of IMSIs (subscriber identities), either based on a numeric range, or based on regular-expression matching
 type ImsiRange struct {
-	Start   *string
-	End     *string
-	Pattern *string
+	Start   *string `json:"start,omitempty" yaml:"start,omitempty" validate:"regexp=^[0-9]+$"`
+	End     *string `json:"end,omitempty" yaml:"end,omitempty" validate:"regexp=^[0-9]+$"`
+	Pattern *string `json:"pattern,omitempty" yaml:"pattern,omitempty"`
 }
 
 // NewImsiRange instantiates a new ImsiRange object
@@ -145,6 +145,14 @@ func (o *ImsiRange) HasPattern() bool {
 // SetPattern gets a reference to the given string and assigns it to the Pattern field.
 func (o *ImsiRange) SetPattern(v string) {
 	o.Pattern = &v
+}
+
+func (o ImsiRange) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ImsiRange) ToMap() (map[string]any, error) {

@@ -32,9 +32,9 @@ type N4Information struct {
 	N4MessageType    N4MessageType    `json:"n4MessageType" yaml:"n4MessageType"`
 	N4MessagePayload RefToBinaryData  `json:"n4MessagePayload" yaml:"n4MessagePayload"`
 	N4DnaiInfo       *DnaiInformation `json:"n4DnaiInfo,omitempty" yaml:"n4DnaiInfo,omitempty"`
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	PsaUpfId *string `json:"psaUpfId,omitempty" yaml:"psaUpfId,omitempty"`
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	UlClBpId      *string `json:"ulClBpId,omitempty" yaml:"ulClBpId,omitempty"`
 	N9UlPdrIdList []int32 `json:"n9UlPdrIdList,omitempty" yaml:"n9UlPdrIdList,omitempty"`
 }
@@ -232,6 +232,14 @@ func (o *N4Information) HasN9UlPdrIdList() bool {
 // SetN9UlPdrIdList gets a reference to the given []int32 and assigns it to the N9UlPdrIdList field.
 func (o *N4Information) SetN9UlPdrIdList(v []int32) {
 	o.N9UlPdrIdList = v
+}
+
+func (o N4Information) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N4Information) ToMap() (map[string]any, error) {

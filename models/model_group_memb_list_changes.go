@@ -29,8 +29,8 @@ var _ openapi.MappedNullable = &GroupMembListChanges{}
 
 // GroupMembListChanges Represents information on the change(s) to a group's members list.
 type GroupMembListChanges struct {
-	AddedUEs   []string
-	RemovedUEs []string
+	AddedUEs   []string `json:"addedUEs,omitempty" yaml:"addedUEs,omitempty"`
+	RemovedUEs []string `json:"removedUEs,omitempty" yaml:"removedUEs,omitempty"`
 }
 
 // NewGroupMembListChanges instantiates a new GroupMembListChanges object
@@ -112,6 +112,14 @@ func (o *GroupMembListChanges) HasRemovedUEs() bool {
 // SetRemovedUEs gets a reference to the given []string and assigns it to the RemovedUEs field.
 func (o *GroupMembListChanges) SetRemovedUEs(v []string) {
 	o.RemovedUEs = v
+}
+
+func (o GroupMembListChanges) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o GroupMembListChanges) ToMap() (map[string]any, error) {

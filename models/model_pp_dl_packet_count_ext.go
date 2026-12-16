@@ -33,7 +33,7 @@ type PpDlPacketCountExt struct {
 	AfInstanceId string `json:"afInstanceId" yaml:"afInstanceId"`
 	// Integer where the allowed values correspond to the value range of an unsigned 64-bit integer.
 	ReferenceId int32 `json:"referenceId" yaml:"referenceId"`
-	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003;  it shall contain either a DNN Network Identifier, or a full DNN with both the Network  Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots  (e.g. \"Label1.Label2.Label3\").
+	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003; it shall contain either a DNN Network Identifier, or a full DNN with both the Network Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots (e.g. \"Label1.Label2.Label3\").
 	Dnn         *string `json:"dnn,omitempty" yaml:"dnn,omitempty"`
 	SingleNssai *Snssai `json:"singleNssai,omitempty" yaml:"singleNssai,omitempty"`
 	// string with format 'date-time' as defined in OpenAPI.
@@ -235,6 +235,14 @@ func (o *PpDlPacketCountExt) HasMtcProviderInformation() bool {
 // SetMtcProviderInformation gets a reference to the given string and assigns it to the MtcProviderInformation field.
 func (o *PpDlPacketCountExt) SetMtcProviderInformation(v string) {
 	o.MtcProviderInformation = &v
+}
+
+func (o PpDlPacketCountExt) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PpDlPacketCountExt) ToMap() (map[string]any, error) {

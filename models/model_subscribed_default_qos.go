@@ -32,7 +32,7 @@ type SubscribedDefaultQos struct {
 	// Unsigned integer representing a 5G QoS Identifier (see clause 5.7.2.1 of 3GPP TS 23.501, within the range 0 to 255.
 	Var5qi int32 `json:"5qi" yaml:"5qi"`
 	Arp    Arp   `json:"arp" yaml:"arp"`
-	// Unsigned integer indicating the 5QI Priority Level (see clauses 5.7.3.3 and 5.7.4 of 3GPP TS 23.501, within the range 1 to 127.Values are ordered in decreasing order of priority,  i.e. with 1 as the highest priority and 127 as the lowest priority.
+	// Unsigned integer indicating the 5QI Priority Level (see clauses 5.7.3.3 and 5.7.4 of 3GPP TS 23.501, within the range 1 to 127.Values are ordered in decreasing order of priority, i.e. with 1 as the highest priority and 127 as the lowest priority.
 	PriorityLevel *int32 `json:"priorityLevel,omitempty" yaml:"priorityLevel,omitempty"`
 }
 
@@ -133,6 +133,14 @@ func (o *SubscribedDefaultQos) HasPriorityLevel() bool {
 // SetPriorityLevel gets a reference to the given int32 and assigns it to the PriorityLevel field.
 func (o *SubscribedDefaultQos) SetPriorityLevel(v int32) {
 	o.PriorityLevel = &v
+}
+
+func (o SubscribedDefaultQos) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SubscribedDefaultQos) ToMap() (map[string]any, error) {

@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &NonUeN2InfoSubscriptionCreatedData{}
 // NonUeN2InfoSubscriptionCreatedData Data for the created subscription for non-UE specific N2 information notification
 type NonUeN2InfoSubscriptionCreatedData struct {
 	N2NotifySubscriptionId string `json:"n2NotifySubscriptionId" yaml:"n2NotifySubscriptionId"`
-	// A string used to indicate the features supported by an API that is used as defined in clause  6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in  hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\",  \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in  table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
+	// A string used to indicate the features supported by an API that is used as defined in clause 6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\", \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
 	SupportedFeatures  *string             `json:"supportedFeatures,omitempty" yaml:"supportedFeatures,omitempty" validate:"regexp=^[A-Fa-f0-9]*$"`
 	N2InformationClass *N2InformationClass `json:"n2InformationClass,omitempty" yaml:"n2InformationClass,omitempty"`
 }
@@ -139,6 +139,14 @@ func (o *NonUeN2InfoSubscriptionCreatedData) HasN2InformationClass() bool {
 // SetN2InformationClass gets a reference to the given N2InformationClass and assigns it to the N2InformationClass field.
 func (o *NonUeN2InfoSubscriptionCreatedData) SetN2InformationClass(v N2InformationClass) {
 	o.N2InformationClass = &v
+}
+
+func (o NonUeN2InfoSubscriptionCreatedData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NonUeN2InfoSubscriptionCreatedData) ToMap() (map[string]any, error) {

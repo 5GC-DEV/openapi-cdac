@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &UlclBpInformation{}
 
 // UlclBpInformation UL CL or BP Information
 type UlclBpInformation struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	UlclBpUpfId *string `json:"ulclBpUpfId,omitempty" yaml:"ulclBpUpfId,omitempty"`
 }
 
@@ -80,6 +80,14 @@ func (o *UlclBpInformation) HasUlclBpUpfId() bool {
 // SetUlclBpUpfId gets a reference to the given string and assigns it to the UlclBpUpfId field.
 func (o *UlclBpInformation) SetUlclBpUpfId(v string) {
 	o.UlclBpUpfId = &v
+}
+
+func (o UlclBpInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UlclBpInformation) ToMap() (map[string]any, error) {

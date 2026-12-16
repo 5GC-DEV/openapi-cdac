@@ -29,10 +29,10 @@ var _ openapi.MappedNullable = &UpLocRepAddrAfRm{}
 
 // UpLocRepAddrAfRm Represents the user plane addressing information.
 type UpLocRepAddrAfRm struct {
-	Ipv4Addrs []string
-	Ipv6Addrs []string
+	Ipv4Addrs []string `json:"ipv4Addrs,omitempty" yaml:"ipv4Addrs,omitempty"`
+	Ipv6Addrs []string `json:"ipv6Addrs,omitempty" yaml:"ipv6Addrs,omitempty"`
 	// Fully Qualified Domain Name
-	Fqdn *string
+	Fqdn *string `json:"fqdn,omitempty" yaml:"fqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 }
 
 // NewUpLocRepAddrAfRm instantiates a new UpLocRepAddrAfRm object
@@ -146,6 +146,14 @@ func (o *UpLocRepAddrAfRm) HasFqdn() bool {
 // SetFqdn gets a reference to the given string and assigns it to the Fqdn field.
 func (o *UpLocRepAddrAfRm) SetFqdn(v string) {
 	o.Fqdn = &v
+}
+
+func (o UpLocRepAddrAfRm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UpLocRepAddrAfRm) ToMap() (map[string]any, error) {

@@ -30,15 +30,15 @@ var _ openapi.MappedNullable = &TrafficInformation{}
 // TrafficInformation Traffic information including UL/DL data rate and/or Traffic volume.
 type TrafficInformation struct {
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	UplinkRate *string
+	UplinkRate *string `json:"uplinkRate,omitempty" yaml:"uplinkRate,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	DownlinkRate *string
+	DownlinkRate *string `json:"downlinkRate,omitempty" yaml:"downlinkRate,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// Unsigned integer identifying a volume in units of bytes.
-	UplinkVolume *int64
+	UplinkVolume *int64 `json:"uplinkVolume,omitempty" yaml:"uplinkVolume,omitempty"`
 	// Unsigned integer identifying a volume in units of bytes.
-	DownlinkVolume *int64
+	DownlinkVolume *int64 `json:"downlinkVolume,omitempty" yaml:"downlinkVolume,omitempty"`
 	// Unsigned integer identifying a volume in units of bytes.
-	TotalVolume *int64
+	TotalVolume *int64 `json:"totalVolume,omitempty" yaml:"totalVolume,omitempty"`
 }
 
 // NewTrafficInformation instantiates a new TrafficInformation object
@@ -216,6 +216,14 @@ func (o *TrafficInformation) HasTotalVolume() bool {
 // SetTotalVolume gets a reference to the given int64 and assigns it to the TotalVolume field.
 func (o *TrafficInformation) SetTotalVolume(v int64) {
 	o.TotalVolume = &v
+}
+
+func (o TrafficInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TrafficInformation) ToMap() (map[string]any, error) {

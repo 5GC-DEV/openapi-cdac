@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &HssSubscriptionItem{}
 
 // HssSubscriptionItem Contains info about a single HSS event subscription
 type HssSubscriptionItem struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	HssInstanceId string `json:"hssInstanceId" yaml:"hssInstanceId"`
 	// String providing an URI formatted according to RFC 3986.
 	SubscriptionId string       `json:"subscriptionId" yaml:"subscriptionId"`
@@ -133,6 +133,14 @@ func (o *HssSubscriptionItem) HasContextInfo() bool {
 // SetContextInfo gets a reference to the given ContextInfo and assigns it to the ContextInfo field.
 func (o *HssSubscriptionItem) SetContextInfo(v ContextInfo) {
 	o.ContextInfo = &v
+}
+
+func (o HssSubscriptionItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o HssSubscriptionItem) ToMap() (map[string]any, error) {

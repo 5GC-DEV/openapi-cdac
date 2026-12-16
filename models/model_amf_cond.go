@@ -30,9 +30,9 @@ var _ openapi.MappedNullable = &AmfCond{}
 // AmfCond Subscription to a set of AMFs, based on AMF Set Id and/or AMF Region Id
 type AmfCond struct {
 	// String identifying the AMF Set ID (10 bits) as specified in clause 2.10.1 of 3GPP TS 23.003. It is encoded as a string of 3 hexadecimal characters where the first character is limited to  values 0 to 3 (i.e. 10 bits).
-	AmfSetId *string
+	AmfSetId *string `json:"amfSetId,omitempty" yaml:"amfSetId,omitempty" validate:"regexp=^[0-3][A-Fa-f0-9]{2}$"`
 	// String identifying the AMF Set ID (10 bits) as specified in clause 2.10.1 of 3GPP TS 23.003. It is encoded as a string of 3 hexadecimal characters where the first character is limited to  values 0 to 3 (i.e. 10 bits)
-	AmfRegionId *string
+	AmfRegionId *string `json:"amfRegionId,omitempty" yaml:"amfRegionId,omitempty" validate:"regexp=^[A-Fa-f0-9]{2}$"`
 }
 
 // NewAmfCond instantiates a new AmfCond object
@@ -114,6 +114,14 @@ func (o *AmfCond) HasAmfRegionId() bool {
 // SetAmfRegionId gets a reference to the given string and assigns it to the AmfRegionId field.
 func (o *AmfCond) SetAmfRegionId(v string) {
 	o.AmfRegionId = &v
+}
+
+func (o AmfCond) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AmfCond) ToMap() (map[string]any, error) {

@@ -31,14 +31,14 @@ var _ openapi.MappedNullable = &UeMobility{}
 // UeMobility Represents UE mobility information.
 type UeMobility struct {
 	// string with format 'date-time' as defined in OpenAPI.
-	Ts            *time.Time
-	RecurringTime *ScheduledCommunicationTime
+	Ts            *time.Time                  `json:"ts,omitempty" yaml:"ts,omitempty"`
+	RecurringTime *ScheduledCommunicationTime `json:"recurringTime,omitempty" yaml:"recurringTime,omitempty"`
 	// indicating a time in seconds.
-	Duration int32
+	Duration int32 `json:"duration" yaml:"duration"`
 	// string with format 'float' as defined in OpenAPI.
-	DurationVariance *float32
-	LocInfos         []LocationInfo
-	DirectionInfos   []DirectionInfo
+	DurationVariance *float32        `json:"durationVariance,omitempty" yaml:"durationVariance,omitempty"`
+	LocInfos         []LocationInfo  `json:"locInfos" yaml:"locInfos"`
+	DirectionInfos   []DirectionInfo `json:"directionInfos,omitempty" yaml:"directionInfos,omitempty"`
 }
 
 // NewUeMobility instantiates a new UeMobility object
@@ -232,6 +232,14 @@ func (o *UeMobility) HasDirectionInfos() bool {
 // SetDirectionInfos gets a reference to the given []DirectionInfo and assigns it to the DirectionInfos field.
 func (o *UeMobility) SetDirectionInfos(v []DirectionInfo) {
 	o.DirectionInfos = v
+}
+
+func (o UeMobility) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeMobility) ToMap() (map[string]any, error) {

@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &MappingInfo{}
 
 // MappingInfo Contains the mapping information between the Application Layer ID and the GPSI.
 type MappingInfo struct {
-	// String identifying an UE with application layer ID. The format of the application  layer ID parameter is same as the Application layer ID defined in clause 11.3.4 of  3GPP TS 24.554.
+	// String identifying an UE with application layer ID. The format of the application layer ID parameter is same as the Application layer ID defined in clause 11.3.4 of 3GPP TS 24.554.
 	AppLayerId string `json:"appLayerId" yaml:"appLayerId"`
-	// String identifying a Gpsi shall contain either an External Id or an MSISDN.  It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid'  shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an  External Identifier.
+	// String identifying a Gpsi shall contain either an External Id or an MSISDN. It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid' shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an External Identifier.
 	Gpsi string `json:"gpsi" yaml:"gpsi" validate:"regexp=^(msisdn-[0-9]{5,15}|extid-[^@]+@[^@]+|.+)$"`
 }
 
@@ -100,6 +100,14 @@ func (o *MappingInfo) GetGpsiOk() (*string, bool) {
 // SetGpsi sets field value
 func (o *MappingInfo) SetGpsi(v string) {
 	o.Gpsi = v
+}
+
+func (o MappingInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MappingInfo) ToMap() (map[string]any, error) {

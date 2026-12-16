@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &SmcceUeList{}
 
 // SmcceUeList Represents the List of UEs classified based on experience level of Session Management congestion control.
 type SmcceUeList struct {
-	HighLevel   []string
-	MediumLevel []string
-	LowLevel    []string
+	HighLevel   []string `json:"highLevel,omitempty" yaml:"highLevel,omitempty"`
+	MediumLevel []string `json:"mediumLevel,omitempty" yaml:"mediumLevel,omitempty"`
+	LowLevel    []string `json:"lowLevel,omitempty" yaml:"lowLevel,omitempty"`
 }
 
 // NewSmcceUeList instantiates a new SmcceUeList object
@@ -145,6 +145,14 @@ func (o *SmcceUeList) HasLowLevel() bool {
 // SetLowLevel gets a reference to the given []string and assigns it to the LowLevel field.
 func (o *SmcceUeList) SetLowLevel(v []string) {
 	o.LowLevel = v
+}
+
+func (o SmcceUeList) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmcceUeList) ToMap() (map[string]any, error) {

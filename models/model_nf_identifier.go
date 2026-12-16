@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &NfIdentifier{}
 // NfIdentifier struct for NfIdentifier
 type NfIdentifier struct {
 	NfType NFType `json:"nfType" yaml:"nfType"`
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	NfInstanceId *string `json:"nfInstanceId,omitempty" yaml:"nfInstanceId,omitempty"`
 }
 
@@ -106,6 +106,14 @@ func (o *NfIdentifier) HasNfInstanceId() bool {
 // SetNfInstanceId gets a reference to the given string and assigns it to the NfInstanceId field.
 func (o *NfIdentifier) SetNfInstanceId(v string) {
 	o.NfInstanceId = &v
+}
+
+func (o NfIdentifier) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NfIdentifier) ToMap() (map[string]any, error) {

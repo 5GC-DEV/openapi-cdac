@@ -30,17 +30,17 @@ var _ openapi.MappedNullable = &M5QoSSpecification{}
 // M5QoSSpecification struct for M5QoSSpecification
 type M5QoSSpecification struct {
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MarBwDlBitRate string `json:"marBwDlBitRate" yaml:"marBwDlBitRate" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MarBwDlBitRate string `json:"marBwDlBitRate" yaml:"marBwDlBitRate" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MarBwUlBitRate string `json:"marBwUlBitRate" yaml:"marBwUlBitRate" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MarBwUlBitRate string `json:"marBwUlBitRate" yaml:"marBwUlBitRate" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MinDesBwDlBitRate *string `json:"minDesBwDlBitRate,omitempty" yaml:"minDesBwDlBitRate,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MinDesBwDlBitRate *string `json:"minDesBwDlBitRate,omitempty" yaml:"minDesBwDlBitRate,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MinDesBwUlBitRate *string `json:"minDesBwUlBitRate,omitempty" yaml:"minDesBwUlBitRate,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MinDesBwUlBitRate *string `json:"minDesBwUlBitRate,omitempty" yaml:"minDesBwUlBitRate,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MirBwDlBitRate string `json:"mirBwDlBitRate" yaml:"mirBwDlBitRate" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MirBwDlBitRate string `json:"mirBwDlBitRate" yaml:"mirBwDlBitRate" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MirBwUlBitRate string `json:"mirBwUlBitRate" yaml:"mirBwUlBitRate" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MirBwUlBitRate string `json:"mirBwUlBitRate" yaml:"mirBwUlBitRate" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	DesLatency     *int32 `json:"desLatency,omitempty" yaml:"desLatency,omitempty"`
 	DesLoss        *int32 `json:"desLoss,omitempty" yaml:"desLoss,omitempty"`
 }
@@ -288,6 +288,14 @@ func (o *M5QoSSpecification) HasDesLoss() bool {
 // SetDesLoss gets a reference to the given int32 and assigns it to the DesLoss field.
 func (o *M5QoSSpecification) SetDesLoss(v int32) {
 	o.DesLoss = &v
+}
+
+func (o M5QoSSpecification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o M5QoSSpecification) ToMap() (map[string]any, error) {

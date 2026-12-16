@@ -30,10 +30,10 @@ var _ openapi.MappedNullable = &PeriodicityRange{}
 // PeriodicityRange Contains the acceptable range (which is formulated as lower bound and upper bound of the periodicity of the start twobursts in reference to the external GM) or acceptable periodicity value(s) (which is formulated as a list of values for the periodicity).
 type PeriodicityRange struct {
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible.
-	LowerBound *int32
+	LowerBound *int32 `json:"lowerBound,omitempty" yaml:"lowerBound,omitempty"`
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible.
-	UpperBound   *int32
-	PeriodicVals []int32
+	UpperBound   *int32  `json:"upperBound,omitempty" yaml:"upperBound,omitempty"`
+	PeriodicVals []int32 `json:"periodicVals,omitempty" yaml:"periodicVals,omitempty"`
 }
 
 // NewPeriodicityRange instantiates a new PeriodicityRange object
@@ -147,6 +147,14 @@ func (o *PeriodicityRange) HasPeriodicVals() bool {
 // SetPeriodicVals gets a reference to the given []int32 and assigns it to the PeriodicVals field.
 func (o *PeriodicityRange) SetPeriodicVals(v []int32) {
 	o.PeriodicVals = v
+}
+
+func (o PeriodicityRange) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PeriodicityRange) ToMap() (map[string]any, error) {

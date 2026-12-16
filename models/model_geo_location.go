@@ -27,7 +27,7 @@ import (
 // checks if the GeoLocation type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &GeoLocation{}
 
-// GeoLocation struct for GeoLocation
+// GeoLocation Represents a horizontal and optionally vertical location using either geographic or local coordinates.
 type GeoLocation struct {
 }
 
@@ -46,6 +46,14 @@ func NewGeoLocation() *GeoLocation {
 func NewGeoLocationWithDefaults() *GeoLocation {
 	this := GeoLocation{}
 	return &this
+}
+
+func (o GeoLocation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o GeoLocation) ToMap() (map[string]any, error) {

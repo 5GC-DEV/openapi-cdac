@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &TacRange{}
 
 // TacRange Range of TACs (Tracking Area Codes)
 type TacRange struct {
-	Start   *string
-	End     *string
-	Pattern *string
+	Start   *string `json:"start,omitempty" yaml:"start,omitempty" validate:"regexp=^([A-Fa-f0-9]{4}|[A-Fa-f0-9]{6})$"`
+	End     *string `json:"end,omitempty" yaml:"end,omitempty" validate:"regexp=^([A-Fa-f0-9]{4}|[A-Fa-f0-9]{6})$"`
+	Pattern *string `json:"pattern,omitempty" yaml:"pattern,omitempty"`
 }
 
 // NewTacRange instantiates a new TacRange object
@@ -145,6 +145,14 @@ func (o *TacRange) HasPattern() bool {
 // SetPattern gets a reference to the given string and assigns it to the Pattern field.
 func (o *TacRange) SetPattern(v string) {
 	o.Pattern = &v
+}
+
+func (o TacRange) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TacRange) ToMap() (map[string]any, error) {

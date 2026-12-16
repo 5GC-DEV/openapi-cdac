@@ -31,7 +31,7 @@ var _ openapi.MappedNullable = &SnssaiReplacementSubscribeInfo{}
 type SnssaiReplacementSubscribeInfo struct {
 	SnssaiToSubscribe []Snssai `json:"snssaiToSubscribe" yaml:"snssaiToSubscribe"`
 	NfType            NFType   `json:"nfType" yaml:"nfType"`
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	NfId   string  `json:"nfId" yaml:"nfId"`
 	PlmnId *PlmnId `json:"plmnId,omitempty" yaml:"plmnId,omitempty"`
 }
@@ -158,6 +158,14 @@ func (o *SnssaiReplacementSubscribeInfo) HasPlmnId() bool {
 // SetPlmnId gets a reference to the given PlmnId and assigns it to the PlmnId field.
 func (o *SnssaiReplacementSubscribeInfo) SetPlmnId(v PlmnId) {
 	o.PlmnId = &v
+}
+
+func (o SnssaiReplacementSubscribeInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SnssaiReplacementSubscribeInfo) ToMap() (map[string]any, error) {

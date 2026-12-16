@@ -35,7 +35,7 @@ type TrafficInfluenceData struct {
 	AppId *string `json:"appId,omitempty" yaml:"appId,omitempty"`
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible.
 	Precedence *int32 `json:"precedence,omitempty" yaml:"precedence,omitempty"`
-	// A reference to the TrafficControlData policy decision type. It is the tcId described  in clause 5.6.2.10 of 3GPP TS 29.512 [30].
+	// A reference to the TrafficControlData policy decision type. It is the tcId described in clause 5.6.2.10 of 3GPP TS 29.512 [30].
 	RefTcData []string `json:"refTcData,omitempty" yaml:"refTcData,omitempty"`
 }
 
@@ -182,6 +182,14 @@ func (o *TrafficInfluenceData) HasRefTcData() bool {
 // SetRefTcData gets a reference to the given []string and assigns it to the RefTcData field.
 func (o *TrafficInfluenceData) SetRefTcData(v []string) {
 	o.RefTcData = v
+}
+
+func (o TrafficInfluenceData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TrafficInfluenceData) ToMap() (map[string]any, error) {

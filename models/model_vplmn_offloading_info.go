@@ -40,7 +40,7 @@ type VplmnOffloadingInfo struct {
 	FqdnList          []string                  `json:"fqdnList,omitempty" yaml:"fqdnList,omitempty"`
 	FqdnPatterns      []FqdnPatternMatchingRule `json:"fqdnPatterns,omitempty" yaml:"fqdnPatterns,omitempty"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	SessionDIAmbr *string `json:"sessionDIAmbr,omitempty" yaml:"sessionDIAmbr,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	SessionDIAmbr *string `json:"sessionDIAmbr,omitempty" yaml:"sessionDIAmbr,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 }
 
 // NewVplmnOffloadingInfo instantiates a new VplmnOffloadingInfo object
@@ -382,6 +382,14 @@ func (o *VplmnOffloadingInfo) HasSessionDIAmbr() bool {
 // SetSessionDIAmbr gets a reference to the given string and assigns it to the SessionDIAmbr field.
 func (o *VplmnOffloadingInfo) SetSessionDIAmbr(v string) {
 	o.SessionDIAmbr = &v
+}
+
+func (o VplmnOffloadingInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o VplmnOffloadingInfo) ToMap() (map[string]any, error) {
