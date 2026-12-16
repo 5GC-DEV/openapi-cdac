@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UserLocation type satisfies the MappedNullable interface at compile time
@@ -233,6 +233,14 @@ func (o *UserLocation) SetGeraLocationNil() {
 // UnsetGeraLocation ensures that no value is present for GeraLocation, not even an explicit nil
 func (o *UserLocation) UnsetGeraLocation() {
 	o.GeraLocation.Unset()
+}
+
+func (o UserLocation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UserLocation) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ApnRateStatus type satisfies the MappedNullable interface at compile time
@@ -217,6 +217,14 @@ func (o *ApnRateStatus) HasRemainExReportsDl() bool {
 // SetRemainExReportsDl gets a reference to the given int32 and assigns it to the RemainExReportsDl field.
 func (o *ApnRateStatus) SetRemainExReportsDl(v int32) {
 	o.RemainExReportsDl = &v
+}
+
+func (o ApnRateStatus) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ApnRateStatus) ToMap() (map[string]any, error) {

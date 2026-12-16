@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NetworkNodeDiameterAddress type satisfies the MappedNullable interface at compile time
@@ -30,9 +30,9 @@ var _ openapi.MappedNullable = &NetworkNodeDiameterAddress{}
 // NetworkNodeDiameterAddress This data type is a part of smsfDiameterAddress and it should be present whenever smsf supports Diameter protocol.
 type NetworkNodeDiameterAddress struct {
 	// Fully Qualified Domain Name
-	Name string `json:"name" yaml:"name" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	Name string `json:"name" yaml:"name" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	// Fully Qualified Domain Name
-	Realm string `json:"realm" yaml:"realm" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	Realm string `json:"realm" yaml:"realm" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 }
 
 // NewNetworkNodeDiameterAddress instantiates a new NetworkNodeDiameterAddress object
@@ -100,6 +100,14 @@ func (o *NetworkNodeDiameterAddress) GetRealmOk() (*string, bool) {
 // SetRealm sets field value
 func (o *NetworkNodeDiameterAddress) SetRealm(v string) {
 	o.Realm = v
+}
+
+func (o NetworkNodeDiameterAddress) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NetworkNodeDiameterAddress) ToMap() (map[string]any, error) {

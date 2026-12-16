@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DispersionRequirement type satisfies the MappedNullable interface at compile time
@@ -204,6 +204,14 @@ func (o *DispersionRequirement) HasOrder() bool {
 // SetOrder gets a reference to the given MatchingDirection and assigns it to the Order field.
 func (o *DispersionRequirement) SetOrder(v MatchingDirection) {
 	o.Order = &v
+}
+
+func (o DispersionRequirement) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DispersionRequirement) ToMap() (map[string]any, error) {

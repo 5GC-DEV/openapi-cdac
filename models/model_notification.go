@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Notification type satisfies the MappedNullable interface at compile time
@@ -173,6 +173,14 @@ func (o *Notification) HasTimeWindow() bool {
 // SetTimeWindow gets a reference to the given TimeWindow and assigns it to the TimeWindow field.
 func (o *Notification) SetTimeWindow(v TimeWindow) {
 	o.TimeWindow = &v
+}
+
+func (o Notification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Notification) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DccfCond type satisfies the MappedNullable interface at compile time
@@ -204,6 +204,14 @@ func (o *DccfCond) HasServingNfSetIdList() bool {
 // SetServingNfSetIdList gets a reference to the given []string and assigns it to the ServingNfSetIdList field.
 func (o *DccfCond) SetServingNfSetIdList(v []string) {
 	o.ServingNfSetIdList = v
+}
+
+func (o DccfCond) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DccfCond) ToMap() (map[string]any, error) {

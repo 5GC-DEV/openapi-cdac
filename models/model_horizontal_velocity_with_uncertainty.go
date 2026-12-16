@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the HorizontalVelocityWithUncertainty type satisfies the MappedNullable interface at compile time
@@ -127,6 +127,14 @@ func (o *HorizontalVelocityWithUncertainty) GetHUncertaintyOk() (*float32, bool)
 // SetHUncertainty sets field value
 func (o *HorizontalVelocityWithUncertainty) SetHUncertainty(v float32) {
 	o.HUncertainty = v
+}
+
+func (o HorizontalVelocityWithUncertainty) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o HorizontalVelocityWithUncertainty) ToMap() (map[string]any, error) {

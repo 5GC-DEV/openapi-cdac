@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RelProxReq type satisfies the MappedNullable interface at compile time
@@ -146,6 +146,14 @@ func (o *RelProxReq) HasProximityCrits() bool {
 // SetProximityCrits gets a reference to the given []ProximityCriterion and assigns it to the ProximityCrits field.
 func (o *RelProxReq) SetProximityCrits(v []ProximityCriterion) {
 	o.ProximityCrits = v
+}
+
+func (o RelProxReq) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RelProxReq) ToMap() (map[string]any, error) {

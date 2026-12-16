@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ScpDomainRoutingInfoNotification type satisfies the MappedNullable interface at compile time
@@ -109,6 +109,14 @@ func (o *ScpDomainRoutingInfoNotification) HasLocalInd() bool {
 // SetLocalInd gets a reference to the given bool and assigns it to the LocalInd field.
 func (o *ScpDomainRoutingInfoNotification) SetLocalInd(v bool) {
 	o.LocalInd = &v
+}
+
+func (o ScpDomainRoutingInfoNotification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ScpDomainRoutingInfoNotification) ToMap() (map[string]any, error) {

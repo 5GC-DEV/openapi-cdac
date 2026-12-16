@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DynamicPolicy type satisfies the MappedNullable interface at compile time
@@ -285,6 +285,14 @@ func (o *DynamicPolicy) HasEnforcementBitRate() bool {
 // SetEnforcementBitRate gets a reference to the given int32 and assigns it to the EnforcementBitRate field.
 func (o *DynamicPolicy) SetEnforcementBitRate(v int32) {
 	o.EnforcementBitRate = &v
+}
+
+func (o DynamicPolicy) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DynamicPolicy) ToMap() (map[string]any, error) {

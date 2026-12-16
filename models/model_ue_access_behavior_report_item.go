@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeAccessBehaviorReportItem type satisfies the MappedNullable interface at compile time
@@ -126,6 +126,14 @@ func (o *UeAccessBehaviorReportItem) GetDurationOk() (*int32, bool) {
 // SetDuration sets field value
 func (o *UeAccessBehaviorReportItem) SetDuration(v int32) {
 	o.Duration = v
+}
+
+func (o UeAccessBehaviorReportItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeAccessBehaviorReportItem) ToMap() (map[string]any, error) {

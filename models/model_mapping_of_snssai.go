@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MappingOfSnssai type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *MappingOfSnssai) GetHomeSnssaiOk() (*Snssai, bool) {
 // SetHomeSnssai sets field value
 func (o *MappingOfSnssai) SetHomeSnssai(v Snssai) {
 	o.HomeSnssai = v
+}
+
+func (o MappingOfSnssai) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MappingOfSnssai) ToMap() (map[string]any, error) {

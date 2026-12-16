@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RoamingInfo type satisfies the MappedNullable interface at compile time
@@ -181,6 +181,14 @@ func (o *RoamingInfo) HasServingNfSetIds() bool {
 // SetServingNfSetIds gets a reference to the given []string and assigns it to the ServingNfSetIds field.
 func (o *RoamingInfo) SetServingNfSetIds(v []string) {
 	o.ServingNfSetIds = v
+}
+
+func (o RoamingInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RoamingInfo) ToMap() (map[string]any, error) {

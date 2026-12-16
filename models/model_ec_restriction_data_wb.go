@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EcRestrictionDataWb type satisfies the MappedNullable interface at compile time
@@ -109,6 +109,14 @@ func (o *EcRestrictionDataWb) GetEcModeBRestrictedOk() (*bool, bool) {
 // SetEcModeBRestricted sets field value
 func (o *EcRestrictionDataWb) SetEcModeBRestricted(v bool) {
 	o.EcModeBRestricted = v
+}
+
+func (o EcRestrictionDataWb) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EcRestrictionDataWb) ToMap() (map[string]any, error) {

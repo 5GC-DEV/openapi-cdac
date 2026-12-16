@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AreaEventInfo type satisfies the MappedNullable interface at compile time
@@ -278,6 +278,14 @@ func (o *AreaEventInfo) HasReportingLocationReq() bool {
 // SetReportingLocationReq gets a reference to the given bool and assigns it to the ReportingLocationReq field.
 func (o *AreaEventInfo) SetReportingLocationReq(v bool) {
 	o.ReportingLocationReq = &v
+}
+
+func (o AreaEventInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AreaEventInfo) ToMap() (map[string]any, error) {

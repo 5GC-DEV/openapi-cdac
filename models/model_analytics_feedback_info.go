@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AnalyticsFeedbackInfo type satisfies the MappedNullable interface at compile time
@@ -142,6 +142,14 @@ func (o *AnalyticsFeedbackInfo) HasImpactInd() bool {
 // SetImpactInd gets a reference to the given bool and assigns it to the ImpactInd field.
 func (o *AnalyticsFeedbackInfo) SetImpactInd(v bool) {
 	o.ImpactInd = &v
+}
+
+func (o AnalyticsFeedbackInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AnalyticsFeedbackInfo) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Arp type satisfies the MappedNullable interface at compile time
@@ -127,6 +127,14 @@ func (o *Arp) GetPreemptVulnOk() (*PreemptionVulnerability, bool) {
 // SetPreemptVuln sets field value
 func (o *Arp) SetPreemptVuln(v PreemptionVulnerability) {
 	o.PreemptVuln = v
+}
+
+func (o Arp) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Arp) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TrafficInfluDataPatch type satisfies the MappedNullable interface at compile time
@@ -823,6 +823,14 @@ func (o *TrafficInfluDataPatch) SetSimConnTermNil() {
 // UnsetSimConnTerm ensures that no value is present for SimConnTerm, not even an explicit nil
 func (o *TrafficInfluDataPatch) UnsetSimConnTerm() {
 	o.SimConnTerm.Unset()
+}
+
+func (o TrafficInfluDataPatch) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TrafficInfluDataPatch) ToMap() (map[string]any, error) {

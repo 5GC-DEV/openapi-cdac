@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MonitoringSuspension type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *MonitoringSuspension) HasSuspendedOutsidePlmnList() bool {
 // SetSuspendedOutsidePlmnList gets a reference to the given []PlmnIdNid and assigns it to the SuspendedOutsidePlmnList field.
 func (o *MonitoringSuspension) SetSuspendedOutsidePlmnList(v []PlmnIdNid) {
 	o.SuspendedOutsidePlmnList = v
+}
+
+func (o MonitoringSuspension) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MonitoringSuspension) ToMap() (map[string]any, error) {

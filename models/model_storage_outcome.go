@@ -22,10 +22,10 @@ import (
 	"encoding/json"
 	"slices"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
-// StorageOutcome the model 'StorageOutcome'
+// StorageOutcome Indicates the result of Ciphering Data Set storage.
 type StorageOutcome string
 
 // List of StorageOutcome

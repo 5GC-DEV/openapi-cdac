@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UpfCond type satisfies the MappedNullable interface at compile time
@@ -138,6 +138,14 @@ func (o *UpfCond) HasTaiList() bool {
 // SetTaiList gets a reference to the given []Tai and assigns it to the TaiList field.
 func (o *UpfCond) SetTaiList(v []Tai) {
 	o.TaiList = v
+}
+
+func (o UpfCond) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UpfCond) ToMap() (map[string]any, error) {

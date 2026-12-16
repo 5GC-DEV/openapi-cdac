@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RslpInformation type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *RslpInformation) HasN2Pc5RslpPol() bool {
 // SetN2Pc5RslpPol gets a reference to the given N2InfoContent and assigns it to the N2Pc5RslpPol field.
 func (o *RslpInformation) SetN2Pc5RslpPol(v N2InfoContent) {
 	o.N2Pc5RslpPol = &v
+}
+
+func (o RslpInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RslpInformation) ToMap() (map[string]any, error) {

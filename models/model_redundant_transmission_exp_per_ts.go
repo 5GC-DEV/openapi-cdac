@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RedundantTransmissionExpPerTS type satisfies the MappedNullable interface at compile time
@@ -229,6 +229,14 @@ func (o *RedundantTransmissionExpPerTS) HasConfidence() bool {
 // SetConfidence gets a reference to the given int32 and assigns it to the Confidence field.
 func (o *RedundantTransmissionExpPerTS) SetConfidence(v int32) {
 	o.Confidence = &v
+}
+
+func (o RedundantTransmissionExpPerTS) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RedundantTransmissionExpPerTS) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PduSessionInfoNwdaf type satisfies the MappedNullable interface at compile time
@@ -145,6 +145,14 @@ func (o *PduSessionInfoNwdaf) HasAccessTypes() bool {
 // SetAccessTypes gets a reference to the given []AccessType and assigns it to the AccessTypes field.
 func (o *PduSessionInfoNwdaf) SetAccessTypes(v []AccessType) {
 	o.AccessTypes = v
+}
+
+func (o PduSessionInfoNwdaf) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PduSessionInfoNwdaf) ToMap() (map[string]any, error) {

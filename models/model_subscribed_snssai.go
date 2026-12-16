@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SubscribedSnssai type satisfies the MappedNullable interface at compile time
@@ -138,6 +138,14 @@ func (o *SubscribedSnssai) HasSubscribedNsSrgList() bool {
 // SetSubscribedNsSrgList gets a reference to the given []string and assigns it to the SubscribedNsSrgList field.
 func (o *SubscribedSnssai) SetSubscribedNsSrgList(v []string) {
 	o.SubscribedNsSrgList = v
+}
+
+func (o SubscribedSnssai) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SubscribedSnssai) ToMap() (map[string]any, error) {

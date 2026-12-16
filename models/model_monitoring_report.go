@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MonitoringReport type satisfies the MappedNullable interface at compile time
@@ -260,6 +260,14 @@ func (o *MonitoringReport) HasReachabilityReport() bool {
 // SetReachabilityReport gets a reference to the given ReachabilityReport and assigns it to the ReachabilityReport field.
 func (o *MonitoringReport) SetReachabilityReport(v ReachabilityReport) {
 	o.ReachabilityReport = &v
+}
+
+func (o MonitoringReport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MonitoringReport) ToMap() (map[string]any, error) {

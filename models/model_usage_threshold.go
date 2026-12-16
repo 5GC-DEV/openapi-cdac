@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UsageThreshold type satisfies the MappedNullable interface at compile time
@@ -182,6 +182,14 @@ func (o *UsageThreshold) HasUplinkVolume() bool {
 // SetUplinkVolume gets a reference to the given int64 and assigns it to the UplinkVolume field.
 func (o *UsageThreshold) SetUplinkVolume(v int64) {
 	o.UplinkVolume = &v
+}
+
+func (o UsageThreshold) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UsageThreshold) ToMap() (map[string]any, error) {

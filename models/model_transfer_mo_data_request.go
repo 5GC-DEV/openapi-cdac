@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TransferMoDataRequest type satisfies the MappedNullable interface at compile time
@@ -113,6 +113,14 @@ func (o *TransferMoDataRequest) HasBinaryMoData() bool {
 // SetBinaryMoData gets a reference to the given *os.File and assigns it to the BinaryMoData field.
 func (o *TransferMoDataRequest) SetBinaryMoData(v *os.File) {
 	o.BinaryMoData = &v
+}
+
+func (o TransferMoDataRequest) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TransferMoDataRequest) ToMap() (map[string]any, error) {

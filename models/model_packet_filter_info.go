@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PacketFilterInfo type satisfies the MappedNullable interface at compile time
@@ -249,6 +249,14 @@ func (o *PacketFilterInfo) HasFlowDirection() bool {
 // SetFlowDirection gets a reference to the given FlowDirection and assigns it to the FlowDirection field.
 func (o *PacketFilterInfo) SetFlowDirection(v FlowDirection) {
 	o.FlowDirection = &v
+}
+
+func (o PacketFilterInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PacketFilterInfo) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AuthorizationInfo type satisfies the MappedNullable interface at compile time
@@ -31,7 +31,7 @@ var _ openapi.MappedNullable = &AuthorizationInfo{}
 // AuthorizationInfo Represents NIDD authorization information.
 type AuthorizationInfo struct {
 	Snssai Snssai `json:"snssai" yaml:"snssai"`
-	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003;  it shall contain either a DNN Network Identifier, or a full DNN with both the Network  Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots  (e.g. \"Label1.Label2.Label3\").
+	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003; it shall contain either a DNN Network Identifier, or a full DNN with both the Network Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots (e.g. \"Label1.Label2.Label3\").
 	Dnn string `json:"dnn" yaml:"dnn"`
 	// String uniquely identifying MTC provider information.
 	MtcProviderInformation string `json:"mtcProviderInformation" yaml:"mtcProviderInformation"`
@@ -288,6 +288,14 @@ func (o *AuthorizationInfo) HasContextInfo() bool {
 // SetContextInfo gets a reference to the given ContextInfo and assigns it to the ContextInfo field.
 func (o *AuthorizationInfo) SetContextInfo(v ContextInfo) {
 	o.ContextInfo = &v
+}
+
+func (o AuthorizationInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AuthorizationInfo) ToMap() (map[string]any, error) {

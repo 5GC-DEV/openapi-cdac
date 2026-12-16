@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MbsfnArea type satisfies the MappedNullable interface at compile time
@@ -114,6 +114,14 @@ func (o *MbsfnArea) HasCarrierFrequency() bool {
 // SetCarrierFrequency gets a reference to the given int32 and assigns it to the CarrierFrequency field.
 func (o *MbsfnArea) SetCarrierFrequency(v int32) {
 	o.CarrierFrequency = &v
+}
+
+func (o MbsfnArea) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MbsfnArea) ToMap() (map[string]any, error) {

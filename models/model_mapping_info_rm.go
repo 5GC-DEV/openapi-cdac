@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MappingInfoRm type satisfies the MappedNullable interface at compile time
@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &MappingInfoRm{}
 
 // MappingInfoRm This data type is defined in the same way as the MappingInfo data type but with the OpenAPI nullable property set to true.
 type MappingInfoRm struct {
-	// String identifying an UE with application layer ID. The format of the application  layer ID parameter is same as the Application layer ID defined in clause 11.3.4 of  3GPP TS 24.554.
+	// String identifying an UE with application layer ID. The format of the application layer ID parameter is same as the Application layer ID defined in clause 11.3.4 of 3GPP TS 24.554.
 	AppLayerId string `json:"appLayerId" yaml:"appLayerId"`
-	// String identifying a Gpsi shall contain either an External Id or an MSISDN.  It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid'  shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an  External Identifier.
+	// String identifying a Gpsi shall contain either an External Id or an MSISDN. It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid' shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an External Identifier.
 	Gpsi string `json:"gpsi" yaml:"gpsi" validate:"regexp=^(msisdn-[0-9]{5,15}|extid-[^@]+@[^@]+|.+)$"`
 }
 
@@ -100,6 +100,14 @@ func (o *MappingInfoRm) GetGpsiOk() (*string, bool) {
 // SetGpsi sets field value
 func (o *MappingInfoRm) SetGpsi(v string) {
 	o.Gpsi = v
+}
+
+func (o MappingInfoRm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MappingInfoRm) ToMap() (map[string]any, error) {

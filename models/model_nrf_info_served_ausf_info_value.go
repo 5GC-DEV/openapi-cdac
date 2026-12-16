@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // NrfInfoServedAusfInfoValue struct for NrfInfoServedAusfInfoValue
@@ -32,9 +32,8 @@ type NrfInfoServedAusfInfoValue struct {
 
 // Unmarshal JSON data into any of the pointers in the struct
 func (dst *NrfInfoServedAusfInfoValue) UnmarshalJSON(data []byte) error {
-	var err error
 	// try to unmarshal JSON data into AusfInfo
-	err = json.Unmarshal(data, &dst.AusfInfo)
+	err := json.Unmarshal(data, &dst.AusfInfo)
 	if err == nil {
 		jsonAusfInfo, _ := json.Marshal(dst.AusfInfo)
 		if string(jsonAusfInfo) == "{}" { // empty struct

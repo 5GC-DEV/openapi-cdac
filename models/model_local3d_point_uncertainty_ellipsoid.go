@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Local3dPointUncertaintyEllipsoid type satisfies the MappedNullable interface at compile time
@@ -153,6 +153,14 @@ func (o *Local3dPointUncertaintyEllipsoid) GetConfidenceOk() (*int32, bool) {
 // SetConfidence sets field value
 func (o *Local3dPointUncertaintyEllipsoid) SetConfidence(v int32) {
 	o.Confidence = v
+}
+
+func (o Local3dPointUncertaintyEllipsoid) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Local3dPointUncertaintyEllipsoid) ToMap() (map[string]any, error) {

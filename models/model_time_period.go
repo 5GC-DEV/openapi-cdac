@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TimePeriod type satisfies the MappedNullable interface at compile time
@@ -106,6 +106,14 @@ func (o *TimePeriod) HasMaxNumPeriod() bool {
 // SetMaxNumPeriod gets a reference to the given int32 and assigns it to the MaxNumPeriod field.
 func (o *TimePeriod) SetMaxNumPeriod(v int32) {
 	o.MaxNumPeriod = &v
+}
+
+func (o TimePeriod) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TimePeriod) ToMap() (map[string]any, error) {

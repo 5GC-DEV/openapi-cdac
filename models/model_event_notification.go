@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EventNotification type satisfies the MappedNullable interface at compile time
@@ -1103,6 +1103,14 @@ func (o *EventNotification) HasRelProxInfos() bool {
 // SetRelProxInfos gets a reference to the given []RelProxInfo and assigns it to the RelProxInfos field.
 func (o *EventNotification) SetRelProxInfos(v []RelProxInfo) {
 	o.RelProxInfos = v
+}
+
+func (o EventNotification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EventNotification) ToMap() (map[string]any, error) {

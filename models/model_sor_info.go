@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SorInfo type satisfies the MappedNullable interface at compile time
@@ -404,6 +404,14 @@ func (o *SorInfo) HasUsimSupportOfSorCmci() bool {
 // SetUsimSupportOfSorCmci gets a reference to the given bool and assigns it to the UsimSupportOfSorCmci field.
 func (o *SorInfo) SetUsimSupportOfSorCmci(v bool) {
 	o.UsimSupportOfSorCmci = &v
+}
+
+func (o SorInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SorInfo) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AfEventExposureNotif type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *AfEventExposureNotif) GetEventNotifsOk() ([]AfEventNotificationAf, bool
 // SetEventNotifs sets field value
 func (o *AfEventExposureNotif) SetEventNotifs(v []AfEventNotificationAf) {
 	o.EventNotifs = v
+}
+
+func (o AfEventExposureNotif) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AfEventExposureNotif) ToMap() (map[string]any, error) {

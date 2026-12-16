@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EcRestriction type satisfies the MappedNullable interface at compile time
@@ -166,6 +166,14 @@ func (o *EcRestriction) HasMtcProviderInformation() bool {
 // SetMtcProviderInformation gets a reference to the given string and assigns it to the MtcProviderInformation field.
 func (o *EcRestriction) SetMtcProviderInformation(v string) {
 	o.MtcProviderInformation = &v
+}
+
+func (o EcRestriction) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EcRestriction) ToMap() (map[string]any, error) {

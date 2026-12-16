@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AuthorizedNssaiAvailabilityData type satisfies the MappedNullable interface at compile time
@@ -230,6 +230,14 @@ func (o *AuthorizedNssaiAvailabilityData) HasNsagInfos() bool {
 // SetNsagInfos gets a reference to the given []NsagInfo and assigns it to the NsagInfos field.
 func (o *AuthorizedNssaiAvailabilityData) SetNsagInfos(v []NsagInfo) {
 	o.NsagInfos = v
+}
+
+func (o AuthorizedNssaiAvailabilityData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AuthorizedNssaiAvailabilityData) ToMap() (map[string]any, error) {

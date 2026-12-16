@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the VsmfUpdateError type satisfies the MappedNullable interface at compile time
@@ -506,6 +506,14 @@ func (o *VsmfUpdateError) HasRetryAfter() bool {
 // SetRetryAfter gets a reference to the given int32 and assigns it to the RetryAfter field.
 func (o *VsmfUpdateError) SetRetryAfter(v int32) {
 	o.RetryAfter = &v
+}
+
+func (o VsmfUpdateError) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o VsmfUpdateError) ToMap() (map[string]any, error) {

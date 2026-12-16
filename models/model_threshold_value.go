@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ThresholdValue type satisfies the MappedNullable interface at compile time
@@ -136,6 +136,14 @@ func (o *ThresholdValue) SetPlrThresNil() {
 // UnsetPlrThres ensures that no value is present for PlrThres, not even an explicit nil
 func (o *ThresholdValue) UnsetPlrThres() {
 	o.PlrThres.Unset()
+}
+
+func (o ThresholdValue) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ThresholdValue) ToMap() (map[string]any, error) {

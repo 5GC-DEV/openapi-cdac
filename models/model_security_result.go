@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SecurityResult type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *SecurityResult) HasConfidentialityProtectionResult() bool {
 // SetConfidentialityProtectionResult gets a reference to the given ProtectionResult and assigns it to the ConfidentialityProtectionResult field.
 func (o *SecurityResult) SetConfidentialityProtectionResult(v ProtectionResult) {
 	o.ConfidentialityProtectionResult = &v
+}
+
+func (o SecurityResult) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SecurityResult) ToMap() (map[string]any, error) {

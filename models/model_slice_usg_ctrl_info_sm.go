@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SliceUsgCtrlInfoSm type satisfies the MappedNullable interface at compile time
@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &SliceUsgCtrlInfoSm{}
 // SliceUsgCtrlInfoSm Represents network slice usage control information.
 type SliceUsgCtrlInfoSm struct {
 	// indicating a time in seconds with OpenAPI defined 'nullable: true' property.
-	PduSessInactivTimer openapi.NullableInt32
+	PduSessInactivTimer openapi.NullableInt32 `json:"pduSessInactivTimer" yaml:"pduSessInactivTimer,omitempty"`
 }
 
 // NewSliceUsgCtrlInfoSm instantiates a new SliceUsgCtrlInfoSm object
@@ -91,6 +91,14 @@ func (o *SliceUsgCtrlInfoSm) SetPduSessInactivTimerNil() {
 // UnsetPduSessInactivTimer ensures that no value is present for PduSessInactivTimer, not even an explicit nil
 func (o *SliceUsgCtrlInfoSm) UnsetPduSessInactivTimer() {
 	o.PduSessInactivTimer.Unset()
+}
+
+func (o SliceUsgCtrlInfoSm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SliceUsgCtrlInfoSm) ToMap() (map[string]any, error) {

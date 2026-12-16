@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EventReportingRequirement type satisfies the MappedNullable interface at compile time
@@ -451,6 +451,14 @@ func (o *EventReportingRequirement) HasHistAnaTimePeriod() bool {
 // SetHistAnaTimePeriod gets a reference to the given TimeWindow and assigns it to the HistAnaTimePeriod field.
 func (o *EventReportingRequirement) SetHistAnaTimePeriod(v TimeWindow) {
 	o.HistAnaTimePeriod = &v
+}
+
+func (o EventReportingRequirement) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EventReportingRequirement) ToMap() (map[string]any, error) {

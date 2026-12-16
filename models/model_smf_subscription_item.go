@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SmfSubscriptionItem type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &SmfSubscriptionItem{}
 
 // SmfSubscriptionItem Contains info about a single SMF event subscription
 type SmfSubscriptionItem struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	SmfInstanceId string `json:"smfInstanceId" yaml:"smfInstanceId"`
 	// String providing an URI formatted according to RFC 3986.
 	SubscriptionId string       `json:"subscriptionId" yaml:"subscriptionId"`
@@ -133,6 +133,14 @@ func (o *SmfSubscriptionItem) HasContextInfo() bool {
 // SetContextInfo gets a reference to the given ContextInfo and assigns it to the ContextInfo field.
 func (o *SmfSubscriptionItem) SetContextInfo(v ContextInfo) {
 	o.ContextInfo = &v
+}
+
+func (o SmfSubscriptionItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmfSubscriptionItem) ToMap() (map[string]any, error) {

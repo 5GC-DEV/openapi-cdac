@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ExemptionInd type satisfies the MappedNullable interface at compile time
@@ -157,6 +157,14 @@ func (o *ExemptionInd) HasSnssaiDnnCongestion() bool {
 // SetSnssaiDnnCongestion gets a reference to the given bool and assigns it to the SnssaiDnnCongestion field.
 func (o *ExemptionInd) SetSnssaiDnnCongestion(v bool) {
 	o.SnssaiDnnCongestion = &v
+}
+
+func (o ExemptionInd) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ExemptionInd) ToMap() (map[string]any, error) {

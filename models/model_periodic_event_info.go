@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PeriodicEventInfo type satisfies the MappedNullable interface at compile time
@@ -167,6 +167,14 @@ func (o *PeriodicEventInfo) HasReportingIntervalMs() bool {
 // SetReportingIntervalMs gets a reference to the given int32 and assigns it to the ReportingIntervalMs field.
 func (o *PeriodicEventInfo) SetReportingIntervalMs(v int32) {
 	o.ReportingIntervalMs = &v
+}
+
+func (o PeriodicEventInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PeriodicEventInfo) ToMap() (map[string]any, error) {

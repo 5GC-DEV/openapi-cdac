@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RelativeCartesianLocation type satisfies the MappedNullable interface at compile time
@@ -134,6 +134,14 @@ func (o *RelativeCartesianLocation) HasZ() bool {
 // SetZ gets a reference to the given float32 and assigns it to the Z field.
 func (o *RelativeCartesianLocation) SetZ(v float32) {
 	o.Z = &v
+}
+
+func (o RelativeCartesianLocation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RelativeCartesianLocation) ToMap() (map[string]any, error) {

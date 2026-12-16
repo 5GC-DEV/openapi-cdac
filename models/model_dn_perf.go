@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DnPerf type satisfies the MappedNullable interface at compile time
@@ -238,6 +238,14 @@ func (o *DnPerf) HasTemporalValidCon() bool {
 // SetTemporalValidCon gets a reference to the given TimeWindow and assigns it to the TemporalValidCon field.
 func (o *DnPerf) SetTemporalValidCon(v TimeWindow) {
 	o.TemporalValidCon = &v
+}
+
+func (o DnPerf) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DnPerf) ToMap() (map[string]any, error) {

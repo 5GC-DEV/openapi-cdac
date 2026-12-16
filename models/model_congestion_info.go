@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the CongestionInfo type satisfies the MappedNullable interface at compile time
@@ -224,6 +224,14 @@ func (o *CongestionInfo) HasTopAppListDl() bool {
 // SetTopAppListDl gets a reference to the given []TopApplication and assigns it to the TopAppListDl field.
 func (o *CongestionInfo) SetTopAppListDl(v []TopApplication) {
 	o.TopAppListDl = v
+}
+
+func (o CongestionInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o CongestionInfo) ToMap() (map[string]any, error) {

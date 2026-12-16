@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ScheduledCommunicationTimeRm type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &ScheduledCommunicationTimeRm{}
 
-// ScheduledCommunicationTimeRm struct for ScheduledCommunicationTimeRm
+// ScheduledCommunicationTimeRm This data type is defined in the same way as the 'ScheduledCommunicationTime' data type, but with the OpenAPI 'nullable: true' property.
 type ScheduledCommunicationTimeRm struct {
 	// Identifies the day(s) of the week. If absent, it indicates every day of the week.
 	DaysOfWeek []int32 `json:"daysOfWeek,omitempty" yaml:"daysOfWeek,omitempty"`
@@ -148,6 +148,14 @@ func (o *ScheduledCommunicationTimeRm) HasTimeOfDayEnd() bool {
 // SetTimeOfDayEnd gets a reference to the given string and assigns it to the TimeOfDayEnd field.
 func (o *ScheduledCommunicationTimeRm) SetTimeOfDayEnd(v string) {
 	o.TimeOfDayEnd = &v
+}
+
+func (o ScheduledCommunicationTimeRm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ScheduledCommunicationTimeRm) ToMap() (map[string]any, error) {

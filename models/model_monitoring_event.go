@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MonitoringEvent type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *MonitoringEvent) HasRevokedCause() bool {
 // SetRevokedCause gets a reference to the given RevokedCause and assigns it to the RevokedCause field.
 func (o *MonitoringEvent) SetRevokedCause(v RevokedCause) {
 	o.RevokedCause = &v
+}
+
+func (o MonitoringEvent) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MonitoringEvent) ToMap() (map[string]any, error) {

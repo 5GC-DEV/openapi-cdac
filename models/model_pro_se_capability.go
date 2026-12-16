@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ProSeCapability type satisfies the MappedNullable interface at compile time
@@ -416,6 +416,14 @@ func (o *ProSeCapability) HasProseL3EndUe() bool {
 // SetProseL3EndUe gets a reference to the given bool and assigns it to the ProseL3EndUe field.
 func (o *ProSeCapability) SetProseL3EndUe(v bool) {
 	o.ProseL3EndUe = &v
+}
+
+func (o ProSeCapability) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ProSeCapability) ToMap() (map[string]any, error) {

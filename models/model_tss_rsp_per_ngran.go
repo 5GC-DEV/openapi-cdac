@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TssRspPerNgran type satisfies the MappedNullable interface at compile time
@@ -140,6 +140,14 @@ func (o *TssRspPerNgran) HasTssContainer() bool {
 // SetTssContainer gets a reference to the given N2InfoContent and assigns it to the TssContainer field.
 func (o *TssRspPerNgran) SetTssContainer(v N2InfoContent) {
 	o.TssContainer = &v
+}
+
+func (o TssRspPerNgran) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TssRspPerNgran) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PointAltitude type satisfies the MappedNullable interface at compile time
@@ -115,6 +115,14 @@ func (o *PointAltitude) HasAltitude() bool {
 // SetAltitude gets a reference to the given float64 and assigns it to the Altitude field.
 func (o *PointAltitude) SetAltitude(v float64) {
 	o.Altitude = &v
+}
+
+func (o PointAltitude) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PointAltitude) ToMap() (map[string]any, error) {

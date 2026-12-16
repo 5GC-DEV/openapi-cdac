@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QosFlowTunnel type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *QosFlowTunnel) GetTunnelInfoOk() (*TunnelInfo, bool) {
 // SetTunnelInfo sets field value
 func (o *QosFlowTunnel) SetTunnelInfo(v TunnelInfo) {
 	o.TunnelInfo = v
+}
+
+func (o QosFlowTunnel) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QosFlowTunnel) ToMap() (map[string]any, error) {

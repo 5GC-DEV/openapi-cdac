@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the L4sSupport type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *L4sSupport) HasFlows() bool {
 // SetFlows gets a reference to the given []Flows and assigns it to the Flows field.
 func (o *L4sSupport) SetFlows(v []Flows) {
 	o.Flows = v
+}
+
+func (o L4sSupport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o L4sSupport) ToMap() (map[string]any, error) {

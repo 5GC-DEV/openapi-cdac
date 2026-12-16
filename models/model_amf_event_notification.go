@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AmfEventNotification type satisfies the MappedNullable interface at compile time
@@ -178,6 +178,14 @@ func (o *AmfEventNotification) HasEventSubsSyncInfo() bool {
 // SetEventSubsSyncInfo gets a reference to the given AmfEventSubsSyncInfo and assigns it to the EventSubsSyncInfo field.
 func (o *AmfEventNotification) SetEventSubsSyncInfo(v AmfEventSubsSyncInfo) {
 	o.EventSubsSyncInfo = &v
+}
+
+func (o AmfEventNotification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AmfEventNotification) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QosFlowNotifyItem type satisfies the MappedNullable interface at compile time
@@ -165,6 +165,14 @@ func (o *QosFlowNotifyItem) HasNullQoSProfileIndex() bool {
 // SetNullQoSProfileIndex gets a reference to the given bool and assigns it to the NullQoSProfileIndex field.
 func (o *QosFlowNotifyItem) SetNullQoSProfileIndex(v bool) {
 	o.NullQoSProfileIndex = &v
+}
+
+func (o QosFlowNotifyItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QosFlowNotifyItem) ToMap() (map[string]any, error) {

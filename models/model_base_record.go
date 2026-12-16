@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the BaseRecord type satisfies the MappedNullable interface at compile time
@@ -74,6 +74,14 @@ func (o *BaseRecord) GetTimestampOk() (*time.Time, bool) {
 // SetTimestamp sets field value
 func (o *BaseRecord) SetTimestamp(v time.Time) {
 	o.Timestamp = v
+}
+
+func (o BaseRecord) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o BaseRecord) ToMap() (map[string]any, error) {

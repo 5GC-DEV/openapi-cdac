@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the HsmfUpdateError type satisfies the MappedNullable interface at compile time
@@ -241,6 +241,14 @@ func (o *HsmfUpdateError) HasRecoveryTime() bool {
 // SetRecoveryTime gets a reference to the given time.Time and assigns it to the RecoveryTime field.
 func (o *HsmfUpdateError) SetRecoveryTime(v time.Time) {
 	o.RecoveryTime = &v
+}
+
+func (o HsmfUpdateError) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o HsmfUpdateError) ToMap() (map[string]any, error) {

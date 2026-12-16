@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RouteToLocation type satisfies the MappedNullable interface at compile time
@@ -30,10 +30,10 @@ var _ openapi.MappedNullable = &RouteToLocation{}
 // RouteToLocation At least one of the \"routeInfo\" attribute and the \"routeProfId\" attribute shall be included in the \"RouteToLocation\" data type.
 type RouteToLocation struct {
 	// DNAI (Data network access identifier), see clause 5.6.7 of 3GPP TS 23.501.
-	Dnai      string
-	RouteInfo NullableRouteInformation
+	Dnai      string                   `json:"dnai" yaml:"dnai"`
+	RouteInfo NullableRouteInformation `json:"routeInfo" yaml:"routeInfo,omitempty"`
 	// Identifies the routing profile Id.
-	RouteProfId openapi.NullableString
+	RouteProfId openapi.NullableString `json:"routeProfId" yaml:"routeProfId,omitempty"`
 }
 
 // NewRouteToLocation instantiates a new RouteToLocation object
@@ -161,6 +161,14 @@ func (o *RouteToLocation) SetRouteProfIdNil() {
 // UnsetRouteProfId ensures that no value is present for RouteProfId, not even an explicit nil
 func (o *RouteToLocation) UnsetRouteProfId() {
 	o.RouteProfId.Unset()
+}
+
+func (o RouteToLocation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RouteToLocation) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SubscriptionDataSets type satisfies the MappedNullable interface at compile time
@@ -651,6 +651,14 @@ func (o *SubscriptionDataSets) HasA2xData() bool {
 // SetA2xData gets a reference to the given A2xSubscriptionData and assigns it to the A2xData field.
 func (o *SubscriptionDataSets) SetA2xData(v A2xSubscriptionData) {
 	o.A2xData = &v
+}
+
+func (o SubscriptionDataSets) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SubscriptionDataSets) ToMap() (map[string]any, error) {

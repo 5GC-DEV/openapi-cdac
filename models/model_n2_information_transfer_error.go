@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N2InformationTransferError type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *N2InformationTransferError) HasPwsErrorInfo() bool {
 // SetPwsErrorInfo gets a reference to the given PWSErrorData and assigns it to the PwsErrorInfo field.
 func (o *N2InformationTransferError) SetPwsErrorInfo(v PWSErrorData) {
 	o.PwsErrorInfo = &v
+}
+
+func (o N2InformationTransferError) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N2InformationTransferError) ToMap() (map[string]any, error) {

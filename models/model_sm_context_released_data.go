@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SmContextReleasedData type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *SmContextReleasedData) HasApnRateStatus() bool {
 // SetApnRateStatus gets a reference to the given ApnRateStatus and assigns it to the ApnRateStatus field.
 func (o *SmContextReleasedData) SetApnRateStatus(v ApnRateStatus) {
 	o.ApnRateStatus = &v
+}
+
+func (o SmContextReleasedData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmContextReleasedData) ToMap() (map[string]any, error) {

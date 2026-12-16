@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PduSessionInfo type satisfies the MappedNullable interface at compile time
@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &PduSessionInfo{}
 // PduSessionInfo indicates the DNN and S-NSSAI combination of a PDU session.
 type PduSessionInfo struct {
 	Snssai Snssai `json:"snssai" yaml:"snssai"`
-	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003;  it shall contain either a DNN Network Identifier, or a full DNN with both the Network  Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots  (e.g. \"Label1.Label2.Label3\").
+	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003; it shall contain either a DNN Network Identifier, or a full DNN with both the Network Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots (e.g. \"Label1.Label2.Label3\").
 	Dnn string `json:"dnn" yaml:"dnn"`
 }
 
@@ -99,6 +99,14 @@ func (o *PduSessionInfo) GetDnnOk() (*string, bool) {
 // SetDnn sets field value
 func (o *PduSessionInfo) SetDnn(v string) {
 	o.Dnn = v
+}
+
+func (o PduSessionInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PduSessionInfo) ToMap() (map[string]any, error) {

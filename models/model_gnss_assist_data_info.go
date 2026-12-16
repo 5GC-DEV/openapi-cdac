@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the GNSSAssistDataInfo type satisfies the MappedNullable interface at compile time
@@ -134,6 +134,14 @@ func (o *GNSSAssistDataInfo) HasSourceInfo() bool {
 // SetSourceInfo gets a reference to the given GeographicalCoordinates and assigns it to the SourceInfo field.
 func (o *GNSSAssistDataInfo) SetSourceInfo(v GeographicalCoordinates) {
 	o.SourceInfo = &v
+}
+
+func (o GNSSAssistDataInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o GNSSAssistDataInfo) ToMap() (map[string]any, error) {

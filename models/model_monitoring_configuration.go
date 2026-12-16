@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MonitoringConfiguration type satisfies the MappedNullable interface at compile time
@@ -675,6 +675,14 @@ func (o *MonitoringConfiguration) HasMonitoringSuspension() bool {
 // SetMonitoringSuspension gets a reference to the given MonitoringSuspension and assigns it to the MonitoringSuspension field.
 func (o *MonitoringConfiguration) SetMonitoringSuspension(v MonitoringSuspension) {
 	o.MonitoringSuspension = &v
+}
+
+func (o MonitoringConfiguration) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MonitoringConfiguration) ToMap() (map[string]any, error) {

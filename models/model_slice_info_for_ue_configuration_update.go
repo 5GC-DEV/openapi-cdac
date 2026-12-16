@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SliceInfoForUEConfigurationUpdate type satisfies the MappedNullable interface at compile time
@@ -384,6 +384,14 @@ func (o *SliceInfoForUEConfigurationUpdate) HasNsagSupported() bool {
 // SetNsagSupported gets a reference to the given bool and assigns it to the NsagSupported field.
 func (o *SliceInfoForUEConfigurationUpdate) SetNsagSupported(v bool) {
 	o.NsagSupported = &v
+}
+
+func (o SliceInfoForUEConfigurationUpdate) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SliceInfoForUEConfigurationUpdate) ToMap() (map[string]any, error) {

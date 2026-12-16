@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SubscriptionData type satisfies the MappedNullable interface at compile time
@@ -45,7 +45,7 @@ type SubscriptionData struct {
 	NotifCondition *NotifCondition `json:"notifCondition,omitempty" yaml:"notifCondition,omitempty"`
 	ReqNfType      *NFType         `json:"reqNfType,omitempty" yaml:"reqNfType,omitempty"`
 	// Fully Qualified Domain Name
-	ReqNfFqdn         *string      `json:"reqNfFqdn,omitempty" yaml:"reqNfFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	ReqNfFqdn         *string      `json:"reqNfFqdn,omitempty" yaml:"reqNfFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	ReqSnssais        []Snssai     `json:"reqSnssais,omitempty" yaml:"reqSnssais,omitempty"`
 	ReqPerPlmnSnssais []PlmnSnssai `json:"reqPerPlmnSnssais,omitempty" yaml:"reqPerPlmnSnssais,omitempty"`
 	ReqPlmnList       []PlmnId     `json:"reqPlmnList,omitempty" yaml:"reqPlmnList,omitempty"`
@@ -59,7 +59,7 @@ type SubscriptionData struct {
 	HnrfUri              *string `json:"hnrfUri,omitempty" yaml:"hnrfUri,omitempty"`
 	OnboardingCapability *bool   `json:"onboardingCapability,omitempty" yaml:"onboardingCapability,omitempty"`
 	// Fully Qualified Domain Name
-	TargetHni         *string `json:"targetHni,omitempty" yaml:"targetHni,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	TargetHni         *string `json:"targetHni,omitempty" yaml:"targetHni,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	PreferredLocality *string `json:"preferredLocality,omitempty" yaml:"preferredLocality,omitempty"`
 	// A map (list of key-value pairs) where the key of the map represents the relative priority, for the requester, of each locality description among the list of locality descriptions in this query parameter, encoded as \"1\" (highest priority\"), \"2\", \"3\", …, \"n\" (lowest priority)
 	ExtPreferredLocality        *map[string][]LocalityDescription `json:"extPreferredLocality,omitempty" yaml:"extPreferredLocality,omitempty"`
@@ -882,6 +882,14 @@ func (o *SubscriptionData) HasCompleteProfileSubscription() bool {
 // SetCompleteProfileSubscription gets a reference to the given bool and assigns it to the CompleteProfileSubscription field.
 func (o *SubscriptionData) SetCompleteProfileSubscription(v bool) {
 	o.CompleteProfileSubscription = &v
+}
+
+func (o SubscriptionData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SubscriptionData) ToMap() (map[string]any, error) {

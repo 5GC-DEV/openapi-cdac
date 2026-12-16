@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LossConnectivityReport type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *LossConnectivityReport) GetLossOfConnectReasonOk() (*LossOfConnectivity
 // SetLossOfConnectReason sets field value
 func (o *LossConnectivityReport) SetLossOfConnectReason(v LossOfConnectivityReason) {
 	o.LossOfConnectReason = v
+}
+
+func (o LossConnectivityReport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LossConnectivityReport) ToMap() (map[string]any, error) {

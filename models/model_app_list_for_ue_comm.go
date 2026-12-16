@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AppListForUeComm type satisfies the MappedNullable interface at compile time
@@ -209,6 +209,14 @@ func (o *AppListForUeComm) HasSpatialValidity() bool {
 // SetSpatialValidity gets a reference to the given NetworkAreaInfo and assigns it to the SpatialValidity field.
 func (o *AppListForUeComm) SetSpatialValidity(v NetworkAreaInfo) {
 	o.SpatialValidity = &v
+}
+
+func (o AppListForUeComm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AppListForUeComm) ToMap() (map[string]any, error) {

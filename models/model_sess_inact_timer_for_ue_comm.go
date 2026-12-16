@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SessInactTimerForUeComm type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *SessInactTimerForUeComm) GetSessInactiveTimerOk() (*int32, bool) {
 // SetSessInactiveTimer sets field value
 func (o *SessInactTimerForUeComm) SetSessInactiveTimer(v int32) {
 	o.SessInactiveTimer = v
+}
+
+func (o SessInactTimerForUeComm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SessInactTimerForUeComm) ToMap() (map[string]any, error) {

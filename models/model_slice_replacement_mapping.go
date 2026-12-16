@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SliceReplacementMapping type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *SliceReplacementMapping) GetAltSnssaiOk() (*Snssai, bool) {
 // SetAltSnssai sets field value
 func (o *SliceReplacementMapping) SetAltSnssai(v Snssai) {
 	o.AltSnssai = v
+}
+
+func (o SliceReplacementMapping) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SliceReplacementMapping) ToMap() (map[string]any, error) {

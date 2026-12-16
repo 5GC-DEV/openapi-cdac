@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NssfEventNotification type satisfies the MappedNullable interface at compile time
@@ -32,7 +32,7 @@ var _ openapi.MappedNullable = &NssfEventNotification{}
 type NssfEventNotification struct {
 	SubscriptionId                  string                            `json:"subscriptionId" yaml:"subscriptionId"`
 	AuthorizedNssaiAvailabilityData []AuthorizedNssaiAvailabilityData `json:"authorizedNssaiAvailabilityData,omitempty" yaml:"authorizedNssaiAvailabilityData,omitempty"`
-	// Indicate the impacted S-NSSAIs, the current status for each reported S-NSSAI, and  if available the alternative S-NSSAI per impacted S-NSSAI for the S-NSSAIs that are  reported as being not available.
+	// Indicate the impacted S-NSSAIs, the current status for each reported S-NSSAI, and if available the alternative S-NSSAI per impacted S-NSSAI for the S-NSSAIs that are reported as being not available.
 	AltNssai           []SnssaiReplaceInfo `json:"altNssai,omitempty" yaml:"altNssai,omitempty"`
 	UnavailableNsiList []string            `json:"unavailableNsiList,omitempty" yaml:"unavailableNsiList,omitempty"`
 	// A map(list of key-value pairs where single Nssai serves as key) of the current validity time
@@ -207,6 +207,14 @@ func (o *NssfEventNotification) HasNssaiValidityTimeInfo() bool {
 // SetNssaiValidityTimeInfo gets a reference to the given map[string]time.Time and assigns it to the NssaiValidityTimeInfo field.
 func (o *NssfEventNotification) SetNssaiValidityTimeInfo(v map[string]time.Time) {
 	o.NssaiValidityTimeInfo = &v
+}
+
+func (o NssfEventNotification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NssfEventNotification) ToMap() (map[string]any, error) {

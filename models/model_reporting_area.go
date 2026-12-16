@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ReportingArea type satisfies the MappedNullable interface at compile time
@@ -171,6 +171,14 @@ func (o *ReportingArea) HasNcgi() bool {
 // SetNcgi gets a reference to the given Ncgi and assigns it to the Ncgi field.
 func (o *ReportingArea) SetNcgi(v Ncgi) {
 	o.Ncgi = &v
+}
+
+func (o ReportingArea) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ReportingArea) ToMap() (map[string]any, error) {

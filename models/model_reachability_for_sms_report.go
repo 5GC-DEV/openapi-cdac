@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ReachabilityForSmsReport type satisfies the MappedNullable interface at compile time
@@ -107,6 +107,14 @@ func (o *ReachabilityForSmsReport) HasMaxAvailabilityTime() bool {
 // SetMaxAvailabilityTime gets a reference to the given time.Time and assigns it to the MaxAvailabilityTime field.
 func (o *ReachabilityForSmsReport) SetMaxAvailabilityTime(v time.Time) {
 	o.MaxAvailabilityTime = &v
+}
+
+func (o ReachabilityForSmsReport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ReachabilityForSmsReport) ToMap() (map[string]any, error) {

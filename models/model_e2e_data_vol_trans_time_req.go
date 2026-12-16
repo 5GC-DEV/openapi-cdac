@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the E2eDataVolTransTimeReq type satisfies the MappedNullable interface at compile time
@@ -30,19 +30,19 @@ var _ openapi.MappedNullable = &E2eDataVolTransTimeReq{}
 
 // E2eDataVolTransTimeReq Represents other E2E data volume transfer time analytics requirements.
 type E2eDataVolTransTimeReq struct {
-	Criterion *E2eDataVolTransTimeCriterion
-	Order     *MatchingDirection
+	Criterion *E2eDataVolTransTimeCriterion `json:"criterion,omitempty" yaml:"criterion,omitempty"`
+	Order     *MatchingDirection            `json:"order,omitempty" yaml:"order,omitempty"`
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible.
-	HighTransTmThr *int32
+	HighTransTmThr *int32 `json:"highTransTmThr,omitempty" yaml:"highTransTmThr,omitempty"`
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible.
-	LowTransTmThr *int32
+	LowTransTmThr *int32 `json:"lowTransTmThr,omitempty" yaml:"lowTransTmThr,omitempty"`
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible.
-	RepeatDataTrans *int32
+	RepeatDataTrans *int32 `json:"repeatDataTrans,omitempty" yaml:"repeatDataTrans,omitempty"`
 	// string with format 'date-time' as defined in OpenAPI.
-	TsIntervalDataTrans *time.Time
-	DataVolume          NullableDataVolume
+	TsIntervalDataTrans *time.Time         `json:"tsIntervalDataTrans,omitempty" yaml:"tsIntervalDataTrans,omitempty"`
+	DataVolume          NullableDataVolume `json:"dataVolume" yaml:"dataVolume,omitempty"`
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible.
-	MaxNumberUes *int32
+	MaxNumberUes *int32 `json:"maxNumberUes,omitempty" yaml:"maxNumberUes,omitempty"`
 }
 
 // NewE2eDataVolTransTimeReq instantiates a new E2eDataVolTransTimeReq object
@@ -327,6 +327,14 @@ func (o *E2eDataVolTransTimeReq) HasMaxNumberUes() bool {
 // SetMaxNumberUes gets a reference to the given int32 and assigns it to the MaxNumberUes field.
 func (o *E2eDataVolTransTimeReq) SetMaxNumberUes(v int32) {
 	o.MaxNumberUes = &v
+}
+
+func (o E2eDataVolTransTimeReq) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o E2eDataVolTransTimeReq) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ProseSubscriptionData type satisfies the MappedNullable interface at compile time
@@ -31,7 +31,7 @@ var _ openapi.MappedNullable = &ProseSubscriptionData{}
 type ProseSubscriptionData struct {
 	ProseServiceAuth *ProseServiceAuth `json:"proseServiceAuth,omitempty" yaml:"proseServiceAuth,omitempty"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	NrUePc5Ambr      *string            `json:"nrUePc5Ambr,omitempty" yaml:"nrUePc5Ambr,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	NrUePc5Ambr      *string            `json:"nrUePc5Ambr,omitempty" yaml:"nrUePc5Ambr,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	ProseAllowedPlmn []ProSeAllowedPlmn `json:"proseAllowedPlmn,omitempty" yaml:"proseAllowedPlmn,omitempty"`
 }
 
@@ -146,6 +146,14 @@ func (o *ProseSubscriptionData) HasProseAllowedPlmn() bool {
 // SetProseAllowedPlmn gets a reference to the given []ProSeAllowedPlmn and assigns it to the ProseAllowedPlmn field.
 func (o *ProseSubscriptionData) SetProseAllowedPlmn(v []ProSeAllowedPlmn) {
 	o.ProseAllowedPlmn = v
+}
+
+func (o ProseSubscriptionData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ProseSubscriptionData) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NwdafData type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &NwdafData{}
 
 // NwdafData Indicates the list of Analytic ID(s) per NWDAF instance ID used for the PDU Session consumed by the SMF.
 type NwdafData struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	NwdafInstanceId string       `json:"nwdafInstanceId" yaml:"nwdafInstanceId"`
 	NwdafEvents     []NwdafEvent `json:"nwdafEvents,omitempty" yaml:"nwdafEvents,omitempty"`
 }
@@ -106,6 +106,14 @@ func (o *NwdafData) HasNwdafEvents() bool {
 // SetNwdafEvents gets a reference to the given []NwdafEvent and assigns it to the NwdafEvents field.
 func (o *NwdafData) SetNwdafEvents(v []NwdafEvent) {
 	o.NwdafEvents = v
+}
+
+func (o NwdafData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NwdafData) ToMap() (map[string]any, error) {

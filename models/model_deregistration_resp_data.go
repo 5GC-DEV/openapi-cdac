@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DeregistrationRespData type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *DeregistrationRespData) HasSmfEventRemovedInd() bool {
 // SetSmfEventRemovedInd gets a reference to the given bool and assigns it to the SmfEventRemovedInd field.
 func (o *DeregistrationRespData) SetSmfEventRemovedInd(v bool) {
 	o.SmfEventRemovedInd = &v
+}
+
+func (o DeregistrationRespData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DeregistrationRespData) ToMap() (map[string]any, error) {

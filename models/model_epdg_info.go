@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EpdgInfo type satisfies the MappedNullable interface at compile time
@@ -29,8 +29,8 @@ var _ openapi.MappedNullable = &EpdgInfo{}
 
 // EpdgInfo Information of the ePDG end-points
 type EpdgInfo struct {
-	Ipv4EndpointAddresses []string
-	Ipv6EndpointAddresses []string
+	Ipv4EndpointAddresses []string `json:"ipv4EndpointAddresses,omitempty" yaml:"ipv4EndpointAddresses,omitempty"`
+	Ipv6EndpointAddresses []string `json:"ipv6EndpointAddresses,omitempty" yaml:"ipv6EndpointAddresses,omitempty"`
 }
 
 // NewEpdgInfo instantiates a new EpdgInfo object
@@ -112,6 +112,14 @@ func (o *EpdgInfo) HasIpv6EndpointAddresses() bool {
 // SetIpv6EndpointAddresses gets a reference to the given []string and assigns it to the Ipv6EndpointAddresses field.
 func (o *EpdgInfo) SetIpv6EndpointAddresses(v []string) {
 	o.Ipv6EndpointAddresses = v
+}
+
+func (o EpdgInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EpdgInfo) ToMap() (map[string]any, error) {

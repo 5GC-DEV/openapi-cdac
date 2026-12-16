@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the VolumeTimedReport type satisfies the MappedNullable interface at compile time
@@ -155,6 +155,14 @@ func (o *VolumeTimedReport) GetUplinkVolumeOk() (*int64, bool) {
 // SetUplinkVolume sets field value
 func (o *VolumeTimedReport) SetUplinkVolume(v int64) {
 	o.UplinkVolume = v
+}
+
+func (o VolumeTimedReport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o VolumeTimedReport) ToMap() (map[string]any, error) {

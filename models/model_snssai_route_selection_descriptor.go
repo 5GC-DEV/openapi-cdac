@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SnssaiRouteSelectionDescriptor type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *SnssaiRouteSelectionDescriptor) HasDnnRouteSelDescs() bool {
 // SetDnnRouteSelDescs gets a reference to the given []DnnRouteSelectionDescriptor and assigns it to the DnnRouteSelDescs field.
 func (o *SnssaiRouteSelectionDescriptor) SetDnnRouteSelDescs(v []DnnRouteSelectionDescriptor) {
 	o.DnnRouteSelDescs = v
+}
+
+func (o SnssaiRouteSelectionDescriptor) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SnssaiRouteSelectionDescriptor) ToMap() (map[string]any, error) {

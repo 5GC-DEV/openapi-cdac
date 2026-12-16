@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MediaStreamingAccess type satisfies the MappedNullable interface at compile time
@@ -243,6 +243,14 @@ func (o *MediaStreamingAccess) HasConnectionMetrics() bool {
 // SetConnectionMetrics gets a reference to the given MediaStreamingAccessConnectionMetrics and assigns it to the ConnectionMetrics field.
 func (o *MediaStreamingAccess) SetConnectionMetrics(v MediaStreamingAccessConnectionMetrics) {
 	o.ConnectionMetrics = &v
+}
+
+func (o MediaStreamingAccess) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MediaStreamingAccess) ToMap() (map[string]any, error) {

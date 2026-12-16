@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the BackupAmfInfo type satisfies the MappedNullable interface at compile time
@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &BackupAmfInfo{}
 // BackupAmfInfo Provides details of the Backup AMF.
 type BackupAmfInfo struct {
 	// Fully Qualified Domain Name
-	BackupAmf string `json:"backupAmf" yaml:"backupAmf" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	BackupAmf string `json:"backupAmf" yaml:"backupAmf" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	// If present, this IE shall contain the list of GUAMI(s) (supported by the AMF) for which the backupAmf IE applies.
 	GuamiList []Guami `json:"guamiList,omitempty" yaml:"guamiList,omitempty"`
 }
@@ -107,6 +107,14 @@ func (o *BackupAmfInfo) HasGuamiList() bool {
 // SetGuamiList gets a reference to the given []Guami and assigns it to the GuamiList field.
 func (o *BackupAmfInfo) SetGuamiList(v []Guami) {
 	o.GuamiList = v
+}
+
+func (o BackupAmfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o BackupAmfInfo) ToMap() (map[string]any, error) {

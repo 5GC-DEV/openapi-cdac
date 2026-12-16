@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RetainabilityThreshold type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &RetainabilityThreshold{}
 
-// RetainabilityThreshold struct for RetainabilityThreshold
+// RetainabilityThreshold Represents a QoS flow retainability threshold.
 type RetainabilityThreshold struct {
 }
 
@@ -46,6 +46,14 @@ func NewRetainabilityThreshold() *RetainabilityThreshold {
 func NewRetainabilityThresholdWithDefaults() *RetainabilityThreshold {
 	this := RetainabilityThreshold{}
 	return &this
+}
+
+func (o RetainabilityThreshold) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RetainabilityThreshold) ToMap() (map[string]any, error) {

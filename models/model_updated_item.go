@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UpdatedItem type satisfies the MappedNullable interface at compile time
@@ -101,6 +101,14 @@ func (o *UpdatedItem) GetValueOk() (*any, bool) {
 // SetValue sets field value
 func (o *UpdatedItem) SetValue(v any) {
 	o.Value = v
+}
+
+func (o UpdatedItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UpdatedItem) ToMap() (map[string]any, error) {

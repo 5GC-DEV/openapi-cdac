@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AusfInfo type satisfies the MappedNullable interface at compile time
@@ -179,6 +179,14 @@ func (o *AusfInfo) HasSuciInfos() bool {
 // SetSuciInfos gets a reference to the given []SuciInfo and assigns it to the SuciInfos field.
 func (o *AusfInfo) SetSuciInfos(v []SuciInfo) {
 	o.SuciInfos = v
+}
+
+func (o AusfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AusfInfo) ToMap() (map[string]any, error) {

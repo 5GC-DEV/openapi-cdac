@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RefToBinaryData type satisfies the MappedNullable interface at compile time
@@ -73,6 +73,14 @@ func (o *RefToBinaryData) GetContentIdOk() (*string, bool) {
 // SetContentId sets field value
 func (o *RefToBinaryData) SetContentId(v string) {
 	o.ContentId = v
+}
+
+func (o RefToBinaryData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RefToBinaryData) ToMap() (map[string]any, error) {

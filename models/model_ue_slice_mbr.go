@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeSliceMbr type satisfies the MappedNullable interface at compile time
@@ -132,6 +132,14 @@ func (o *UeSliceMbr) HasMappedHomeSnssai() bool {
 // SetMappedHomeSnssai gets a reference to the given Snssai and assigns it to the MappedHomeSnssai field.
 func (o *UeSliceMbr) SetMappedHomeSnssai(v Snssai) {
 	o.MappedHomeSnssai = &v
+}
+
+func (o UeSliceMbr) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeSliceMbr) ToMap() (map[string]any, error) {

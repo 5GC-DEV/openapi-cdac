@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PatchBdtPolicy type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *PatchBdtPolicy) HasBdtReqData() bool {
 // SetBdtReqData gets a reference to the given BdtReqDataPatch and assigns it to the BdtReqData field.
 func (o *PatchBdtPolicy) SetBdtReqData(v BdtReqDataPatch) {
 	o.BdtReqData = &v
+}
+
+func (o PatchBdtPolicy) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PatchBdtPolicy) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TsctsfInfo type satisfies the MappedNullable interface at compile time
@@ -212,6 +212,14 @@ func (o *TsctsfInfo) HasInternalGroupIdentifiersRanges() bool {
 // SetInternalGroupIdentifiersRanges gets a reference to the given []InternalGroupIdRange and assigns it to the InternalGroupIdentifiersRanges field.
 func (o *TsctsfInfo) SetInternalGroupIdentifiersRanges(v []InternalGroupIdRange) {
 	o.InternalGroupIdentifiersRanges = v
+}
+
+func (o TsctsfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TsctsfInfo) ToMap() (map[string]any, error) {

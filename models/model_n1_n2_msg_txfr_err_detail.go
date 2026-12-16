@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N1N2MsgTxfrErrDetail type satisfies the MappedNullable interface at compile time
@@ -147,6 +147,14 @@ func (o *N1N2MsgTxfrErrDetail) HasMaxWaitingTime() bool {
 // SetMaxWaitingTime gets a reference to the given int32 and assigns it to the MaxWaitingTime field.
 func (o *N1N2MsgTxfrErrDetail) SetMaxWaitingTime(v int32) {
 	o.MaxWaitingTime = &v
+}
+
+func (o N1N2MsgTxfrErrDetail) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N1N2MsgTxfrErrDetail) ToMap() (map[string]any, error) {

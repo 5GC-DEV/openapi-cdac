@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AccessTokenReq type satisfies the MappedNullable interface at compile time
@@ -41,7 +41,7 @@ type AccessTokenReq struct {
 	RequesterPlmnList   []PlmnId `json:"requesterPlmnList,omitempty" yaml:"requesterPlmnList,omitempty"`
 	RequesterSnssaiList []Snssai `json:"requesterSnssaiList,omitempty" yaml:"requesterSnssaiList,omitempty"`
 	// Fully Qualified Domain Name
-	RequesterFqdn     *string     `json:"requesterFqdn,omitempty" yaml:"requesterFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	RequesterFqdn     *string     `json:"requesterFqdn,omitempty" yaml:"requesterFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	RequesterSnpnList []PlmnIdNid `json:"requesterSnpnList,omitempty" yaml:"requesterSnpnList,omitempty"`
 	TargetPlmn        *PlmnId     `json:"targetPlmn,omitempty" yaml:"targetPlmn,omitempty"`
 	TargetSnpn        *PlmnIdNid  `json:"targetSnpn,omitempty" yaml:"targetSnpn,omitempty"`
@@ -659,6 +659,14 @@ func (o *AccessTokenReq) HasSourceNfInstanceId() bool {
 // SetSourceNfInstanceId gets a reference to the given string and assigns it to the SourceNfInstanceId field.
 func (o *AccessTokenReq) SetSourceNfInstanceId(v string) {
 	o.SourceNfInstanceId = &v
+}
+
+func (o AccessTokenReq) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AccessTokenReq) ToMap() (map[string]any, error) {

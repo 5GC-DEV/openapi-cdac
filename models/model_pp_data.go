@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PpData type satisfies the MappedNullable interface at compile time
@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &PpData{}
 // PpData struct for PpData
 type PpData struct {
 	CommunicationCharacteristics NullableCommunicationCharacteristics `json:"communicationCharacteristics" yaml:"communicationCharacteristics,omitempty"`
-	// A string used to indicate the features supported by an API that is used as defined in clause  6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in  hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\",  \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in  table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
+	// A string used to indicate the features supported by an API that is used as defined in clause 6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\", \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
 	SupportedFeatures             *string                              `json:"supportedFeatures,omitempty" yaml:"supportedFeatures,omitempty" validate:"regexp=^[A-Fa-f0-9]*$"`
 	ExpectedUeBehaviourParameters NullableExpectedUeBehaviour          `json:"expectedUeBehaviourParameters" yaml:"expectedUeBehaviourParameters,omitempty"`
 	ExpectedUeBehaviourExtension  NullableExpectedUeBehaviourExtension `json:"expectedUeBehaviourExtension" yaml:"expectedUeBehaviourExtension,omitempty"`
@@ -620,6 +620,14 @@ func (o *PpData) HasSliceUsageControlInfos() bool {
 // SetSliceUsageControlInfos gets a reference to the given []SliceUsageControlInfo and assigns it to the SliceUsageControlInfos field.
 func (o *PpData) SetSliceUsageControlInfos(v []SliceUsageControlInfo) {
 	o.SliceUsageControlInfos = v
+}
+
+func (o PpData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PpData) ToMap() (map[string]any, error) {

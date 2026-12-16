@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QosMonitoringReportPcf type satisfies the MappedNullable interface at compile time
@@ -38,9 +38,9 @@ type QosMonitoringReportPcf struct {
 	UlConInfo []int32 `json:"ulConInfo,omitempty" yaml:"ulConInfo,omitempty"`
 	DlConInfo []int32 `json:"dlConInfo,omitempty" yaml:"dlConInfo,omitempty"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	UlDataRate *string `json:"ulDataRate,omitempty" yaml:"ulDataRate,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	UlDataRate *string `json:"ulDataRate,omitempty" yaml:"ulDataRate,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	DlDataRate *string `json:"dlDataRate,omitempty" yaml:"dlDataRate,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	DlDataRate *string `json:"dlDataRate,omitempty" yaml:"dlDataRate,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 }
 
 // NewQosMonitoringReportPcf instantiates a new QosMonitoringReportPcf object
@@ -346,6 +346,14 @@ func (o *QosMonitoringReportPcf) HasDlDataRate() bool {
 // SetDlDataRate gets a reference to the given string and assigns it to the DlDataRate field.
 func (o *QosMonitoringReportPcf) SetDlDataRate(v string) {
 	o.DlDataRate = &v
+}
+
+func (o QosMonitoringReportPcf) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QosMonitoringReportPcf) ToMap() (map[string]any, error) {

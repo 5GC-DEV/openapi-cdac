@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PtwParameters type satisfies the MappedNullable interface at compile time
@@ -131,6 +131,14 @@ func (o *PtwParameters) HasExtendedPtwValue() bool {
 // SetExtendedPtwValue gets a reference to the given string and assigns it to the ExtendedPtwValue field.
 func (o *PtwParameters) SetExtendedPtwValue(v string) {
 	o.ExtendedPtwValue = &v
+}
+
+func (o PtwParameters) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PtwParameters) ToMap() (map[string]any, error) {

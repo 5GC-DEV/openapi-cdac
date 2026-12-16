@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EasIpReplacementInfo type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *EasIpReplacementInfo) GetTargetOk() (*EasServerAddress, bool) {
 // SetTarget sets field value
 func (o *EasIpReplacementInfo) SetTarget(v EasServerAddress) {
 	o.Target = v
+}
+
+func (o EasIpReplacementInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EasIpReplacementInfo) ToMap() (map[string]any, error) {

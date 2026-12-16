@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UncertaintyEllipsoid type satisfies the MappedNullable interface at compile time
@@ -154,6 +154,14 @@ func (o *UncertaintyEllipsoid) GetOrientationMajorOk() (*int32, bool) {
 // SetOrientationMajor sets field value
 func (o *UncertaintyEllipsoid) SetOrientationMajor(v int32) {
 	o.OrientationMajor = v
+}
+
+func (o UncertaintyEllipsoid) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UncertaintyEllipsoid) ToMap() (map[string]any, error) {

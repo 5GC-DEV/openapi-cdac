@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SnssaiTaiMapping type satisfies the MappedNullable interface at compile time
@@ -138,6 +138,14 @@ func (o *SnssaiTaiMapping) HasSupportedSnssaiList() bool {
 // SetSupportedSnssaiList gets a reference to the given []SupportedSnssai and assigns it to the SupportedSnssaiList field.
 func (o *SnssaiTaiMapping) SetSupportedSnssaiList(v []SupportedSnssai) {
 	o.SupportedSnssaiList = v
+}
+
+func (o SnssaiTaiMapping) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SnssaiTaiMapping) ToMap() (map[string]any, error) {

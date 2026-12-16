@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the StatusInfo type satisfies the MappedNullable interface at compile time
@@ -204,6 +204,14 @@ func (o *StatusInfo) HasAnType() bool {
 // SetAnType gets a reference to the given AccessType and assigns it to the AnType field.
 func (o *StatusInfo) SetAnType(v AccessType) {
 	o.AnType = &v
+}
+
+func (o StatusInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o StatusInfo) ToMap() (map[string]any, error) {

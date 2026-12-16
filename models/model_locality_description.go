@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LocalityDescription type satisfies the MappedNullable interface at compile time
@@ -131,6 +131,14 @@ func (o *LocalityDescription) HasAddlLocDescrItems() bool {
 // SetAddlLocDescrItems gets a reference to the given []LocalityDescriptionItem and assigns it to the AddlLocDescrItems field.
 func (o *LocalityDescription) SetAddlLocDescrItems(v []LocalityDescriptionItem) {
 	o.AddlLocDescrItems = v
+}
+
+func (o LocalityDescription) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LocalityDescription) ToMap() (map[string]any, error) {

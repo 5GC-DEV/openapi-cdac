@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NwdafInfo type satisfies the MappedNullable interface at compile time
@@ -344,6 +344,14 @@ func (o *NwdafInfo) HasMlAnalyticsList() bool {
 // SetMlAnalyticsList gets a reference to the given []MlAnalyticsInfo and assigns it to the MlAnalyticsList field.
 func (o *NwdafInfo) SetMlAnalyticsList(v []MlAnalyticsInfo) {
 	o.MlAnalyticsList = v
+}
+
+func (o NwdafInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NwdafInfo) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AccessTokenRsp type satisfies the MappedNullable interface at compile time
@@ -165,6 +165,14 @@ func (o *AccessTokenRsp) HasScope() bool {
 // SetScope gets a reference to the given string and assigns it to the Scope field.
 func (o *AccessTokenRsp) SetScope(v string) {
 	o.Scope = &v
+}
+
+func (o AccessTokenRsp) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AccessTokenRsp) ToMap() (map[string]any, error) {

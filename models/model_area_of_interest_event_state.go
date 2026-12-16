@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AreaOfInterestEventState type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *AreaOfInterestEventState) HasIndividualPraIdList() bool {
 // SetIndividualPraIdList gets a reference to the given []string and assigns it to the IndividualPraIdList field.
 func (o *AreaOfInterestEventState) SetIndividualPraIdList(v []string) {
 	o.IndividualPraIdList = v
+}
+
+func (o AreaOfInterestEventState) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AreaOfInterestEventState) ToMap() (map[string]any, error) {

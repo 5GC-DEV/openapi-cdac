@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PerformanceData type satisfies the MappedNullable interface at compile time
@@ -46,17 +46,17 @@ type PerformanceData struct {
 	// Unsigned integer indicating Packet Loss Rate (see clauses 5.7.2.8 and 5.7.4 of 3GPP TS 23.501), expressed in tenth of percent.
 	MaxPlrDl *int32 `json:"maxPlrDl,omitempty" yaml:"maxPlrDl,omitempty"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	ThrputUl *string `json:"thrputUl,omitempty" yaml:"thrputUl,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	ThrputUl *string `json:"thrputUl,omitempty" yaml:"thrputUl,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MaxThrputUl *string `json:"maxThrputUl,omitempty" yaml:"maxThrputUl,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MaxThrputUl *string `json:"maxThrputUl,omitempty" yaml:"maxThrputUl,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MinThrputUl *string `json:"minThrputUl,omitempty" yaml:"minThrputUl,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MinThrputUl *string `json:"minThrputUl,omitempty" yaml:"minThrputUl,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	ThrputDl *string `json:"thrputDl,omitempty" yaml:"thrputDl,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	ThrputDl *string `json:"thrputDl,omitempty" yaml:"thrputDl,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MaxThrputDl *string `json:"maxThrputDl,omitempty" yaml:"maxThrputDl,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MaxThrputDl *string `json:"maxThrputDl,omitempty" yaml:"maxThrputDl,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	MinThrputDl *string `json:"minThrputDl,omitempty" yaml:"minThrputDl,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	MinThrputDl *string `json:"minThrputDl,omitempty" yaml:"minThrputDl,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 }
 
 // NewPerformanceData instantiates a new PerformanceData object
@@ -522,6 +522,14 @@ func (o *PerformanceData) HasMinThrputDl() bool {
 // SetMinThrputDl gets a reference to the given string and assigns it to the MinThrputDl field.
 func (o *PerformanceData) SetMinThrputDl(v string) {
 	o.MinThrputDl = &v
+}
+
+func (o PerformanceData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PerformanceData) ToMap() (map[string]any, error) {

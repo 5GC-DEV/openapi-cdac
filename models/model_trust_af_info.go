@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TrustAfInfo type satisfies the MappedNullable interface at compile time
@@ -281,6 +281,14 @@ func (o *TrustAfInfo) HasTaiRangeList() bool {
 // SetTaiRangeList gets a reference to the given []TaiRange and assigns it to the TaiRangeList field.
 func (o *TrustAfInfo) SetTaiRangeList(v []TaiRange) {
 	o.TaiRangeList = v
+}
+
+func (o TrustAfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TrustAfInfo) ToMap() (map[string]any, error) {

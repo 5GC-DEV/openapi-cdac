@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeAnalyticsContextDescriptor type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *UeAnalyticsContextDescriptor) GetAnaTypesOk() ([]NwdafEvent, bool) {
 // SetAnaTypes sets field value
 func (o *UeAnalyticsContextDescriptor) SetAnaTypes(v []NwdafEvent) {
 	o.AnaTypes = v
+}
+
+func (o UeAnalyticsContextDescriptor) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeAnalyticsContextDescriptor) ToMap() (map[string]any, error) {

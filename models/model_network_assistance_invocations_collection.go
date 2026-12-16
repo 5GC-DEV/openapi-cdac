@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NetworkAssistanceInvocationsCollection type satisfies the MappedNullable interface at compile time
@@ -235,6 +235,14 @@ func (o *NetworkAssistanceInvocationsCollection) GetRecordsOk() ([]NetworkAssist
 // SetRecords sets field value
 func (o *NetworkAssistanceInvocationsCollection) SetRecords(v []NetworkAssistanceInvocationEvent) {
 	o.Records = v
+}
+
+func (o NetworkAssistanceInvocationsCollection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NetworkAssistanceInvocationsCollection) ToMap() (map[string]any, error) {

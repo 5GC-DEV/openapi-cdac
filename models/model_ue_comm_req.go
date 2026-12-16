@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeCommReq type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *UeCommReq) HasOrderDirection() bool {
 // SetOrderDirection gets a reference to the given MatchingDirection and assigns it to the OrderDirection field.
 func (o *UeCommReq) SetOrderDirection(v MatchingDirection) {
 	o.OrderDirection = &v
+}
+
+func (o UeCommReq) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeCommReq) ToMap() (map[string]any, error) {

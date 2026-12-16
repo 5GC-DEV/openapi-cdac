@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the StoredSearchResult type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *StoredSearchResult) HasCompleteNfInstances() bool {
 // SetCompleteNfInstances gets a reference to the given []NFProfileDiscovery and assigns it to the CompleteNfInstances field.
 func (o *StoredSearchResult) SetCompleteNfInstances(v []NFProfileDiscovery) {
 	o.CompleteNfInstances = v
+}
+
+func (o StoredSearchResult) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o StoredSearchResult) ToMap() (map[string]any, error) {

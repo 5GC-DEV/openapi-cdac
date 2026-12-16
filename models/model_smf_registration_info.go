@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SmfRegistrationInfo type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *SmfRegistrationInfo) GetSmfRegistrationListOk() ([]SmfRegistration, boo
 // SetSmfRegistrationList sets field value
 func (o *SmfRegistrationInfo) SetSmfRegistrationList(v []SmfRegistration) {
 	o.SmfRegistrationList = v
+}
+
+func (o SmfRegistrationInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmfRegistrationInfo) ToMap() (map[string]any, error) {

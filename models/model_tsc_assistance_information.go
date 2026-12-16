@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TscAssistanceInformation type satisfies the MappedNullable interface at compile time
@@ -113,6 +113,14 @@ func (o *TscAssistanceInformation) HasN6JitterInformation() bool {
 // SetN6JitterInformation gets a reference to the given N6JitterInformation and assigns it to the N6JitterInformation field.
 func (o *TscAssistanceInformation) SetN6JitterInformation(v N6JitterInformation) {
 	o.N6JitterInformation = &v
+}
+
+func (o TscAssistanceInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TscAssistanceInformation) ToMap() (map[string]any, error) {

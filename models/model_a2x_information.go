@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the A2xInformation type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *A2xInformation) HasN2Pc5Pol() bool {
 // SetN2Pc5Pol gets a reference to the given N2InfoContent and assigns it to the N2Pc5Pol field.
 func (o *A2xInformation) SetN2Pc5Pol(v N2InfoContent) {
 	o.N2Pc5Pol = &v
+}
+
+func (o A2xInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o A2xInformation) ToMap() (map[string]any, error) {

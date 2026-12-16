@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AccuracyInfo type satisfies the MappedNullable interface at compile time
@@ -147,6 +147,14 @@ func (o *AccuracyInfo) HasAnaAccuInd() bool {
 // SetAnaAccuInd gets a reference to the given AnalyticsAccuracyIndication and assigns it to the AnaAccuInd field.
 func (o *AccuracyInfo) SetAnaAccuInd(v AnalyticsAccuracyIndication) {
 	o.AnaAccuInd = &v
+}
+
+func (o AccuracyInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AccuracyInfo) ToMap() (map[string]any, error) {

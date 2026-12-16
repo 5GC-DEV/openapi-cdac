@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AreaScope type satisfies the MappedNullable interface at compile time
@@ -247,6 +247,14 @@ func (o *AreaScope) HasNidInfoPerPlmn() bool {
 // SetNidInfoPerPlmn gets a reference to the given map[string]NidInfo and assigns it to the NidInfoPerPlmn field.
 func (o *AreaScope) SetNidInfoPerPlmn(v map[string]NidInfo) {
 	o.NidInfoPerPlmn = &v
+}
+
+func (o AreaScope) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AreaScope) ToMap() (map[string]any, error) {

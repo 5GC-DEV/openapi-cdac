@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MmContext type satisfies the MappedNullable interface at compile time
@@ -970,6 +970,14 @@ func (o *MmContext) HasVoSupportMatchInd() bool {
 // SetVoSupportMatchInd gets a reference to the given bool and assigns it to the VoSupportMatchInd field.
 func (o *MmContext) SetVoSupportMatchInd(v bool) {
 	o.VoSupportMatchInd = &v
+}
+
+func (o MmContext) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MmContext) ToMap() (map[string]any, error) {

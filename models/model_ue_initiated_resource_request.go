@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeInitiatedResourceRequest type satisfies the MappedNullable interface at compile time
@@ -197,6 +197,14 @@ func (o *UeInitiatedResourceRequest) HasReqQos() bool {
 // SetReqQos gets a reference to the given RequestedQos and assigns it to the ReqQos field.
 func (o *UeInitiatedResourceRequest) SetReqQos(v RequestedQos) {
 	o.ReqQos = &v
+}
+
+func (o UeInitiatedResourceRequest) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeInitiatedResourceRequest) ToMap() (map[string]any, error) {

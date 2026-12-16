@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TimeWindow type satisfies the MappedNullable interface at compile time
@@ -101,6 +101,14 @@ func (o *TimeWindow) GetStopTimeOk() (*time.Time, bool) {
 // SetStopTime sets field value
 func (o *TimeWindow) SetStopTime(v time.Time) {
 	o.StopTime = v
+}
+
+func (o TimeWindow) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TimeWindow) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ThreeDRelativeLocation type satisfies the MappedNullable interface at compile time
@@ -182,6 +182,14 @@ func (o *ThreeDRelativeLocation) HasOrientationAngle() bool {
 // SetOrientationAngle gets a reference to the given int32 and assigns it to the OrientationAngle field.
 func (o *ThreeDRelativeLocation) SetOrientationAngle(v int32) {
 	o.OrientationAngle = &v
+}
+
+func (o ThreeDRelativeLocation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ThreeDRelativeLocation) ToMap() (map[string]any, error) {

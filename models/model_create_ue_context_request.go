@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the CreateUEContextRequest type satisfies the MappedNullable interface at compile time
@@ -674,6 +674,14 @@ func (o *CreateUEContextRequest) HasBinaryDataN2InformationExt17() bool {
 // SetBinaryDataN2InformationExt17 gets a reference to the given *os.File and assigns it to the BinaryDataN2InformationExt17 field.
 func (o *CreateUEContextRequest) SetBinaryDataN2InformationExt17(v *os.File) {
 	o.BinaryDataN2InformationExt17 = &v
+}
+
+func (o CreateUEContextRequest) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o CreateUEContextRequest) ToMap() (map[string]any, error) {

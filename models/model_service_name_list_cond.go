@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ServiceNameListCond type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *ServiceNameListCond) HasServiceNameList() bool {
 // SetServiceNameList gets a reference to the given []ServiceName and assigns it to the ServiceNameList field.
 func (o *ServiceNameListCond) SetServiceNameList(v []ServiceName) {
 	o.ServiceNameList = v
+}
+
+func (o ServiceNameListCond) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ServiceNameListCond) ToMap() (map[string]any, error) {

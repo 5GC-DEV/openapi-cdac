@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EdrxParameters type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *EdrxParameters) GetEdrxValueOk() (*string, bool) {
 // SetEdrxValue sets field value
 func (o *EdrxParameters) SetEdrxValue(v string) {
 	o.EdrxValue = v
+}
+
+func (o EdrxParameters) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EdrxParameters) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QueryParamCombination type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *QueryParamCombination) GetQueryParamsOk() ([]QueryParameter, bool) {
 // SetQueryParams sets field value
 func (o *QueryParamCombination) SetQueryParams(v []QueryParameter) {
 	o.QueryParams = v
+}
+
+func (o QueryParamCombination) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QueryParamCombination) ToMap() (map[string]any, error) {

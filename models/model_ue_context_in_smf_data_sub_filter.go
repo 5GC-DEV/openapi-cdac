@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeContextInSmfDataSubFilter type satisfies the MappedNullable interface at compile time
@@ -149,6 +149,14 @@ func (o *UeContextInSmfDataSubFilter) HasEmergencyInd() bool {
 // SetEmergencyInd gets a reference to the given bool and assigns it to the EmergencyInd field.
 func (o *UeContextInSmfDataSubFilter) SetEmergencyInd(v bool) {
 	o.EmergencyInd = &v
+}
+
+func (o UeContextInSmfDataSubFilter) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeContextInSmfDataSubFilter) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EpsInterworkingInfo type satisfies the MappedNullable interface at compile time
@@ -115,6 +115,14 @@ func (o *EpsInterworkingInfo) HasRegistrationTime() bool {
 // SetRegistrationTime gets a reference to the given time.Time and assigns it to the RegistrationTime field.
 func (o *EpsInterworkingInfo) SetRegistrationTime(v time.Time) {
 	o.RegistrationTime = &v
+}
+
+func (o EpsInterworkingInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EpsInterworkingInfo) ToMap() (map[string]any, error) {

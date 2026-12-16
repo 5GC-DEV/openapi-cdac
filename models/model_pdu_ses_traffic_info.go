@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PduSesTrafficInfo type satisfies the MappedNullable interface at compile time
@@ -212,6 +212,14 @@ func (o *PduSesTrafficInfo) HasTdUnmatchTrafs() bool {
 // SetTdUnmatchTrafs gets a reference to the given []TdTraffic and assigns it to the TdUnmatchTrafs field.
 func (o *PduSesTrafficInfo) SetTdUnmatchTrafs(v []TdTraffic) {
 	o.TdUnmatchTrafs = v
+}
+
+func (o PduSesTrafficInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PduSesTrafficInfo) ToMap() (map[string]any, error) {

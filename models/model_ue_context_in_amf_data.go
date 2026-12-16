@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeContextInAmfData type satisfies the MappedNullable interface at compile time
@@ -113,6 +113,14 @@ func (o *UeContextInAmfData) HasAmfInfo() bool {
 // SetAmfInfo gets a reference to the given []AmfInfoUdm and assigns it to the AmfInfo field.
 func (o *UeContextInAmfData) SetAmfInfo(v []AmfInfoUdm) {
 	o.AmfInfo = v
+}
+
+func (o UeContextInAmfData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeContextInAmfData) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NfInfo type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *NfInfo) HasNfType() bool {
 // SetNfType gets a reference to the given NFType and assigns it to the NfType field.
 func (o *NfInfo) SetNfType(v NFType) {
 	o.NfType = &v
+}
+
+func (o NfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NfInfo) ToMap() (map[string]any, error) {

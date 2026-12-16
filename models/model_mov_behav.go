@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MovBehav type satisfies the MappedNullable interface at compile time
@@ -269,6 +269,14 @@ func (o *MovBehav) HasDirectionUeInfos() bool {
 // SetDirectionUeInfos gets a reference to the given []DirectionInfo and assigns it to the DirectionUeInfos field.
 func (o *MovBehav) SetDirectionUeInfos(v []DirectionInfo) {
 	o.DirectionUeInfos = v
+}
+
+func (o MovBehav) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MovBehav) ToMap() (map[string]any, error) {

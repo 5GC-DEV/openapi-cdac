@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the A2xCapability type satisfies the MappedNullable interface at compile time
@@ -120,6 +120,14 @@ func (o *A2xCapability) HasNrA2x() bool {
 // SetNrA2x gets a reference to the given bool and assigns it to the NrA2x field.
 func (o *A2xCapability) SetNrA2x(v bool) {
 	o.NrA2x = &v
+}
+
+func (o A2xCapability) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o A2xCapability) ToMap() (map[string]any, error) {

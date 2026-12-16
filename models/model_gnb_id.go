@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the GNbId type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *GNbId) GetGNBValueOk() (*string, bool) {
 // SetGNBValue sets field value
 func (o *GNbId) SetGNBValue(v string) {
 	o.GNBValue = v
+}
+
+func (o GNbId) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o GNbId) ToMap() (map[string]any, error) {

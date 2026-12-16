@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N2InfoNotificationRspData type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *N2InfoNotificationRspData) HasSecRatDataUsageList() bool {
 // SetSecRatDataUsageList gets a reference to the given []N2SmInformation and assigns it to the SecRatDataUsageList field.
 func (o *N2InfoNotificationRspData) SetSecRatDataUsageList(v []N2SmInformation) {
 	o.SecRatDataUsageList = v
+}
+
+func (o N2InfoNotificationRspData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N2InfoNotificationRspData) ToMap() (map[string]any, error) {

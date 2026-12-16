@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UsageMonDataLimit type satisfies the MappedNullable interface at compile time
@@ -274,6 +274,14 @@ func (o *UsageMonDataLimit) HasResetPeriod() bool {
 // SetResetPeriod gets a reference to the given TimePeriod and assigns it to the ResetPeriod field.
 func (o *UsageMonDataLimit) SetResetPeriod(v TimePeriod) {
 	o.ResetPeriod = &v
+}
+
+func (o UsageMonDataLimit) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UsageMonDataLimit) ToMap() (map[string]any, error) {

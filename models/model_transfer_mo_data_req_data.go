@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TransferMoDataReqData type satisfies the MappedNullable interface at compile time
@@ -138,6 +138,14 @@ func (o *TransferMoDataReqData) HasUeLocation() bool {
 // SetUeLocation gets a reference to the given UserLocation and assigns it to the UeLocation field.
 func (o *TransferMoDataReqData) SetUeLocation(v UserLocation) {
 	o.UeLocation = &v
+}
+
+func (o TransferMoDataReqData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TransferMoDataReqData) ToMap() (map[string]any, error) {

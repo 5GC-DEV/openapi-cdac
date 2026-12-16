@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SequenceNumber type satisfies the MappedNullable interface at compile time
@@ -211,6 +211,14 @@ func (o *SequenceNumber) HasDifSign() bool {
 // SetDifSign gets a reference to the given Sign and assigns it to the DifSign field.
 func (o *SequenceNumber) SetDifSign(v Sign) {
 	o.DifSign = &v
+}
+
+func (o SequenceNumber) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SequenceNumber) ToMap() (map[string]any, error) {

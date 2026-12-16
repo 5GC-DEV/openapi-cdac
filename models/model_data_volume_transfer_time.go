@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DataVolumeTransferTime type satisfies the MappedNullable interface at compile time
@@ -250,6 +250,14 @@ func (o *DataVolumeTransferTime) HasVarTransTimeDl() bool {
 // SetVarTransTimeDl gets a reference to the given float32 and assigns it to the VarTransTimeDl field.
 func (o *DataVolumeTransferTime) SetVarTransTimeDl(v float32) {
 	o.VarTransTimeDl = &v
+}
+
+func (o DataVolumeTransferTime) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DataVolumeTransferTime) ToMap() (map[string]any, error) {

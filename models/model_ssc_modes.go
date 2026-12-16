@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SscModes type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *SscModes) HasAllowedSscModes() bool {
 // SetAllowedSscModes gets a reference to the given []SscMode and assigns it to the AllowedSscModes field.
 func (o *SscModes) SetAllowedSscModes(v []SscMode) {
 	o.AllowedSscModes = v
+}
+
+func (o SscModes) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SscModes) ToMap() (map[string]any, error) {

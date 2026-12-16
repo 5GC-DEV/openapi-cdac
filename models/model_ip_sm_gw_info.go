@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the IpSmGwInfo type satisfies the MappedNullable interface at compile time
@@ -123,6 +123,14 @@ func (o *IpSmGwInfo) HasIpSmGwGuidance() bool {
 // SetIpSmGwGuidance gets a reference to the given IpSmGwGuidance and assigns it to the IpSmGwGuidance field.
 func (o *IpSmGwInfo) SetIpSmGwGuidance(v IpSmGwGuidance) {
 	o.IpSmGwGuidance = &v
+}
+
+func (o IpSmGwInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o IpSmGwInfo) ToMap() (map[string]any, error) {

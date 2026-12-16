@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ProSeAllowedPlmn type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *ProSeAllowedPlmn) HasProseDirectAllowed() bool {
 // SetProseDirectAllowed gets a reference to the given []ProseDirectAllowed and assigns it to the ProseDirectAllowed field.
 func (o *ProSeAllowedPlmn) SetProseDirectAllowed(v []ProseDirectAllowed) {
 	o.ProseDirectAllowed = v
+}
+
+func (o ProSeAllowedPlmn) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ProSeAllowedPlmn) ToMap() (map[string]any, error) {

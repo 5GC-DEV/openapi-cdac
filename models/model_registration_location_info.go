@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RegistrationLocationInfo type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &RegistrationLocationInfo{}
 
 // RegistrationLocationInfo This data type contains the information about serving AMF, optional VGMLC and access type related information used by (H)GMLC.
 type RegistrationLocationInfo struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	AmfInstanceId  string        `json:"amfInstanceId" yaml:"amfInstanceId"`
 	Guami          *Guami        `json:"guami,omitempty" yaml:"guami,omitempty"`
 	PlmnId         *PlmnId       `json:"plmnId,omitempty" yaml:"plmnId,omitempty"`
@@ -198,6 +198,14 @@ func (o *RegistrationLocationInfo) GetAccessTypeListOk() ([]AccessType, bool) {
 // SetAccessTypeList sets field value
 func (o *RegistrationLocationInfo) SetAccessTypeList(v []AccessType) {
 	o.AccessTypeList = v
+}
+
+func (o RegistrationLocationInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RegistrationLocationInfo) ToMap() (map[string]any, error) {

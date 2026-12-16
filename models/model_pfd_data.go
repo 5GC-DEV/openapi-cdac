@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PfdData type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *PfdData) HasAfIds() bool {
 // SetAfIds gets a reference to the given []string and assigns it to the AfIds field.
 func (o *PfdData) SetAfIds(v []string) {
 	o.AfIds = v
+}
+
+func (o PfdData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PfdData) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UpfInfo type satisfies the MappedNullable interface at compile time
@@ -851,6 +851,14 @@ func (o *UpfInfo) HasUpfEvents() bool {
 // SetUpfEvents gets a reference to the given []EventType and assigns it to the UpfEvents field.
 func (o *UpfInfo) SetUpfEvents(v []EventType) {
 	o.UpfEvents = v
+}
+
+func (o UpfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UpfInfo) ToMap() (map[string]any, error) {

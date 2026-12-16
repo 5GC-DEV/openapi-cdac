@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TimeSyncData type satisfies the MappedNullable interface at compile time
@@ -238,6 +238,14 @@ func (o *TimeSyncData) HasClockQualityAcceptanceCriterion() bool {
 // SetClockQualityAcceptanceCriterion gets a reference to the given ClockQualityAcceptanceCriterion and assigns it to the ClockQualityAcceptanceCriterion field.
 func (o *TimeSyncData) SetClockQualityAcceptanceCriterion(v ClockQualityAcceptanceCriterion) {
 	o.ClockQualityAcceptanceCriterion = &v
+}
+
+func (o TimeSyncData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TimeSyncData) ToMap() (map[string]any, error) {

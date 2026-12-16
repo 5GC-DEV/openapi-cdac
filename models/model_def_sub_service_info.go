@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DefSubServiceInfo type satisfies the MappedNullable interface at compile time
@@ -113,6 +113,14 @@ func (o *DefSubServiceInfo) HasSupportedFeatures() bool {
 // SetSupportedFeatures gets a reference to the given string and assigns it to the SupportedFeatures field.
 func (o *DefSubServiceInfo) SetSupportedFeatures(v string) {
 	o.SupportedFeatures = &v
+}
+
+func (o DefSubServiceInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DefSubServiceInfo) ToMap() (map[string]any, error) {

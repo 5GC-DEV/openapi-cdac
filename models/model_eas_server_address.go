@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EasServerAddress type satisfies the MappedNullable interface at compile time
@@ -101,6 +101,14 @@ func (o *EasServerAddress) GetPortOk() (*int32, bool) {
 // SetPort sets field value
 func (o *EasServerAddress) SetPort(v int32) {
 	o.Port = v
+}
+
+func (o EasServerAddress) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EasServerAddress) ToMap() (map[string]any, error) {

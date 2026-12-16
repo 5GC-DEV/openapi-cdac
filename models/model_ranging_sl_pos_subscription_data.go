@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RangingSlPosSubscriptionData type satisfies the MappedNullable interface at compile time
@@ -145,6 +145,14 @@ func (o *RangingSlPosSubscriptionData) HasRangingSlPosQos() bool {
 // SetRangingSlPosQos gets a reference to the given RangingSlPosQos and assigns it to the RangingSlPosQos field.
 func (o *RangingSlPosSubscriptionData) SetRangingSlPosQos(v RangingSlPosQos) {
 	o.RangingSlPosQos = &v
+}
+
+func (o RangingSlPosSubscriptionData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RangingSlPosSubscriptionData) ToMap() (map[string]any, error) {

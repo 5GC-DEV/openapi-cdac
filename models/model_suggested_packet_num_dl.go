@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SuggestedPacketNumDl type satisfies the MappedNullable interface at compile time
@@ -107,6 +107,14 @@ func (o *SuggestedPacketNumDl) HasValidityTime() bool {
 // SetValidityTime gets a reference to the given time.Time and assigns it to the ValidityTime field.
 func (o *SuggestedPacketNumDl) SetValidityTime(v time.Time) {
 	o.ValidityTime = &v
+}
+
+func (o SuggestedPacketNumDl) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SuggestedPacketNumDl) ToMap() (map[string]any, error) {

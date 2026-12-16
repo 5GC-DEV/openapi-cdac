@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MbsServiceArea type satisfies the MappedNullable interface at compile time
@@ -30,9 +30,9 @@ var _ openapi.MappedNullable = &MbsServiceArea{}
 // MbsServiceArea MBS Service Area
 type MbsServiceArea struct {
 	// List of NR cell Ids
-	NcgiList []NcgiTai
+	NcgiList []NcgiTai `json:"ncgiList,omitempty" yaml:"ncgiList,omitempty"`
 	// List of tracking area Ids
-	TaiList []Tai
+	TaiList []Tai `json:"taiList,omitempty" yaml:"taiList,omitempty"`
 }
 
 // NewMbsServiceArea instantiates a new MbsServiceArea object
@@ -114,6 +114,14 @@ func (o *MbsServiceArea) HasTaiList() bool {
 // SetTaiList gets a reference to the given []Tai and assigns it to the TaiList field.
 func (o *MbsServiceArea) SetTaiList(v []Tai) {
 	o.TaiList = v
+}
+
+func (o MbsServiceArea) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MbsServiceArea) ToMap() (map[string]any, error) {

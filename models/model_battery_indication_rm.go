@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the BatteryIndicationRm type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &BatteryIndicationRm{}
 
-// BatteryIndicationRm struct for BatteryIndicationRm
+// BatteryIndicationRm This data type is defined in the same way as the 'BatteryIndication' data type, but with the OpenAPI 'nullable: true' property.
 type BatteryIndicationRm struct {
 	// This IE shall indicate whether the UE is battery powered or not. true: the UE is battery powered; false or absent: the UE is not battery powered
 	BatteryInd *bool `json:"batteryInd,omitempty" yaml:"batteryInd,omitempty"`
@@ -148,6 +148,14 @@ func (o *BatteryIndicationRm) HasRechargeableInd() bool {
 // SetRechargeableInd gets a reference to the given bool and assigns it to the RechargeableInd field.
 func (o *BatteryIndicationRm) SetRechargeableInd(v bool) {
 	o.RechargeableInd = &v
+}
+
+func (o BatteryIndicationRm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o BatteryIndicationRm) ToMap() (map[string]any, error) {

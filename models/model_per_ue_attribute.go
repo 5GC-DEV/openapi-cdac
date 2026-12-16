@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PerUeAttribute type satisfies the MappedNullable interface at compile time
@@ -33,7 +33,7 @@ type PerUeAttribute struct {
 	UeDest *LocationArea5G `json:"ueDest,omitempty" yaml:"ueDest,omitempty"`
 	Route  *string         `json:"route,omitempty" yaml:"route,omitempty"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	AvgSpeed *string `json:"avgSpeed,omitempty" yaml:"avgSpeed,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	AvgSpeed *string `json:"avgSpeed,omitempty" yaml:"avgSpeed,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// string with format 'date-time' as defined in OpenAPI.
 	TimeOfArrival *time.Time `json:"timeOfArrival,omitempty" yaml:"timeOfArrival,omitempty"`
 }
@@ -181,6 +181,14 @@ func (o *PerUeAttribute) HasTimeOfArrival() bool {
 // SetTimeOfArrival gets a reference to the given time.Time and assigns it to the TimeOfArrival field.
 func (o *PerUeAttribute) SetTimeOfArrival(v time.Time) {
 	o.TimeOfArrival = &v
+}
+
+func (o PerUeAttribute) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PerUeAttribute) ToMap() (map[string]any, error) {

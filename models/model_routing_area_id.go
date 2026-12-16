@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RoutingAreaId type satisfies the MappedNullable interface at compile time
@@ -126,6 +126,14 @@ func (o *RoutingAreaId) GetRacOk() (*string, bool) {
 // SetRac sets field value
 func (o *RoutingAreaId) SetRac(v string) {
 	o.Rac = v
+}
+
+func (o RoutingAreaId) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RoutingAreaId) ToMap() (map[string]any, error) {

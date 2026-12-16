@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AmfEvent type satisfies the MappedNullable interface at compile time
@@ -895,6 +895,14 @@ func (o *AmfEvent) HasNotifyForSnssaiDnnList() bool {
 // SetNotifyForSnssaiDnnList gets a reference to the given []SnssaiDnnItem and assigns it to the NotifyForSnssaiDnnList field.
 func (o *AmfEvent) SetNotifyForSnssaiDnnList(v []SnssaiDnnItem) {
 	o.NotifyForSnssaiDnnList = v
+}
+
+func (o AmfEvent) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AmfEvent) ToMap() (map[string]any, error) {

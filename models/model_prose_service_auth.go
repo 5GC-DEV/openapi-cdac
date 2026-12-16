@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ProseServiceAuth type satisfies the MappedNullable interface at compile time
@@ -409,6 +409,14 @@ func (o *ProseServiceAuth) HasProseL3EndAuth() bool {
 // SetProseL3EndAuth gets a reference to the given UeAuth and assigns it to the ProseL3EndAuth field.
 func (o *ProseServiceAuth) SetProseL3EndAuth(v UeAuth) {
 	o.ProseL3EndAuth = &v
+}
+
+func (o ProseServiceAuth) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ProseServiceAuth) ToMap() (map[string]any, error) {

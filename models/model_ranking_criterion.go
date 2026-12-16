@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RankingCriterion type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *RankingCriterion) GetLowBaseOk() (*int32, bool) {
 // SetLowBase sets field value
 func (o *RankingCriterion) SetLowBase(v int32) {
 	o.LowBase = v
+}
+
+func (o RankingCriterion) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RankingCriterion) ToMap() (map[string]any, error) {

@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TrafficDescriptorComponents type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &TrafficDescriptorComponents{}
 
-// TrafficDescriptorComponents struct for TrafficDescriptorComponents
+// TrafficDescriptorComponents Traffic descriptor components for the requested URSP.
 type TrafficDescriptorComponents struct {
 }
 
@@ -46,6 +46,14 @@ func NewTrafficDescriptorComponents() *TrafficDescriptorComponents {
 func NewTrafficDescriptorComponentsWithDefaults() *TrafficDescriptorComponents {
 	this := TrafficDescriptorComponents{}
 	return &this
+}
+
+func (o TrafficDescriptorComponents) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TrafficDescriptorComponents) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EthFlowInfo type satisfies the MappedNullable interface at compile time
@@ -107,6 +107,14 @@ func (o *EthFlowInfo) HasEthFlowDescriptions() bool {
 // SetEthFlowDescriptions gets a reference to the given []EthFlowDescription and assigns it to the EthFlowDescriptions field.
 func (o *EthFlowInfo) SetEthFlowDescriptions(v []EthFlowDescription) {
 	o.EthFlowDescriptions = v
+}
+
+func (o EthFlowInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EthFlowInfo) ToMap() (map[string]any, error) {

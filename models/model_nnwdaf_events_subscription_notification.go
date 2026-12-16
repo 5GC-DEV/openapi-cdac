@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NnwdafEventsSubscriptionNotification type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &NnwdafEventsSubscriptionNotification{}
 
-// NnwdafEventsSubscriptionNotification struct for NnwdafEventsSubscriptionNotification
+// NnwdafEventsSubscriptionNotification Represents an Individual NWDAF Event Subscription Notification resource.
 type NnwdafEventsSubscriptionNotification struct {
 }
 

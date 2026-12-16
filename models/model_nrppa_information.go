@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NrppaInformation type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &NrppaInformation{}
 
 // NrppaInformation Represents a NRPPa related N2 information data part
 type NrppaInformation struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	NfId              string        `json:"nfId" yaml:"nfId"`
 	NrppaPdu          N2InfoContent `json:"nrppaPdu" yaml:"nrppaPdu"`
 	ServiceInstanceId *string       `json:"serviceInstanceId,omitempty" yaml:"serviceInstanceId,omitempty"`
@@ -132,6 +132,14 @@ func (o *NrppaInformation) HasServiceInstanceId() bool {
 // SetServiceInstanceId gets a reference to the given string and assigns it to the ServiceInstanceId field.
 func (o *NrppaInformation) SetServiceInstanceId(v string) {
 	o.ServiceInstanceId = &v
+}
+
+func (o NrppaInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NrppaInformation) ToMap() (map[string]any, error) {

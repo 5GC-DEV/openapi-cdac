@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ServiceExperienceInfo type satisfies the MappedNullable interface at compile time
@@ -607,6 +607,14 @@ func (o *ServiceExperienceInfo) HasPduSesInfo() bool {
 // SetPduSesInfo gets a reference to the given PduSessionInfoNwdaf and assigns it to the PduSesInfo field.
 func (o *ServiceExperienceInfo) SetPduSesInfo(v PduSessionInfoNwdaf) {
 	o.PduSesInfo = &v
+}
+
+func (o ServiceExperienceInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ServiceExperienceInfo) ToMap() (map[string]any, error) {

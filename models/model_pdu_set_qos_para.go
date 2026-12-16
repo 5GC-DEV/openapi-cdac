@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PduSetQosPara type satisfies the MappedNullable interface at compile time
@@ -147,6 +147,14 @@ func (o *PduSetQosPara) HasPduSetHandlingInfo() bool {
 // SetPduSetHandlingInfo gets a reference to the given PduSetHandlingInfo and assigns it to the PduSetHandlingInfo field.
 func (o *PduSetQosPara) SetPduSetHandlingInfo(v PduSetHandlingInfo) {
 	o.PduSetHandlingInfo = &v
+}
+
+func (o PduSetQosPara) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PduSetQosPara) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EpsPdnCnxInfo type satisfies the MappedNullable interface at compile time
@@ -175,6 +175,14 @@ func (o *EpsPdnCnxInfo) HasLinkedBearerId() bool {
 // SetLinkedBearerId gets a reference to the given int32 and assigns it to the LinkedBearerId field.
 func (o *EpsPdnCnxInfo) SetLinkedBearerId(v int32) {
 	o.LinkedBearerId = &v
+}
+
+func (o EpsPdnCnxInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EpsPdnCnxInfo) ToMap() (map[string]any, error) {

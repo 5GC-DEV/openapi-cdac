@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the InterFreqTargetInfo type satisfies the MappedNullable interface at compile time
@@ -107,6 +107,14 @@ func (o *InterFreqTargetInfo) HasCellIdList() bool {
 // SetCellIdList gets a reference to the given []int32 and assigns it to the CellIdList field.
 func (o *InterFreqTargetInfo) SetCellIdList(v []int32) {
 	o.CellIdList = v
+}
+
+func (o InterFreqTargetInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o InterFreqTargetInfo) ToMap() (map[string]any, error) {

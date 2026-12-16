@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeLocationTrendsReportItem type satisfies the MappedNullable interface at compile time
@@ -260,6 +260,14 @@ func (o *UeLocationTrendsReportItem) GetTimestampOk() (*time.Time, bool) {
 // SetTimestamp sets field value
 func (o *UeLocationTrendsReportItem) SetTimestamp(v time.Time) {
 	o.Timestamp = v
+}
+
+func (o UeLocationTrendsReportItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeLocationTrendsReportItem) ToMap() (map[string]any, error) {

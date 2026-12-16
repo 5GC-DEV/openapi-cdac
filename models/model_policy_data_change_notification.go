@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PolicyDataChangeNotification type satisfies the MappedNullable interface at compile time
@@ -810,6 +810,14 @@ func (o *PolicyDataChangeNotification) HasIntGroupId() bool {
 // SetIntGroupId gets a reference to the given string and assigns it to the IntGroupId field.
 func (o *PolicyDataChangeNotification) SetIntGroupId(v string) {
 	o.IntGroupId = &v
+}
+
+func (o PolicyDataChangeNotification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PolicyDataChangeNotification) ToMap() (map[string]any, error) {

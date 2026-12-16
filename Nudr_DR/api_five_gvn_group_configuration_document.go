@@ -26,14 +26,14 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type FiveGVnGroupConfigurationDocumentAPI interface {
 
 	/*
-		Create5GVnGroup Create an individual 5G VN Grouop
+		Create5GVnGroup Create an individual 5G VN Group
 
 			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 			@param externalGroupId
@@ -66,7 +66,7 @@ func (r ApiCreate5GVnGroupRequest) Execute() (*models.FiveGVnGroupConfiguration,
 }
 
 /*
-Create5GVnGroup Create an individual 5G VN Grouop
+Create5GVnGroup Create an individual 5G VN Group
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param externalGroupId

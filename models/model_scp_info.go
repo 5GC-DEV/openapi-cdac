@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ScpInfo type satisfies the MappedNullable interface at compile time
@@ -477,6 +477,14 @@ func (o *ScpInfo) HasScpCapabilities() bool {
 // SetScpCapabilities gets a reference to the given []ScpCapability and assigns it to the ScpCapabilities field.
 func (o *ScpInfo) SetScpCapabilities(v []ScpCapability) {
 	o.ScpCapabilities = v
+}
+
+func (o ScpInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ScpInfo) ToMap() (map[string]any, error) {

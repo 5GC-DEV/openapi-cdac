@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TimestampedLocation type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *TimestampedLocation) GetLocInfoOk() ([]LocationInfo, bool) {
 // SetLocInfo sets field value
 func (o *TimestampedLocation) SetLocInfo(v []LocationInfo) {
 	o.LocInfo = v
+}
+
+func (o TimestampedLocation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TimestampedLocation) ToMap() (map[string]any, error) {

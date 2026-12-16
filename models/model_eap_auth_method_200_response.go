@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EapAuthMethod200Response type satisfies the MappedNullable interface at compile time
@@ -102,6 +102,14 @@ func (o *EapAuthMethod200Response) GetLinksOk() (map[string]LinksValueSchema, bo
 // SetLinks sets field value
 func (o *EapAuthMethod200Response) SetLinks(v map[string]LinksValueSchema) {
 	o.Links = v
+}
+
+func (o EapAuthMethod200Response) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EapAuthMethod200Response) ToMap() (map[string]any, error) {

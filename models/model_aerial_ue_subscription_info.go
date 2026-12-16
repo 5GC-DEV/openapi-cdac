@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AerialUeSubscriptionInfo type satisfies the MappedNullable interface at compile time
@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &AerialUeSubscriptionInfo{}
 // AerialUeSubscriptionInfo Contains the Aerial UE Subscription Information, it at least contains the Aerial UE Indication.
 type AerialUeSubscriptionInfo struct {
 	AerialUeInd AerialUeIndication `json:"aerialUeInd" yaml:"aerialUeInd"`
-	// String identifying a Gpsi shall contain either an External Id or an MSISDN.  It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid'  shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an  External Identifier.
+	// String identifying a Gpsi shall contain either an External Id or an MSISDN. It shall be formatted as follows -External Identifier= \"extid-'extid', where 'extid' shall be formatted according to clause 19.7.2 of 3GPP TS 23.003 that describes an External Identifier.
 	Var3gppUavId *string `json:"3gppUavId,omitempty" yaml:"3gppUavId,omitempty" validate:"regexp=^(msisdn-[0-9]{5,15}|extid-[^@]+@[^@]+|.+)$"`
 }
 
@@ -106,6 +106,14 @@ func (o *AerialUeSubscriptionInfo) HasVar3gppUavId() bool {
 // SetVar3gppUavId gets a reference to the given string and assigns it to the Var3gppUavId field.
 func (o *AerialUeSubscriptionInfo) SetVar3gppUavId(v string) {
 	o.Var3gppUavId = &v
+}
+
+func (o AerialUeSubscriptionInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AerialUeSubscriptionInfo) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MediaStreamingAccessEvent type satisfies the MappedNullable interface at compile time
@@ -500,6 +500,14 @@ func (o *MediaStreamingAccessEvent) HasConnectionMetrics() bool {
 // SetConnectionMetrics gets a reference to the given MediaStreamingAccessConnectionMetrics and assigns it to the ConnectionMetrics field.
 func (o *MediaStreamingAccessEvent) SetConnectionMetrics(v MediaStreamingAccessConnectionMetrics) {
 	o.ConnectionMetrics = &v
+}
+
+func (o MediaStreamingAccessEvent) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MediaStreamingAccessEvent) ToMap() (map[string]any, error) {

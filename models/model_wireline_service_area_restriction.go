@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the WirelineServiceAreaRestriction type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *WirelineServiceAreaRestriction) HasAreas() bool {
 // SetAreas gets a reference to the given []WirelineArea and assigns it to the Areas field.
 func (o *WirelineServiceAreaRestriction) SetAreas(v []WirelineArea) {
 	o.Areas = v
+}
+
+func (o WirelineServiceAreaRestriction) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o WirelineServiceAreaRestriction) ToMap() (map[string]any, error) {

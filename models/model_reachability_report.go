@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ReachabilityReport type satisfies the MappedNullable interface at compile time
@@ -214,6 +214,14 @@ func (o *ReachabilityReport) HasIdleStatusIndication() bool {
 // SetIdleStatusIndication gets a reference to the given IdleStatusIndication and assigns it to the IdleStatusIndication field.
 func (o *ReachabilityReport) SetIdleStatusIndication(v IdleStatusIndication) {
 	o.IdleStatusIndication = &v
+}
+
+func (o ReachabilityReport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ReachabilityReport) ToMap() (map[string]any, error) {

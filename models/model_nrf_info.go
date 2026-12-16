@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NrfInfo type satisfies the MappedNullable interface at compile time
@@ -1405,6 +1405,14 @@ func (o *NrfInfo) HasServedNssaafInfo() bool {
 // SetServedNssaafInfo gets a reference to the given map[string]NssaafInfo and assigns it to the ServedNssaafInfo field.
 func (o *NrfInfo) SetServedNssaafInfo(v map[string]NssaafInfo) {
 	o.ServedNssaafInfo = &v
+}
+
+func (o NrfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NrfInfo) ToMap() (map[string]any, error) {

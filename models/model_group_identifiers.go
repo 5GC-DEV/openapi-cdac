@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the GroupIdentifiers type satisfies the MappedNullable interface at compile time
@@ -146,6 +146,14 @@ func (o *GroupIdentifiers) HasUeIdList() bool {
 // SetUeIdList gets a reference to the given []UeId and assigns it to the UeIdList field.
 func (o *GroupIdentifiers) SetUeIdList(v []UeId) {
 	o.UeIdList = v
+}
+
+func (o GroupIdentifiers) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o GroupIdentifiers) ToMap() (map[string]any, error) {

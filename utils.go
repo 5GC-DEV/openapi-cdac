@@ -21,33 +21,37 @@ package openapi
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"reflect"
+	"regexp"
+	"strings"
 	"time"
 )
 
 // PtrBool is a helper routine that returns a pointer to given boolean value.
-func PtrBool(v bool) *bool { return &v }
+func PtrBool(v bool) *bool { return new(v) }
 
 // PtrInt is a helper routine that returns a pointer to given integer value.
-func PtrInt(v int) *int { return &v }
+func PtrInt(v int) *int { return new(v) }
 
 // PtrInt32 is a helper routine that returns a pointer to given integer value.
-func PtrInt32(v int32) *int32 { return &v }
+func PtrInt32(v int32) *int32 { return new(v) }
 
 // PtrInt64 is a helper routine that returns a pointer to given integer value.
-func PtrInt64(v int64) *int64 { return &v }
+func PtrInt64(v int64) *int64 { return new(v) }
 
 // PtrFloat32 is a helper routine that returns a pointer to given float value.
-func PtrFloat32(v float32) *float32 { return &v }
+func PtrFloat32(v float32) *float32 { return new(v) }
 
 // PtrFloat64 is a helper routine that returns a pointer to given float value.
-func PtrFloat64(v float64) *float64 { return &v }
+func PtrFloat64(v float64) *float64 { return new(v) }
 
 // PtrString is a helper routine that returns a pointer to given string value.
-func PtrString(v string) *string { return &v }
+func PtrString(v string) *string { return new(v) }
 
 // PtrTime is helper routine that returns a pointer to given Time value.
-func PtrTime(v time.Time) *time.Time { return &v }
+func PtrTime(v time.Time) *time.Time { return new(v) }
 
 type NullableAny struct {
 	value *any
@@ -379,7 +383,7 @@ func IsNil(i any) bool {
 		return true
 	}
 	switch reflect.TypeOf(i).Kind() {
-	case reflect.Chan, reflect.Func, reflect.Map, reflect.Ptr, reflect.UnsafePointer, reflect.Interface, reflect.Slice:
+	case reflect.Chan, reflect.Func, reflect.Map, reflect.Pointer, reflect.UnsafePointer, reflect.Interface, reflect.Slice:
 		return reflect.ValueOf(i).IsNil()
 	case reflect.Array:
 		return reflect.ValueOf(i).IsZero()
@@ -396,4 +400,71 @@ func NewStrictDecoder(data []byte) *json.Decoder {
 	dec := json.NewDecoder(bytes.NewBuffer(data))
 	dec.DisallowUnknownFields()
 	return dec
+}
+
+// Validate walks v and its nested fields, checking any "regexp=<pattern>" rule
+// found in a "validate" struct tag against string-kind values. It replaces the
+// long-unmaintained gopkg.in/validator.v2 package, whose "regexp" rule is the
+// only one ever used by generated models.
+func Validate(v any) error {
+	return validateValue(reflect.ValueOf(v))
+}
+
+func validateValue(rv reflect.Value) error {
+	switch rv.Kind() {
+	case reflect.Pointer, reflect.Interface:
+		if rv.IsNil() {
+			return nil
+		}
+		return validateValue(rv.Elem())
+	case reflect.Struct:
+		t := rv.Type()
+		for i := 0; i < t.NumField(); i++ {
+			field := t.Field(i)
+			if field.PkgPath != "" && !field.Anonymous {
+				continue // unexported
+			}
+			if pattern, ok := strings.CutPrefix(field.Tag.Get("validate"), "regexp="); ok {
+				if err := validateRegexp(rv.Field(i), pattern); err != nil {
+					return fmt.Errorf("%s: %w", field.Name, err)
+				}
+			}
+			if err := validateValue(rv.Field(i)); err != nil {
+				return err
+			}
+		}
+	case reflect.Slice, reflect.Array:
+		for i := 0; i < rv.Len(); i++ {
+			if err := validateValue(rv.Index(i)); err != nil {
+				return err
+			}
+		}
+	case reflect.Map:
+		for _, key := range rv.MapKeys() {
+			if err := validateValue(rv.MapIndex(key)); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func validateRegexp(rv reflect.Value, pattern string) error {
+	for rv.Kind() == reflect.Pointer || rv.Kind() == reflect.Interface {
+		if rv.IsNil() {
+			return nil
+		}
+		rv = rv.Elem()
+	}
+	if rv.Kind() != reflect.String {
+		return errors.New("unsupported type")
+	}
+	re, err := regexp.Compile(pattern)
+	if err != nil {
+		return errors.New("bad parameter")
+	}
+	if !re.MatchString(rv.String()) {
+		return errors.New("regular expression mismatch")
+	}
+	return nil
 }

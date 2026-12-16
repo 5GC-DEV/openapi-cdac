@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NsiInformation type satisfies the MappedNullable interface at compile time
@@ -209,6 +209,14 @@ func (o *NsiInformation) HasNrfOauth2Required() bool {
 // SetNrfOauth2Required gets a reference to the given map[string]bool and assigns it to the NrfOauth2Required field.
 func (o *NsiInformation) SetNrfOauth2Required(v map[string]bool) {
 	o.NrfOauth2Required = &v
+}
+
+func (o NsiInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NsiInformation) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SdmSubsModification type satisfies the MappedNullable interface at compile time
@@ -148,6 +148,14 @@ func (o *SdmSubsModification) HasExpectedUeBehaviourThresholds() bool {
 // SetExpectedUeBehaviourThresholds gets a reference to the given map[string]ExpectedUeBehaviourThreshold and assigns it to the ExpectedUeBehaviourThresholds field.
 func (o *SdmSubsModification) SetExpectedUeBehaviourThresholds(v map[string]ExpectedUeBehaviourThreshold) {
 	o.ExpectedUeBehaviourThresholds = &v
+}
+
+func (o SdmSubsModification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SdmSubsModification) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the WlanPerformanceInfo type satisfies the MappedNullable interface at compile time
@@ -139,6 +139,14 @@ func (o *WlanPerformanceInfo) HasWlanPerUeIdInfos() bool {
 // SetWlanPerUeIdInfos gets a reference to the given []WlanPerUeIdPerformanceInfo and assigns it to the WlanPerUeIdInfos field.
 func (o *WlanPerformanceInfo) SetWlanPerUeIdInfos(v []WlanPerUeIdPerformanceInfo) {
 	o.WlanPerUeIdInfos = v
+}
+
+func (o WlanPerformanceInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o WlanPerformanceInfo) ToMap() (map[string]any, error) {

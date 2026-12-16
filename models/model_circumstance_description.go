@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the CircumstanceDescription type satisfies the MappedNullable interface at compile time
@@ -182,6 +182,14 @@ func (o *CircumstanceDescription) HasVol() bool {
 // SetVol gets a reference to the given int64 and assigns it to the Vol field.
 func (o *CircumstanceDescription) SetVol(v int64) {
 	o.Vol = &v
+}
+
+func (o CircumstanceDescription) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o CircumstanceDescription) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AdditionalEeSubsInfo type satisfies the MappedNullable interface at compile time
@@ -145,6 +145,14 @@ func (o *AdditionalEeSubsInfo) HasHssSubscriptionInfo() bool {
 // SetHssSubscriptionInfo gets a reference to the given HssSubscriptionInfo and assigns it to the HssSubscriptionInfo field.
 func (o *AdditionalEeSubsInfo) SetHssSubscriptionInfo(v HssSubscriptionInfo) {
 	o.HssSubscriptionInfo = &v
+}
+
+func (o AdditionalEeSubsInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AdditionalEeSubsInfo) ToMap() (map[string]any, error) {

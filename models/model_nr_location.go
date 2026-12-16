@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NrLocation type satisfies the MappedNullable interface at compile time
@@ -349,6 +349,14 @@ func (o *NrLocation) HasNtnTaiInfo() bool {
 // SetNtnTaiInfo gets a reference to the given NtnTaiInfo and assigns it to the NtnTaiInfo field.
 func (o *NrLocation) SetNtnTaiInfo(v NtnTaiInfo) {
 	o.NtnTaiInfo = &v
+}
+
+func (o NrLocation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NrLocation) ToMap() (map[string]any, error) {

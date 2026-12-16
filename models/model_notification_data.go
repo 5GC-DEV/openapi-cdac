@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NotificationData type satisfies the MappedNullable interface at compile time
@@ -308,6 +308,14 @@ func (o *NotificationData) SetCompleteNfProfileNil() {
 // UnsetCompleteNfProfile ensures that no value is present for CompleteNfProfile, not even an explicit nil
 func (o *NotificationData) UnsetCompleteNfProfile() {
 	o.CompleteNfProfile.Unset()
+}
+
+func (o NotificationData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NotificationData) ToMap() (map[string]any, error) {

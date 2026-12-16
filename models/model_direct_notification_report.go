@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DirectNotificationReport type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *DirectNotificationReport) HasFlows() bool {
 // SetFlows gets a reference to the given []Flows and assigns it to the Flows field.
 func (o *DirectNotificationReport) SetFlows(v []Flows) {
 	o.Flows = v
+}
+
+func (o DirectNotificationReport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DirectNotificationReport) ToMap() (map[string]any, error) {

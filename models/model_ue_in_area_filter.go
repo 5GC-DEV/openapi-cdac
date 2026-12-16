@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeInAreaFilter type satisfies the MappedNullable interface at compile time
@@ -153,6 +153,14 @@ func (o *UeInAreaFilter) HasUeIdOmitInd() bool {
 // SetUeIdOmitInd gets a reference to the given bool and assigns it to the UeIdOmitInd field.
 func (o *UeInAreaFilter) SetUeIdOmitInd(v bool) {
 	o.UeIdOmitInd = &v
+}
+
+func (o UeInAreaFilter) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeInAreaFilter) ToMap() (map[string]any, error) {

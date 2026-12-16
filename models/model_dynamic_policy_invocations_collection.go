@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DynamicPolicyInvocationsCollection type satisfies the MappedNullable interface at compile time
@@ -235,6 +235,14 @@ func (o *DynamicPolicyInvocationsCollection) GetRecordsOk() ([]DynamicPolicyInvo
 // SetRecords sets field value
 func (o *DynamicPolicyInvocationsCollection) SetRecords(v []DynamicPolicyInvocationEvent) {
 	o.Records = v
+}
+
+func (o DynamicPolicyInvocationsCollection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DynamicPolicyInvocationsCollection) ToMap() (map[string]any, error) {

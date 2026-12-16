@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PdtqPolicy type satisfies the MappedNullable interface at compile time
@@ -99,6 +99,14 @@ func (o *PdtqPolicy) GetRecTimeIntOk() (*TimeWindow, bool) {
 // SetRecTimeInt sets field value
 func (o *PdtqPolicy) SetRecTimeInt(v TimeWindow) {
 	o.RecTimeInt = v
+}
+
+func (o PdtqPolicy) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PdtqPolicy) ToMap() (map[string]any, error) {

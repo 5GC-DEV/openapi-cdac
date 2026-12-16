@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AddNotifiedPosInfos type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *AddNotifiedPosInfos) HasAddProvidePosInfos() bool {
 // SetAddProvidePosInfos gets a reference to the given []NotifiedPosInfo and assigns it to the AddProvidePosInfos field.
 func (o *AddNotifiedPosInfos) SetAddProvidePosInfos(v []NotifiedPosInfo) {
 	o.AddProvidePosInfos = v
+}
+
+func (o AddNotifiedPosInfos) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AddNotifiedPosInfos) ToMap() (map[string]any, error) {

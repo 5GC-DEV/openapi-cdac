@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SecondaryRatUsageInfo type satisfies the MappedNullable interface at compile time
@@ -138,6 +138,14 @@ func (o *SecondaryRatUsageInfo) HasPduSessionUsageData() bool {
 // SetPduSessionUsageData gets a reference to the given []VolumeTimedReport and assigns it to the PduSessionUsageData field.
 func (o *SecondaryRatUsageInfo) SetPduSessionUsageData(v []VolumeTimedReport) {
 	o.PduSessionUsageData = v
+}
+
+func (o SecondaryRatUsageInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SecondaryRatUsageInfo) ToMap() (map[string]any, error) {

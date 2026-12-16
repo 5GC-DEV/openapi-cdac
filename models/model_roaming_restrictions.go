@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /*
-Nudm_SDM
+Nudr_DataRepository API OpenAPI file
 
-Nudm Subscriber Data Management Service.
+Unified Data Repository Service.
 © 2024, 3GPP Organizational Partners (ARIB, ATIS, CCSA, ETSI, TSDSI, TTA, TTC).
 All rights reserved.
 
@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RoamingRestrictions type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &RoamingRestrictions{}
 
-// RoamingRestrictions Indicates if access is allowed to a given serving network, e.g. a PLMN (MCC, MNC) or an  SNPN (MCC, MNC, NID).
+// RoamingRestrictions Indicates if access is allowed to a given serving network, e.g. a PLMN (MCC, MNC) or an SNPN (MCC, MNC, NID).
 type RoamingRestrictions struct {
 	AccessAllowed *bool `json:"accessAllowed,omitempty" yaml:"accessAllowed,omitempty"`
 }
@@ -79,6 +79,14 @@ func (o *RoamingRestrictions) HasAccessAllowed() bool {
 // SetAccessAllowed gets a reference to the given bool and assigns it to the AccessAllowed field.
 func (o *RoamingRestrictions) SetAccessAllowed(v bool) {
 	o.AccessAllowed = &v
+}
+
+func (o RoamingRestrictions) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RoamingRestrictions) ToMap() (map[string]any, error) {

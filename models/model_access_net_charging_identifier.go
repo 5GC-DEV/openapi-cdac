@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AccessNetChargingIdentifier type satisfies the MappedNullable interface at compile time
@@ -31,10 +31,10 @@ var _ openapi.MappedNullable = &AccessNetChargingIdentifier{}
 type AccessNetChargingIdentifier struct {
 	// Integer where the allowed values correspond to the value range of an unsigned 32-bit integer.
 	// Deprecated
-	AccNetChaIdValue *int32
+	AccNetChaIdValue *int32 `json:"accNetChaIdValue,omitempty" yaml:"accNetChaIdValue,omitempty"`
 	// A character string containing the access network charging identifier.
-	AccNetChargIdString *string
-	Flows               []Flows
+	AccNetChargIdString *string `json:"accNetChargIdString,omitempty" yaml:"accNetChargIdString,omitempty"`
+	Flows               []Flows `json:"flows,omitempty" yaml:"flows,omitempty"`
 }
 
 // NewAccessNetChargingIdentifier instantiates a new AccessNetChargingIdentifier object
@@ -151,6 +151,14 @@ func (o *AccessNetChargingIdentifier) HasFlows() bool {
 // SetFlows gets a reference to the given []Flows and assigns it to the Flows field.
 func (o *AccessNetChargingIdentifier) SetFlows(v []Flows) {
 	o.Flows = v
+}
+
+func (o AccessNetChargingIdentifier) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AccessNetChargingIdentifier) ToMap() (map[string]any, error) {

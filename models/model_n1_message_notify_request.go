@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N1MessageNotifyRequest type satisfies the MappedNullable interface at compile time
@@ -113,6 +113,14 @@ func (o *N1MessageNotifyRequest) HasBinaryDataN1Message() bool {
 // SetBinaryDataN1Message gets a reference to the given *os.File and assigns it to the BinaryDataN1Message field.
 func (o *N1MessageNotifyRequest) SetBinaryDataN1Message(v *os.File) {
 	o.BinaryDataN1Message = &v
+}
+
+func (o N1MessageNotifyRequest) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N1MessageNotifyRequest) ToMap() (map[string]any, error) {

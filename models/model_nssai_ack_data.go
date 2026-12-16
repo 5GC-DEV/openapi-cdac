@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NssaiAckData type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *NssaiAckData) GetUeUpdateStatusOk() (*UeUpdateStatus, bool) {
 // SetUeUpdateStatus sets field value
 func (o *NssaiAckData) SetUeUpdateStatus(v UeUpdateStatus) {
 	o.UeUpdateStatus = v
+}
+
+func (o NssaiAckData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NssaiAckData) ToMap() (map[string]any, error) {

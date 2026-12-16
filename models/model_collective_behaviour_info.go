@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the CollectiveBehaviourInfo type satisfies the MappedNullable interface at compile time
@@ -29,12 +29,12 @@ var _ openapi.MappedNullable = &CollectiveBehaviourInfo{}
 
 // CollectiveBehaviourInfo Contains the collective behaviour information to be reported to the subscriber.
 type CollectiveBehaviourInfo struct {
-	ColAttrib []PerUeAttribute
+	ColAttrib []PerUeAttribute `json:"colAttrib" yaml:"colAttrib"`
 	// Total number of UEs that fulfil a collective within the area of interest.
-	NoOfUes  *int32
-	AppIds   []string
-	ExtUeIds []string
-	UeIds    []string
+	NoOfUes  *int32   `json:"noOfUes,omitempty" yaml:"noOfUes,omitempty"`
+	AppIds   []string `json:"appIds,omitempty" yaml:"appIds,omitempty"`
+	ExtUeIds []string `json:"extUeIds,omitempty" yaml:"extUeIds,omitempty"`
+	UeIds    []string `json:"ueIds,omitempty" yaml:"ueIds,omitempty"`
 }
 
 // NewCollectiveBehaviourInfo instantiates a new CollectiveBehaviourInfo object
@@ -204,6 +204,14 @@ func (o *CollectiveBehaviourInfo) HasUeIds() bool {
 // SetUeIds gets a reference to the given []string and assigns it to the UeIds field.
 func (o *CollectiveBehaviourInfo) SetUeIds(v []string) {
 	o.UeIds = v
+}
+
+func (o CollectiveBehaviourInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o CollectiveBehaviourInfo) ToMap() (map[string]any, error) {

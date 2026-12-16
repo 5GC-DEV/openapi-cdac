@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PgwInfo type satisfies the MappedNullable interface at compile time
@@ -30,14 +30,14 @@ var _ openapi.MappedNullable = &PgwInfo{}
 
 // PgwInfo struct for PgwInfo
 type PgwInfo struct {
-	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003;  it shall contain either a DNN Network Identifier, or a full DNN with both the Network  Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots  (e.g. \"Label1.Label2.Label3\").
+	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003; it shall contain either a DNN Network Identifier, or a full DNN with both the Network Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots (e.g. \"Label1.Label2.Label3\").
 	Dnn string `json:"dnn" yaml:"dnn"`
 	// Fully Qualified Domain Name
-	PgwFqdn   string            `json:"pgwFqdn" yaml:"pgwFqdn" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	PgwFqdn   string            `json:"pgwFqdn" yaml:"pgwFqdn" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	PgwIpAddr NullableIpAddress `json:"pgwIpAddr" yaml:"pgwIpAddr,omitempty"`
 	PlmnId    *PlmnId           `json:"plmnId,omitempty" yaml:"plmnId,omitempty"`
 	EpdgInd   *bool             `json:"epdgInd,omitempty" yaml:"epdgInd,omitempty"`
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	PcfId *string `json:"pcfId,omitempty" yaml:"pcfId,omitempty"`
 	// string with format 'date-time' as defined in OpenAPI.
 	RegistrationTime *time.Time `json:"registrationTime,omitempty" yaml:"registrationTime,omitempty"`
@@ -316,6 +316,14 @@ func (o *PgwInfo) HasWildcardInd() bool {
 // SetWildcardInd gets a reference to the given bool and assigns it to the WildcardInd field.
 func (o *PgwInfo) SetWildcardInd(v bool) {
 	o.WildcardInd = &v
+}
+
+func (o PgwInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PgwInfo) ToMap() (map[string]any, error) {

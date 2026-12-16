@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NnwdafEventsSubscription type satisfies the MappedNullable interface at compile time
@@ -362,6 +362,14 @@ func (o *NnwdafEventsSubscription) SetConsNfInfoNil() {
 // UnsetConsNfInfo ensures that no value is present for ConsNfInfo, not even an explicit nil
 func (o *NnwdafEventsSubscription) UnsetConsNfInfo() {
 	o.ConsNfInfo.Unset()
+}
+
+func (o NnwdafEventsSubscription) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NnwdafEventsSubscription) ToMap() (map[string]any, error) {

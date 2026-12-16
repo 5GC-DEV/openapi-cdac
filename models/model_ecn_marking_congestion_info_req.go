@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EcnMarkingCongestionInfoReq type satisfies the MappedNullable interface at compile time
@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &EcnMarkingCongestionInfoReq{}
 
 // EcnMarkingCongestionInfoReq ECN Marking or Congestion Information Request
 type EcnMarkingCongestionInfoReq struct {
-	EcnMarkingRanReq  *EcnMarkingReq
-	EcnMarkingUpfReq  *EcnMarkingReq
-	CongestionInfoReq *CongestionInfoReq
+	EcnMarkingRanReq  *EcnMarkingReq     `json:"ecnMarkingRanReq,omitempty" yaml:"ecnMarkingRanReq,omitempty"`
+	EcnMarkingUpfReq  *EcnMarkingReq     `json:"ecnMarkingUpfReq,omitempty" yaml:"ecnMarkingUpfReq,omitempty"`
+	CongestionInfoReq *CongestionInfoReq `json:"congestionInfoReq,omitempty" yaml:"congestionInfoReq,omitempty"`
 }
 
 // NewEcnMarkingCongestionInfoReq instantiates a new EcnMarkingCongestionInfoReq object
@@ -145,6 +145,14 @@ func (o *EcnMarkingCongestionInfoReq) HasCongestionInfoReq() bool {
 // SetCongestionInfoReq gets a reference to the given CongestionInfoReq and assigns it to the CongestionInfoReq field.
 func (o *EcnMarkingCongestionInfoReq) SetCongestionInfoReq(v CongestionInfoReq) {
 	o.CongestionInfoReq = &v
+}
+
+func (o EcnMarkingCongestionInfoReq) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EcnMarkingCongestionInfoReq) ToMap() (map[string]any, error) {

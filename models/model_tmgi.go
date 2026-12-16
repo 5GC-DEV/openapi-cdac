@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Tmgi type satisfies the MappedNullable interface at compile time
@@ -99,6 +99,14 @@ func (o *Tmgi) GetPlmnIdOk() (*PlmnId, bool) {
 // SetPlmnId sets field value
 func (o *Tmgi) SetPlmnId(v PlmnId) {
 	o.PlmnId = v
+}
+
+func (o Tmgi) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Tmgi) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DeregInactTimerInfo type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *DeregInactTimerInfo) GetDeregInactExpiryTimeOk() (*NssaaStatus, bool) {
 // SetDeregInactExpiryTime sets field value
 func (o *DeregInactTimerInfo) SetDeregInactExpiryTime(v NssaaStatus) {
 	o.DeregInactExpiryTime = v
+}
+
+func (o DeregInactTimerInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DeregInactTimerInfo) ToMap() (map[string]any, error) {

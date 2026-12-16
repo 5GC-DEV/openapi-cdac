@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SpatialValidityRm type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &SpatialValidityRm{}
 
 // SpatialValidityRm This data type is defined in the same way as the SpatialValidity data type, but with the OpenAPI nullable property set to true.
 type SpatialValidityRm struct {
-	// Defines the presence information provisioned by the AF. The praId attribute within the  PresenceInfo data type is the key of the map.
+	// Defines the presence information provisioned by the AF. The praId attribute within the PresenceInfo data type is the key of the map.
 	PresenceInfoList map[string]PresenceInfo `json:"presenceInfoList" yaml:"presenceInfoList"`
 }
 
@@ -73,6 +73,14 @@ func (o *SpatialValidityRm) GetPresenceInfoListOk() (*map[string]PresenceInfo, b
 // SetPresenceInfoList sets field value
 func (o *SpatialValidityRm) SetPresenceInfoList(v map[string]PresenceInfo) {
 	o.PresenceInfoList = v
+}
+
+func (o SpatialValidityRm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SpatialValidityRm) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ServingNfIdentity type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &ServingNfIdentity{}
 
 // ServingNfIdentity Contains the serving Network Function identity.
 type ServingNfIdentity struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	ServNfInstId *string             `json:"servNfInstId,omitempty" yaml:"servNfInstId,omitempty"`
 	Guami        *Guami              `json:"guami,omitempty" yaml:"guami,omitempty"`
 	AnGwAddr     NullableAnGwAddress `json:"anGwAddr" yaml:"anGwAddr,omitempty"`
@@ -201,6 +201,14 @@ func (o *ServingNfIdentity) SetSgsnAddrNil() {
 // UnsetSgsnAddr ensures that no value is present for SgsnAddr, not even an explicit nil
 func (o *ServingNfIdentity) UnsetSgsnAddr() {
 	o.SgsnAddr.Unset()
+}
+
+func (o ServingNfIdentity) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ServingNfIdentity) ToMap() (map[string]any, error) {

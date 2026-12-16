@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PresenceInfo type satisfies the MappedNullable interface at compile time
@@ -317,6 +317,14 @@ func (o *PresenceInfo) HasGlobaleNbIdList() bool {
 // SetGlobaleNbIdList gets a reference to the given []GlobalRanNodeId and assigns it to the GlobaleNbIdList field.
 func (o *PresenceInfo) SetGlobaleNbIdList(v []GlobalRanNodeId) {
 	o.GlobaleNbIdList = v
+}
+
+func (o PresenceInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PresenceInfo) ToMap() (map[string]any, error) {

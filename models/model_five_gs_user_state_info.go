@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the FiveGsUserStateInfo type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *FiveGsUserStateInfo) GetAccessTypeOk() (*AccessType, bool) {
 // SetAccessType sets field value
 func (o *FiveGsUserStateInfo) SetAccessType(v AccessType) {
 	o.AccessType = v
+}
+
+func (o FiveGsUserStateInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o FiveGsUserStateInfo) ToMap() (map[string]any, error) {

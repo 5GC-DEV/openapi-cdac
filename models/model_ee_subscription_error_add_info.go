@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EeSubscriptionErrorAddInfo type satisfies the MappedNullable interface at compile time
@@ -32,7 +32,7 @@ type EeSubscriptionErrorAddInfo struct {
 	SubType *SubscriptionType `json:"subType,omitempty" yaml:"subType,omitempty"`
 	// A map (list of key-value pairs where referenceId converted from integer to string serves as key; see clause 6.4.6.3.2) of FailedMonitoringConfiguration
 	FailedMonitoringConfigs *map[string]FailedMonitoringConfiguration `json:"failedMonitoringConfigs,omitempty" yaml:"failedMonitoringConfigs,omitempty"`
-	// A map (list of key-value pairs where referenceId converted from integer to string serves as key; see clause 6.4.6.3.2) of FailedMonitoringConfiguration, the key value \"ALL\" may  be used to identify a map entry which contains the failed cause of the EE subscription  was not successful in EPC domain.
+	// A map (list of key-value pairs where referenceId converted from integer to string serves as key; see clause 6.4.6.3.2) of FailedMonitoringConfiguration, the key value \"ALL\" may be used to identify a map entry which contains the failed cause of the EE subscription was not successful in EPC domain.
 	FailedMoniConfigsEPC *map[string]FailedMonitoringConfiguration `json:"failedMoniConfigsEPC,omitempty" yaml:"failedMoniConfigsEPC,omitempty"`
 }
 
@@ -147,6 +147,14 @@ func (o *EeSubscriptionErrorAddInfo) HasFailedMoniConfigsEPC() bool {
 // SetFailedMoniConfigsEPC gets a reference to the given map[string]FailedMonitoringConfiguration and assigns it to the FailedMoniConfigsEPC field.
 func (o *EeSubscriptionErrorAddInfo) SetFailedMoniConfigsEPC(v map[string]FailedMonitoringConfiguration) {
 	o.FailedMoniConfigsEPC = &v
+}
+
+func (o EeSubscriptionErrorAddInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EeSubscriptionErrorAddInfo) ToMap() (map[string]any, error) {

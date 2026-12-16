@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MbsrTimeInfo type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *MbsrTimeInfo) HasMbsrRecurTime() bool {
 // SetMbsrRecurTime gets a reference to the given []RecurTime and assigns it to the MbsrRecurTime field.
 func (o *MbsrTimeInfo) SetMbsrRecurTime(v []RecurTime) {
 	o.MbsrRecurTime = v
+}
+
+func (o MbsrTimeInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MbsrTimeInfo) ToMap() (map[string]any, error) {

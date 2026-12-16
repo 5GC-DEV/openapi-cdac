@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Trigger type satisfies the MappedNullable interface at compile time
@@ -310,6 +310,14 @@ func (o *Trigger) HasTariffTimeChange() bool {
 // SetTariffTimeChange gets a reference to the given time.Time and assigns it to the TariffTimeChange field.
 func (o *Trigger) SetTariffTimeChange(v time.Time) {
 	o.TariffTimeChange = &v
+}
+
+func (o Trigger) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Trigger) ToMap() (map[string]any, error) {

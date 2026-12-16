@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NsacfCapability type satisfies the MappedNullable interface at compile time
@@ -160,6 +160,14 @@ func (o *NsacfCapability) HasSupportUeWithPduSAC() bool {
 // SetSupportUeWithPduSAC gets a reference to the given bool and assigns it to the SupportUeWithPduSAC field.
 func (o *NsacfCapability) SetSupportUeWithPduSAC(v bool) {
 	o.SupportUeWithPduSAC = &v
+}
+
+func (o NsacfCapability) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NsacfCapability) ToMap() (map[string]any, error) {

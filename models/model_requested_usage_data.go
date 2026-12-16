@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RequestedUsageData type satisfies the MappedNullable interface at compile time
@@ -114,6 +114,14 @@ func (o *RequestedUsageData) HasAllUmIds() bool {
 // SetAllUmIds gets a reference to the given bool and assigns it to the AllUmIds field.
 func (o *RequestedUsageData) SetAllUmIds(v bool) {
 	o.AllUmIds = &v
+}
+
+func (o RequestedUsageData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RequestedUsageData) ToMap() (map[string]any, error) {

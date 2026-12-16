@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LocationReportingConfiguration type satisfies the MappedNullable interface at compile time
@@ -171,6 +171,14 @@ func (o *LocationReportingConfiguration) HasN3gppAccuracy() bool {
 // SetN3gppAccuracy gets a reference to the given LocationAccuracy and assigns it to the N3gppAccuracy field.
 func (o *LocationReportingConfiguration) SetN3gppAccuracy(v LocationAccuracy) {
 	o.N3gppAccuracy = &v
+}
+
+func (o LocationReportingConfiguration) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LocationReportingConfiguration) ToMap() (map[string]any, error) {

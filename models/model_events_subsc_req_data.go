@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EventsSubscReqData type satisfies the MappedNullable interface at compile time
@@ -541,6 +541,14 @@ func (o *EventsSubscReqData) HasAvrgWndw() bool {
 // SetAvrgWndw gets a reference to the given int32 and assigns it to the AvrgWndw field.
 func (o *EventsSubscReqData) SetAvrgWndw(v int32) {
 	o.AvrgWndw = &v
+}
+
+func (o EventsSubscReqData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EventsSubscReqData) ToMap() (map[string]any, error) {

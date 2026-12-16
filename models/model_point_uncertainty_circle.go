@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PointUncertaintyCircle type satisfies the MappedNullable interface at compile time
@@ -115,6 +115,14 @@ func (o *PointUncertaintyCircle) HasUncertainty() bool {
 // SetUncertainty gets a reference to the given float32 and assigns it to the Uncertainty field.
 func (o *PointUncertaintyCircle) SetUncertainty(v float32) {
 	o.Uncertainty = &v
+}
+
+func (o PointUncertaintyCircle) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PointUncertaintyCircle) ToMap() (map[string]any, error) {

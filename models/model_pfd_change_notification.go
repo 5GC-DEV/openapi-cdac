@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PfdChangeNotification type satisfies the MappedNullable interface at compile time
@@ -33,7 +33,7 @@ type PfdChangeNotification struct {
 	ApplicationId string `json:"applicationId" yaml:"applicationId"`
 	// Indication of removal of PFDs for an existing application identifier. Set to true indicates the PFDs are removed. Set to false indicates the PFDs are not removed. Default value is false if omitted.
 	RemovalFlag *bool `json:"removalFlag,omitempty" yaml:"removalFlag,omitempty"`
-	// Indication of partial update of PFDs for an existing application identifier  if this operation is supported according to feature negotiation. Set to true indicates partial update PFDs for the included application identifier. Set to false indicates not partial update PFDs for the included application identifier. Default value is \"false\" if omitted.
+	// Indication of partial update of PFDs for an existing application identifier if this operation is supported according to feature negotiation. Set to true indicates partial update PFDs for the included application identifier. Set to false indicates not partial update PFDs for the included application identifier. Default value is \"false\" if omitted.
 	PartialFlag *bool        `json:"partialFlag,omitempty" yaml:"partialFlag,omitempty"`
 	Pfds        []PfdContent `json:"pfds,omitempty" yaml:"pfds,omitempty"`
 }
@@ -182,6 +182,14 @@ func (o *PfdChangeNotification) HasPfds() bool {
 // SetPfds gets a reference to the given []PfdContent and assigns it to the Pfds field.
 func (o *PfdChangeNotification) SetPfds(v []PfdContent) {
 	o.Pfds = v
+}
+
+func (o PfdChangeNotification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PfdChangeNotification) ToMap() (map[string]any, error) {

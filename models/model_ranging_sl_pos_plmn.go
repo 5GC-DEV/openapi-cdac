@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RangingSlPosPlmn type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *RangingSlPosPlmn) HasRangingSlPosAllowed() bool {
 // SetRangingSlPosAllowed gets a reference to the given []RangingSlPosAllowed and assigns it to the RangingSlPosAllowed field.
 func (o *RangingSlPosPlmn) SetRangingSlPosAllowed(v []RangingSlPosAllowed) {
 	o.RangingSlPosAllowed = v
+}
+
+func (o RangingSlPosPlmn) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RangingSlPosPlmn) ToMap() (map[string]any, error) {

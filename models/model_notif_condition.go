@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NotifCondition type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *NotifCondition) HasUnmonitoredAttributes() bool {
 // SetUnmonitoredAttributes gets a reference to the given []string and assigns it to the UnmonitoredAttributes field.
 func (o *NotifCondition) SetUnmonitoredAttributes(v []string) {
 	o.UnmonitoredAttributes = v
+}
+
+func (o NotifCondition) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NotifCondition) ToMap() (map[string]any, error) {

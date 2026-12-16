@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QmcAreaScope type satisfies the MappedNullable interface at compile time
@@ -178,6 +178,14 @@ func (o *QmcAreaScope) HasPlmnList() bool {
 // SetPlmnList gets a reference to the given []PlmnId and assigns it to the PlmnList field.
 func (o *QmcAreaScope) SetPlmnList(v []PlmnId) {
 	o.PlmnList = v
+}
+
+func (o QmcAreaScope) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QmcAreaScope) ToMap() (map[string]any, error) {

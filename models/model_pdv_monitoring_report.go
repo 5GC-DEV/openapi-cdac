@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PdvMonitoringReport type satisfies the MappedNullable interface at compile time
@@ -182,6 +182,14 @@ func (o *PdvMonitoringReport) HasRtPdv() bool {
 // SetRtPdv gets a reference to the given int32 and assigns it to the RtPdv field.
 func (o *PdvMonitoringReport) SetRtPdv(v int32) {
 	o.RtPdv = &v
+}
+
+func (o PdvMonitoringReport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PdvMonitoringReport) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Ssm type satisfies the MappedNullable interface at compile time
@@ -102,6 +102,14 @@ func (o *Ssm) GetDestIpAddrOk() (*IpAddr, bool) {
 // SetDestIpAddr sets field value
 func (o *Ssm) SetDestIpAddr(v IpAddr) {
 	o.DestIpAddr.Set(&v)
+}
+
+func (o Ssm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Ssm) ToMap() (map[string]any, error) {

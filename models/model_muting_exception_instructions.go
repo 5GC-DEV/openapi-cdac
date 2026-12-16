@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MutingExceptionInstructions type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *MutingExceptionInstructions) HasSubscription() bool {
 // SetSubscription gets a reference to the given SubscriptionAction and assigns it to the Subscription field.
 func (o *MutingExceptionInstructions) SetSubscription(v SubscriptionAction) {
 	o.Subscription = &v
+}
+
+func (o MutingExceptionInstructions) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MutingExceptionInstructions) ToMap() (map[string]any, error) {

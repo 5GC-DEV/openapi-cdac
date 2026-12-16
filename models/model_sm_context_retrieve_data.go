@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SmContextRetrieveData type satisfies the MappedNullable interface at compile time
@@ -285,6 +285,14 @@ func (o *SmContextRetrieveData) HasStoredOffloadIds() bool {
 // SetStoredOffloadIds gets a reference to the given []string and assigns it to the StoredOffloadIds field.
 func (o *SmContextRetrieveData) SetStoredOffloadIds(v []string) {
 	o.StoredOffloadIds = v
+}
+
+func (o SmContextRetrieveData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmContextRetrieveData) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AmfUpdatedEventSubscription type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *AmfUpdatedEventSubscription) HasReportList() bool {
 // SetReportList gets a reference to the given []AmfEventReport and assigns it to the ReportList field.
 func (o *AmfUpdatedEventSubscription) SetReportList(v []AmfEventReport) {
 	o.ReportList = v
+}
+
+func (o AmfUpdatedEventSubscription) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AmfUpdatedEventSubscription) ToMap() (map[string]any, error) {

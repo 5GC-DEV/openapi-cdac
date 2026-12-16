@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ApplicationDataChangeNotif type satisfies the MappedNullable interface at compile time
@@ -348,6 +348,14 @@ func (o *ApplicationDataChangeNotif) HasEcsAddrData() bool {
 // SetEcsAddrData gets a reference to the given EcsAddrData and assigns it to the EcsAddrData field.
 func (o *ApplicationDataChangeNotif) SetEcsAddrData(v EcsAddrData) {
 	o.EcsAddrData = &v
+}
+
+func (o ApplicationDataChangeNotif) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ApplicationDataChangeNotif) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SupiRange type satisfies the MappedNullable interface at compile time
@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &SupiRange{}
 
 // SupiRange A range of SUPIs (subscriber identities), either based on a numeric range, or based on regular-expression matching
 type SupiRange struct {
-	Start   *string
-	End     *string
-	Pattern *string
+	Start   *string `json:"start,omitempty" yaml:"start,omitempty" validate:"regexp=^[0-9]+$"`
+	End     *string `json:"end,omitempty" yaml:"end,omitempty" validate:"regexp=^[0-9]+$"`
+	Pattern *string `json:"pattern,omitempty" yaml:"pattern,omitempty"`
 }
 
 // NewSupiRange instantiates a new SupiRange object
@@ -145,6 +145,14 @@ func (o *SupiRange) HasPattern() bool {
 // SetPattern gets a reference to the given string and assigns it to the Pattern field.
 func (o *SupiRange) SetPattern(v string) {
 	o.Pattern = &v
+}
+
+func (o SupiRange) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SupiRange) ToMap() (map[string]any, error) {

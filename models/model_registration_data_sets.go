@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RegistrationDataSets type satisfies the MappedNullable interface at compile time
@@ -288,6 +288,14 @@ func (o *RegistrationDataSets) HasNwdafRegistration() bool {
 // SetNwdafRegistration gets a reference to the given NwdafRegistrationInfo and assigns it to the NwdafRegistration field.
 func (o *RegistrationDataSets) SetNwdafRegistration(v NwdafRegistrationInfo) {
 	o.NwdafRegistration = &v
+}
+
+func (o RegistrationDataSets) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RegistrationDataSets) ToMap() (map[string]any, error) {

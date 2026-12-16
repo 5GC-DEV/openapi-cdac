@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AddressList type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *AddressList) HasIpv6Addrs() bool {
 // SetIpv6Addrs gets a reference to the given []string and assigns it to the Ipv6Addrs field.
 func (o *AddressList) SetIpv6Addrs(v []string) {
 	o.Ipv6Addrs = v
+}
+
+func (o AddressList) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AddressList) ToMap() (map[string]any, error) {

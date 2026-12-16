@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RecurTime type satisfies the MappedNullable interface at compile time
@@ -245,6 +245,14 @@ func (o *RecurTime) HasRecurDate() bool {
 // SetRecurDate gets a reference to the given []time.Time and assigns it to the RecurDate field.
 func (o *RecurTime) SetRecurDate(v []time.Time) {
 	o.RecurDate = v
+}
+
+func (o RecurTime) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RecurTime) ToMap() (map[string]any, error) {

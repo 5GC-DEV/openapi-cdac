@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ReportingInformation type satisfies the MappedNullable interface at compile time
@@ -416,6 +416,14 @@ func (o *ReportingInformation) HasMutingSetting() bool {
 // SetMutingSetting gets a reference to the given MutingNotificationsSettings and assigns it to the MutingSetting field.
 func (o *ReportingInformation) SetMutingSetting(v MutingNotificationsSettings) {
 	o.MutingSetting = &v
+}
+
+func (o ReportingInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ReportingInformation) ToMap() (map[string]any, error) {

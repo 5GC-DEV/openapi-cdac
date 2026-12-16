@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ModifyPduSession200Response type satisfies the MappedNullable interface at compile time
@@ -278,6 +278,14 @@ func (o *ModifyPduSession200Response) HasBinaryDataN4InformationExt3() bool {
 // SetBinaryDataN4InformationExt3 gets a reference to the given *os.File and assigns it to the BinaryDataN4InformationExt3 field.
 func (o *ModifyPduSession200Response) SetBinaryDataN4InformationExt3(v *os.File) {
 	o.BinaryDataN4InformationExt3 = &v
+}
+
+func (o ModifyPduSession200Response) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ModifyPduSession200Response) ToMap() (map[string]any, error) {

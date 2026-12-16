@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ReachabilityNotificationData type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *ReachabilityNotificationData) HasUnreachableUeList() bool {
 // SetUnreachableUeList gets a reference to the given []string and assigns it to the UnreachableUeList field.
 func (o *ReachabilityNotificationData) SetUnreachableUeList(v []string) {
 	o.UnreachableUeList = v
+}
+
+func (o ReachabilityNotificationData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ReachabilityNotificationData) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the IdleStatusIndication type satisfies the MappedNullable interface at compile time
@@ -215,6 +215,14 @@ func (o *IdleStatusIndication) HasSuggestedNumOfDlPackets() bool {
 // SetSuggestedNumOfDlPackets gets a reference to the given int32 and assigns it to the SuggestedNumOfDlPackets field.
 func (o *IdleStatusIndication) SetSuggestedNumOfDlPackets(v int32) {
 	o.SuggestedNumOfDlPackets = &v
+}
+
+func (o IdleStatusIndication) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o IdleStatusIndication) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AmfSubscriptionInfo type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &AmfSubscriptionInfo{}
 
 // AmfSubscriptionInfo Information the UDR stores and retrieves related to active subscriptions at the AMF(s).
 type AmfSubscriptionInfo struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	AmfInstanceId string `json:"amfInstanceId" yaml:"amfInstanceId"`
 	// String providing an URI formatted according to RFC 3986.
 	SubscriptionId                string       `json:"subscriptionId" yaml:"subscriptionId"`
@@ -166,6 +166,14 @@ func (o *AmfSubscriptionInfo) HasContextInfo() bool {
 // SetContextInfo gets a reference to the given ContextInfo and assigns it to the ContextInfo field.
 func (o *AmfSubscriptionInfo) SetContextInfo(v ContextInfo) {
 	o.ContextInfo = &v
+}
+
+func (o AmfSubscriptionInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AmfSubscriptionInfo) ToMap() (map[string]any, error) {

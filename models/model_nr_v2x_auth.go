@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NrV2xAuth type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *NrV2xAuth) HasPedestrianUeAuth() bool {
 // SetPedestrianUeAuth gets a reference to the given UeAuth and assigns it to the PedestrianUeAuth field.
 func (o *NrV2xAuth) SetPedestrianUeAuth(v UeAuth) {
 	o.PedestrianUeAuth = &v
+}
+
+func (o NrV2xAuth) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NrV2xAuth) ToMap() (map[string]any, error) {

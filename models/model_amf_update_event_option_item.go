@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AmfUpdateEventOptionItem type satisfies the MappedNullable interface at compile time
@@ -31,7 +31,7 @@ var _ openapi.MappedNullable = &AmfUpdateEventOptionItem{}
 // AmfUpdateEventOptionItem Document describing the modifications to AMF event subscription options
 type AmfUpdateEventOptionItem struct {
 	Op   string `json:"op" yaml:"op"`
-	Path string `json:"path" yaml:"path" validate:"regexp=^(\\/options\\/expiry|\\/options\\/notifFlag|\\/options\\/mutingExcInstructions)$"`
+	Path string `json:"path" yaml:"path" validate:"regexp=^(/options/expiry|/options/notifFlag|/options/mutingExcInstructions)$"`
 	// string with format 'date-time' as defined in OpenAPI.
 	Value                 time.Time                    `json:"value" yaml:"value"`
 	NotifFlag             *NotificationFlag            `json:"notifFlag,omitempty" yaml:"notifFlag,omitempty"`
@@ -192,6 +192,14 @@ func (o *AmfUpdateEventOptionItem) HasMutingExcInstructions() bool {
 // SetMutingExcInstructions gets a reference to the given MutingExceptionInstructions and assigns it to the MutingExcInstructions field.
 func (o *AmfUpdateEventOptionItem) SetMutingExcInstructions(v MutingExceptionInstructions) {
 	o.MutingExcInstructions = &v
+}
+
+func (o AmfUpdateEventOptionItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AmfUpdateEventOptionItem) ToMap() (map[string]any, error) {

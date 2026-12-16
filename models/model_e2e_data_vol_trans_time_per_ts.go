@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the E2eDataVolTransTimePerTS type satisfies the MappedNullable interface at compile time
@@ -127,6 +127,14 @@ func (o *E2eDataVolTransTimePerTS) GetE2eDataVolTransTimePerUeOk() ([]E2eDataVol
 // SetE2eDataVolTransTimePerUe sets field value
 func (o *E2eDataVolTransTimePerTS) SetE2eDataVolTransTimePerUe(v []E2eDataVolTransTimePerUe) {
 	o.E2eDataVolTransTimePerUe = v
+}
+
+func (o E2eDataVolTransTimePerTS) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o E2eDataVolTransTimePerTS) ToMap() (map[string]any, error) {

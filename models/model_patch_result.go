@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PatchResult type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &PatchResult{}
 
 // PatchResult The execution report result on failed modification.
 type PatchResult struct {
-	// The execution report contains an array of report items. Each report item indicates one  failed modification.
+	// The execution report contains an array of report items. Each report item indicates one failed modification.
 	Report []ReportItem `json:"report" yaml:"report"`
 }
 
@@ -73,6 +73,14 @@ func (o *PatchResult) GetReportOk() ([]ReportItem, bool) {
 // SetReport sets field value
 func (o *PatchResult) SetReport(v []ReportItem) {
 	o.Report = v
+}
+
+func (o PatchResult) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PatchResult) ToMap() (map[string]any, error) {

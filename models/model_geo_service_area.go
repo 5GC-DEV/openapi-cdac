@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the GeoServiceArea type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *GeoServiceArea) HasCivicAddressList() bool {
 // SetCivicAddressList gets a reference to the given []CivicAddress and assigns it to the CivicAddressList field.
 func (o *GeoServiceArea) SetCivicAddressList(v []CivicAddress) {
 	o.CivicAddressList = v
+}
+
+func (o GeoServiceArea) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o GeoServiceArea) ToMap() (map[string]any, error) {

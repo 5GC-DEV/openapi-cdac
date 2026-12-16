@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SmPolicyDeleteData type satisfies the MappedNullable interface at compile time
@@ -31,7 +31,7 @@ var _ openapi.MappedNullable = &SmPolicyDeleteData{}
 // SmPolicyDeleteData Contains the parameters to be sent to the PCF when an individual SM policy is deleted.
 type SmPolicyDeleteData struct {
 	UserLocationInfo *UserLocation `json:"userLocationInfo,omitempty" yaml:"userLocationInfo,omitempty"`
-	// String with format \"time-numoffset\" optionally appended by \"daylightSavingTime\", where  - \"time-numoffset\" shall represent the time zone adjusted for daylight saving time and be    encoded as time-numoffset as defined in clause 5.6 of IETF RFC 3339;  - \"daylightSavingTime\" shall represent the adjustment that has been made and shall be    encoded as \"+1\" or \"+2\" for a +1 or +2 hours adjustment.   The example is for 8 hours behind UTC, +1 hour adjustment for Daylight Saving Time.
+	// String with format \"time-numoffset\" optionally appended by \"daylightSavingTime\", where - \"time-numoffset\" shall represent the time zone adjusted for daylight saving time and be    encoded as time-numoffset as defined in clause 5.6 of IETF RFC 3339; - \"daylightSavingTime\" shall represent the adjustment that has been made and shall be    encoded as \"+1\" or \"+2\" for a +1 or +2 hours adjustment.  The example is for 8 hours behind UTC, +1 hour adjustment for Daylight Saving Time.
 	UeTimeZone     *string    `json:"ueTimeZone,omitempty" yaml:"ueTimeZone,omitempty"`
 	ServingNetwork *PlmnIdNid `json:"servingNetwork,omitempty" yaml:"servingNetwork,omitempty"`
 	// string with format 'date-time' as defined in OpenAPI.
@@ -282,6 +282,14 @@ func (o *SmPolicyDeleteData) HasPduSessRelCause() bool {
 // SetPduSessRelCause gets a reference to the given PduSessionRelCause and assigns it to the PduSessRelCause field.
 func (o *SmPolicyDeleteData) SetPduSessRelCause(v PduSessionRelCause) {
 	o.PduSessRelCause = &v
+}
+
+func (o SmPolicyDeleteData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmPolicyDeleteData) ToMap() (map[string]any, error) {

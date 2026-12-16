@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DcsfInfo type satisfies the MappedNullable interface at compile time
@@ -211,6 +211,14 @@ func (o *DcsfInfo) HasMsisdnRanges() bool {
 // SetMsisdnRanges gets a reference to the given []IdentityRange and assigns it to the MsisdnRanges field.
 func (o *DcsfInfo) SetMsisdnRanges(v []IdentityRange) {
 	o.MsisdnRanges = v
+}
+
+func (o DcsfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DcsfInfo) ToMap() (map[string]any, error) {

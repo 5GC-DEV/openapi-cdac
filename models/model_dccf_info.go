@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DccfInfo type satisfies the MappedNullable interface at compile time
@@ -215,6 +215,14 @@ func (o *DccfInfo) HasDataSubsRelocInd() bool {
 // SetDataSubsRelocInd gets a reference to the given bool and assigns it to the DataSubsRelocInd field.
 func (o *DccfInfo) SetDataSubsRelocInd(v bool) {
 	o.DataSubsRelocInd = &v
+}
+
+func (o DccfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DccfInfo) ToMap() (map[string]any, error) {

@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DnfUnit type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &DnfUnit{}
 
-// DnfUnit During the processing of dnfUnits attribute, all the members in the array shall be  interpreted as logically concatenated with logical \"OR\".
+// DnfUnit During the processing of dnfUnits attribute, all the members in the array shall be interpreted as logically concatenated with logical \"OR\".
 type DnfUnit struct {
 	DnfUnit []Atom `json:"dnfUnit" yaml:"dnfUnit"`
 }
@@ -72,6 +72,14 @@ func (o *DnfUnit) GetDnfUnitOk() ([]Atom, bool) {
 // SetDnfUnit sets field value
 func (o *DnfUnit) SetDnfUnit(v []Atom) {
 	o.DnfUnit = v
+}
+
+func (o DnfUnit) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DnfUnit) ToMap() (map[string]any, error) {

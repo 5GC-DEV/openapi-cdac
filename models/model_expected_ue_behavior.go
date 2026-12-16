@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ExpectedUeBehavior type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *ExpectedUeBehavior) GetValidityTimeOk() (*time.Time, bool) {
 // SetValidityTime sets field value
 func (o *ExpectedUeBehavior) SetValidityTime(v time.Time) {
 	o.ValidityTime = v
+}
+
+func (o ExpectedUeBehavior) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ExpectedUeBehavior) ToMap() (map[string]any, error) {

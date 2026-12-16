@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeRegStatusUpdateRspData type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *UeRegStatusUpdateRspData) GetRegStatusTransferCompleteOk() (*bool, bool
 // SetRegStatusTransferComplete sets field value
 func (o *UeRegStatusUpdateRspData) SetRegStatusTransferComplete(v bool) {
 	o.RegStatusTransferComplete = v
+}
+
+func (o UeRegStatusUpdateRspData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeRegStatusUpdateRspData) ToMap() (map[string]any, error) {

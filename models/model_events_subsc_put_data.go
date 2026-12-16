@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // EventsSubscPutData Identifies the events the application subscribes to within an Events Subscription sub-resource data. It may contain the notification of the already met events.
@@ -32,9 +32,8 @@ type EventsSubscPutData struct {
 
 // Unmarshal JSON data into any of the pointers in the struct
 func (dst *EventsSubscPutData) UnmarshalJSON(data []byte) error {
-	var err error
 	// try to unmarshal JSON data into EventsNotification
-	err = json.Unmarshal(data, &dst.EventsNotification)
+	err := json.Unmarshal(data, &dst.EventsNotification)
 	if err == nil {
 		jsonEventsNotification, _ := json.Marshal(dst.EventsNotification)
 		if string(jsonEventsNotification) == "{}" { // empty struct

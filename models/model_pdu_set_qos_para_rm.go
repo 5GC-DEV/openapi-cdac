@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PduSetQosParaRm type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &PduSetQosParaRm{}
 
-// PduSetQosParaRm struct for PduSetQosParaRm
+// PduSetQosParaRm PduSetQosPara with nullable: true
 type PduSetQosParaRm struct {
 	// Unsigned integer indicating Packet Delay Budget (see clauses 5.7.3.4 and 5.7.4 of 3GPP TS 23.501 [8])), expressed in 0.01 milliseconds.
 	PduSetDelayBudget *int32 `json:"pduSetDelayBudget,omitempty" yaml:"pduSetDelayBudget,omitempty"`
@@ -147,6 +147,14 @@ func (o *PduSetQosParaRm) HasPduSetHandlingInfo() bool {
 // SetPduSetHandlingInfo gets a reference to the given PduSetHandlingInfo and assigns it to the PduSetHandlingInfo field.
 func (o *PduSetQosParaRm) SetPduSetHandlingInfo(v PduSetHandlingInfo) {
 	o.PduSetHandlingInfo = &v
+}
+
+func (o PduSetQosParaRm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PduSetQosParaRm) ToMap() (map[string]any, error) {

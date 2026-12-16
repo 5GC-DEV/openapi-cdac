@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LocAccuracyPerMethod type satisfies the MappedNullable interface at compile time
@@ -167,6 +167,14 @@ func (o *LocAccuracyPerMethod) HasLosNlosInd() bool {
 // SetLosNlosInd gets a reference to the given bool and assigns it to the LosNlosInd field.
 func (o *LocAccuracyPerMethod) SetLosNlosInd(v bool) {
 	o.LosNlosInd = &v
+}
+
+func (o LocAccuracyPerMethod) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LocAccuracyPerMethod) ToMap() (map[string]any, error) {

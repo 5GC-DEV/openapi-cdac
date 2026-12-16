@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PcfAddressingInfo type satisfies the MappedNullable interface at compile time
@@ -30,7 +30,7 @@ var _ openapi.MappedNullable = &PcfAddressingInfo{}
 // PcfAddressingInfo Contains PCF address information.
 type PcfAddressingInfo struct {
 	// Fully Qualified Domain Name
-	PcfFqdn *string `json:"pcfFqdn,omitempty" yaml:"pcfFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	PcfFqdn *string `json:"pcfFqdn,omitempty" yaml:"pcfFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	// IP end points of the PCF hosting the Npcf_PolicyAuthorization service.
 	PcfIpEndPoints []IpEndPoint `json:"pcfIpEndPoints,omitempty" yaml:"pcfIpEndPoints,omitempty"`
 	// contains the binding indications of the PCF.
@@ -148,6 +148,14 @@ func (o *PcfAddressingInfo) HasBindingInfo() bool {
 // SetBindingInfo gets a reference to the given string and assigns it to the BindingInfo field.
 func (o *PcfAddressingInfo) SetBindingInfo(v string) {
 	o.BindingInfo = &v
+}
+
+func (o PcfAddressingInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PcfAddressingInfo) ToMap() (map[string]any, error) {

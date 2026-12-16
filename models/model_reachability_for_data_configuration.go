@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ReachabilityForDataConfiguration type satisfies the MappedNullable interface at compile time
@@ -106,6 +106,14 @@ func (o *ReachabilityForDataConfiguration) HasMinInterval() bool {
 // SetMinInterval gets a reference to the given int32 and assigns it to the MinInterval field.
 func (o *ReachabilityForDataConfiguration) SetMinInterval(v int32) {
 	o.MinInterval = &v
+}
+
+func (o ReachabilityForDataConfiguration) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ReachabilityForDataConfiguration) ToMap() (map[string]any, error) {

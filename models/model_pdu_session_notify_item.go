@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PduSessionNotifyItem type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *PduSessionNotifyItem) GetNotificationCauseOk() (*NotificationCause, boo
 // SetNotificationCause sets field value
 func (o *PduSessionNotifyItem) SetNotificationCause(v NotificationCause) {
 	o.NotificationCause = v
+}
+
+func (o PduSessionNotifyItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PduSessionNotifyItem) ToMap() (map[string]any, error) {

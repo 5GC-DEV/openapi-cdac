@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EventsSubs type satisfies the MappedNullable interface at compile time
@@ -133,6 +133,14 @@ func (o *EventsSubs) HasEventRepInfo() bool {
 // SetEventRepInfo gets a reference to the given ReportingInformation and assigns it to the EventRepInfo field.
 func (o *EventsSubs) SetEventRepInfo(v ReportingInformation) {
 	o.EventRepInfo = &v
+}
+
+func (o EventsSubs) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EventsSubs) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ConditionData type satisfies the MappedNullable interface at compile time
@@ -230,6 +230,14 @@ func (o *ConditionData) HasRatType() bool {
 // SetRatType gets a reference to the given RatType and assigns it to the RatType field.
 func (o *ConditionData) SetRatType(v RatType) {
 	o.RatType = &v
+}
+
+func (o ConditionData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ConditionData) ToMap() (map[string]any, error) {

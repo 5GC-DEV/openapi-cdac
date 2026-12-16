@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N2RanInformation type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *N2RanInformation) GetN2InfoContentOk() (*N2InfoContent, bool) {
 // SetN2InfoContent sets field value
 func (o *N2RanInformation) SetN2InfoContent(v N2InfoContent) {
 	o.N2InfoContent = v
+}
+
+func (o N2RanInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N2RanInformation) ToMap() (map[string]any, error) {

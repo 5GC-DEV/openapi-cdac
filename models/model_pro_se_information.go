@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ProSeInformation type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *ProSeInformation) HasN2Pc5ProSePol() bool {
 // SetN2Pc5ProSePol gets a reference to the given N2InfoContent and assigns it to the N2Pc5ProSePol field.
 func (o *ProSeInformation) SetN2Pc5ProSePol(v N2InfoContent) {
 	o.N2Pc5ProSePol = &v
+}
+
+func (o ProSeInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ProSeInformation) ToMap() (map[string]any, error) {

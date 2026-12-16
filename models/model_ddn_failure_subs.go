@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DdnFailureSubs type satisfies the MappedNullable interface at compile time
@@ -116,6 +116,14 @@ func (o *DdnFailureSubs) HasDdnFailureSubsInfoList() bool {
 // SetDdnFailureSubsInfoList gets a reference to the given []DdnFailureSubInfo and assigns it to the DdnFailureSubsInfoList field.
 func (o *DdnFailureSubs) SetDdnFailureSubsInfoList(v []DdnFailureSubInfo) {
 	o.DdnFailureSubsInfoList = v
+}
+
+func (o DdnFailureSubs) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DdnFailureSubs) ToMap() (map[string]any, error) {

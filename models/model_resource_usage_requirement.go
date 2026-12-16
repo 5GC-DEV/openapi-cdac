@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ResourceUsageRequirement type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *ResourceUsageRequirement) HasValExp() bool {
 // SetValExp gets a reference to the given ValueExpression and assigns it to the ValExp field.
 func (o *ResourceUsageRequirement) SetValExp(v ValueExpression) {
 	o.ValExp = &v
+}
+
+func (o ResourceUsageRequirement) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ResourceUsageRequirement) ToMap() (map[string]any, error) {

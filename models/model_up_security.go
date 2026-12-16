@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UpSecurity type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *UpSecurity) GetUpConfidOk() (*UpConfidentiality, bool) {
 // SetUpConfid sets field value
 func (o *UpSecurity) SetUpConfid(v UpConfidentiality) {
 	o.UpConfid = v
+}
+
+func (o UpSecurity) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UpSecurity) ToMap() (map[string]any, error) {

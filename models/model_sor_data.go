@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SorData type satisfies the MappedNullable interface at compile time
@@ -275,6 +275,14 @@ func (o *SorData) HasMeSupportOfSorSnpnSiLs() bool {
 // SetMeSupportOfSorSnpnSiLs gets a reference to the given bool and assigns it to the MeSupportOfSorSnpnSiLs field.
 func (o *SorData) SetMeSupportOfSorSnpnSiLs(v bool) {
 	o.MeSupportOfSorSnpnSiLs = &v
+}
+
+func (o SorData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SorData) ToMap() (map[string]any, error) {

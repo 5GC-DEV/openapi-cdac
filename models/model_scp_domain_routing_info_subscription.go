@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ScpDomainRoutingInfoSubscription type satisfies the MappedNullable interface at compile time
@@ -34,7 +34,7 @@ type ScpDomainRoutingInfoSubscription struct {
 	CallbackUri string `json:"callbackUri" yaml:"callbackUri"`
 	// string with format 'date-time' as defined in OpenAPI.
 	ValidityTime *time.Time `json:"validityTime,omitempty" yaml:"validityTime,omitempty"`
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	ReqInstanceId *string `json:"reqInstanceId,omitempty" yaml:"reqInstanceId,omitempty"`
 	LocalInd      *bool   `json:"localInd,omitempty" yaml:"localInd,omitempty"`
 }
@@ -179,6 +179,14 @@ func (o *ScpDomainRoutingInfoSubscription) HasLocalInd() bool {
 // SetLocalInd gets a reference to the given bool and assigns it to the LocalInd field.
 func (o *ScpDomainRoutingInfoSubscription) SetLocalInd(v bool) {
 	o.LocalInd = &v
+}
+
+func (o ScpDomainRoutingInfoSubscription) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ScpDomainRoutingInfoSubscription) ToMap() (map[string]any, error) {

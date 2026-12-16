@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NfGroupListCond type satisfies the MappedNullable interface at compile time
@@ -124,6 +124,14 @@ func (o *NfGroupListCond) GetNfGroupIdListOk() ([]string, bool) {
 // SetNfGroupIdList sets field value
 func (o *NfGroupListCond) SetNfGroupIdList(v []string) {
 	o.NfGroupIdList = v
+}
+
+func (o NfGroupListCond) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NfGroupListCond) ToMap() (map[string]any, error) {

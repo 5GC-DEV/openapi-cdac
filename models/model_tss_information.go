@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TssInformation type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &TssInformation{}
 
 // TssInformation Represents a Tss related N2 information data part
 type TssInformation struct {
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	NfId               *string          `json:"nfId,omitempty" yaml:"nfId,omitempty"`
 	TssContainer       []N2InfoContent  `json:"tssContainer" yaml:"tssContainer"`
 	TssRspPerNgranList []TssRspPerNgran `json:"tssRspPerNgranList,omitempty" yaml:"tssRspPerNgranList,omitempty"`
@@ -139,6 +139,14 @@ func (o *TssInformation) HasTssRspPerNgranList() bool {
 // SetTssRspPerNgranList gets a reference to the given []TssRspPerNgran and assigns it to the TssRspPerNgranList field.
 func (o *TssInformation) SetTssRspPerNgranList(v []TssRspPerNgran) {
 	o.TssRspPerNgranList = v
+}
+
+func (o TssInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TssInformation) ToMap() (map[string]any, error) {

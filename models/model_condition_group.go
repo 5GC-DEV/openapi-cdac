@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ConditionGroup type satisfies the MappedNullable interface at compile time
@@ -29,8 +29,8 @@ var _ openapi.MappedNullable = &ConditionGroup{}
 
 // ConditionGroup List (array) of conditions (joined by the \"and\" or \"or\" logical relationship), under which an NF Instance with an NFStatus or NFServiceStatus value set to, \"CANARY_RELEASE\", or with a \"canaryRelease\" attribute set to true, shall be selected by an NF Service Consumer.
 type ConditionGroup struct {
-	And []SelectionConditions
-	Or  []SelectionConditions
+	And []SelectionConditions `json:"and,omitempty" yaml:"and,omitempty"`
+	Or  []SelectionConditions `json:"or,omitempty" yaml:"or,omitempty"`
 }
 
 // NewConditionGroup instantiates a new ConditionGroup object
@@ -112,6 +112,14 @@ func (o *ConditionGroup) HasOr() bool {
 // SetOr gets a reference to the given []SelectionConditions and assigns it to the Or field.
 func (o *ConditionGroup) SetOr(v []SelectionConditions) {
 	o.Or = v
+}
+
+func (o ConditionGroup) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ConditionGroup) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AmfEventMode type satisfies the MappedNullable interface at compile time
@@ -373,6 +373,14 @@ func (o *AmfEventMode) HasVarRepPeriodInfo() bool {
 // SetVarRepPeriodInfo gets a reference to the given []VarRepPeriod and assigns it to the VarRepPeriodInfo field.
 func (o *AmfEventMode) SetVarRepPeriodInfo(v []VarRepPeriod) {
 	o.VarRepPeriodInfo = v
+}
+
+func (o AmfEventMode) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AmfEventMode) ToMap() (map[string]any, error) {

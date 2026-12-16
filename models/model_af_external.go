@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AfExternal type satisfies the MappedNullable interface at compile time
@@ -178,6 +178,14 @@ func (o *AfExternal) HasValidTimePeriod() bool {
 // SetValidTimePeriod gets a reference to the given ValidTimePeriod and assigns it to the ValidTimePeriod field.
 func (o *AfExternal) SetValidTimePeriod(v ValidTimePeriod) {
 	o.ValidTimePeriod = &v
+}
+
+func (o AfExternal) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AfExternal) ToMap() (map[string]any, error) {

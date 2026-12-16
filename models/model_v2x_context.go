@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the V2xContext type satisfies the MappedNullable interface at compile time
@@ -32,9 +32,9 @@ type V2xContext struct {
 	NrV2xServicesAuth  *NrV2xAuth  `json:"nrV2xServicesAuth,omitempty" yaml:"nrV2xServicesAuth,omitempty"`
 	LteV2xServicesAuth *LteV2xAuth `json:"lteV2xServicesAuth,omitempty" yaml:"lteV2xServicesAuth,omitempty"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	NrUeSidelinkAmbr *string `json:"nrUeSidelinkAmbr,omitempty" yaml:"nrUeSidelinkAmbr,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	NrUeSidelinkAmbr *string `json:"nrUeSidelinkAmbr,omitempty" yaml:"nrUeSidelinkAmbr,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	LteUeSidelinkAmbr *string     `json:"lteUeSidelinkAmbr,omitempty" yaml:"lteUeSidelinkAmbr,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	LteUeSidelinkAmbr *string     `json:"lteUeSidelinkAmbr,omitempty" yaml:"lteUeSidelinkAmbr,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	Pc5QoSPara        *Pc5QoSPara `json:"pc5QoSPara,omitempty" yaml:"pc5QoSPara,omitempty"`
 }
 
@@ -213,6 +213,14 @@ func (o *V2xContext) HasPc5QoSPara() bool {
 // SetPc5QoSPara gets a reference to the given Pc5QoSPara and assigns it to the Pc5QoSPara field.
 func (o *V2xContext) SetPc5QoSPara(v Pc5QoSPara) {
 	o.Pc5QoSPara = &v
+}
+
+func (o V2xContext) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o V2xContext) ToMap() (map[string]any, error) {

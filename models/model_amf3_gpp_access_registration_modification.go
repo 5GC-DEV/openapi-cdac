@@ -21,18 +21,18 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Amf3GppAccessRegistrationModification type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &Amf3GppAccessRegistrationModification{}
 
-// Amf3GppAccessRegistrationModification This datatype contains the set of attributes obtained from type  Amf3GppAccessRegistration by deleting attributes that are not subject to modification by HTTP PATCH method.
+// Amf3GppAccessRegistrationModification This datatype contains the set of attributes obtained from type Amf3GppAccessRegistration by deleting attributes that are not subject to modification by HTTP PATCH method.
 type Amf3GppAccessRegistrationModification struct {
 	Guami Guami `json:"guami" yaml:"guami"`
 	// This flag indicates whether an AMF is deregistered. This attribute may be included in notifications sent by the UDR to the UDM if purgeFlag is also set to true in the same notification.
 	PurgeFlag *bool `json:"purgeFlag,omitempty" yaml:"purgeFlag,omitempty"`
-	// String representing a Permanent Equipment Identifier that may contain - an IMEI or IMEISV, as  specified in clause 6.2 of 3GPP TS 23.003; a MAC address for a 5G-RG or FN-RG via  wireline  access, with an indication that this address cannot be trusted for regulatory purpose if this  address cannot be used as an Equipment Identifier of the FN-RG, as specified in clause 4.7.7  of 3GPP TS23.316. Examples are imei-012345678901234 or imeisv-0123456789012345.
+	// String representing a Permanent Equipment Identifier that may contain - an IMEI or IMEISV, as  specified in clause 6.2 of 3GPP TS 23.003; a MAC address for a 5G-RG or FN-RG via wireline  access, with an indication that this address cannot be trusted for regulatory purpose if this  address cannot be used as an Equipment Identifier of the FN-RG, as specified in clause 4.7.7  of 3GPP TS23.316. Examples are imei-012345678901234 or imeisv-0123456789012345.
 	Pei                 *string              `json:"pei,omitempty" yaml:"pei,omitempty" validate:"regexp=^(imei-[0-9]{15}|imeisv-[0-9]{16}|mac((-[0-9a-fA-F]{2}){6})(-untrusted)?|eui((-[0-9a-fA-F]{2}){8})|.+)$"`
 	ImsVoPs             *ImsVoPs             `json:"imsVoPs,omitempty" yaml:"imsVoPs,omitempty"`
 	BackupAmfInfo       []BackupAmfInfo      `json:"backupAmfInfo,omitempty" yaml:"backupAmfInfo,omitempty"`
@@ -316,6 +316,14 @@ func (o *Amf3GppAccessRegistrationModification) HasUeMINTCapability() bool {
 // SetUeMINTCapability gets a reference to the given bool and assigns it to the UeMINTCapability field.
 func (o *Amf3GppAccessRegistrationModification) SetUeMINTCapability(v bool) {
 	o.UeMINTCapability = &v
+}
+
+func (o Amf3GppAccessRegistrationModification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Amf3GppAccessRegistrationModification) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the WAgfInfo type satisfies the MappedNullable interface at compile time
@@ -29,10 +29,10 @@ var _ openapi.MappedNullable = &WAgfInfo{}
 
 // WAgfInfo Information of the W-AGF end-points
 type WAgfInfo struct {
-	Ipv4EndpointAddresses []string
-	Ipv6EndpointAddresses []string
+	Ipv4EndpointAddresses []string `json:"ipv4EndpointAddresses,omitempty" yaml:"ipv4EndpointAddresses,omitempty"`
+	Ipv6EndpointAddresses []string `json:"ipv6EndpointAddresses,omitempty" yaml:"ipv6EndpointAddresses,omitempty"`
 	// Fully Qualified Domain Name
-	EndpointFqdn *string
+	EndpointFqdn *string `json:"endpointFqdn,omitempty" yaml:"endpointFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 }
 
 // NewWAgfInfo instantiates a new WAgfInfo object
@@ -146,6 +146,14 @@ func (o *WAgfInfo) HasEndpointFqdn() bool {
 // SetEndpointFqdn gets a reference to the given string and assigns it to the EndpointFqdn field.
 func (o *WAgfInfo) SetEndpointFqdn(v string) {
 	o.EndpointFqdn = &v
+}
+
+func (o WAgfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o WAgfInfo) ToMap() (map[string]any, error) {

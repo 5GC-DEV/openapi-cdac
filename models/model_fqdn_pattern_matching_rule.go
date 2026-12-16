@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the FqdnPatternMatchingRule type satisfies the MappedNullable interface at compile time
@@ -29,8 +29,8 @@ var _ openapi.MappedNullable = &FqdnPatternMatchingRule{}
 
 // FqdnPatternMatchingRule a matching rule for a FQDN pattern
 type FqdnPatternMatchingRule struct {
-	Regex              *string
-	StringMatchingRule *StringMatchingRule
+	Regex              *string             `json:"regex,omitempty" yaml:"regex,omitempty"`
+	StringMatchingRule *StringMatchingRule `json:"stringMatchingRule,omitempty" yaml:"stringMatchingRule,omitempty"`
 }
 
 // NewFqdnPatternMatchingRule instantiates a new FqdnPatternMatchingRule object
@@ -112,6 +112,14 @@ func (o *FqdnPatternMatchingRule) HasStringMatchingRule() bool {
 // SetStringMatchingRule gets a reference to the given StringMatchingRule and assigns it to the StringMatchingRule field.
 func (o *FqdnPatternMatchingRule) SetStringMatchingRule(v StringMatchingRule) {
 	o.StringMatchingRule = &v
+}
+
+func (o FqdnPatternMatchingRule) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o FqdnPatternMatchingRule) ToMap() (map[string]any, error) {

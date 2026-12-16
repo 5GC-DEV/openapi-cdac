@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NotificationDataAllOfNfProfile type satisfies the MappedNullable interface at compile time
@@ -43,9 +43,9 @@ type NotificationDataAllOfNfProfile struct {
 	PerPlmnSnssaiList     []PlmnSnssai           `json:"perPlmnSnssaiList,omitempty" yaml:"perPlmnSnssaiList,omitempty"`
 	NsiList               []string               `json:"nsiList,omitempty" yaml:"nsiList,omitempty"`
 	// Fully Qualified Domain Name
-	Fqdn *string `json:"fqdn,omitempty" yaml:"fqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	Fqdn *string `json:"fqdn,omitempty" yaml:"fqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	// Fully Qualified Domain Name
-	InterPlmnFqdn    *string     `json:"interPlmnFqdn,omitempty" yaml:"interPlmnFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	InterPlmnFqdn    *string     `json:"interPlmnFqdn,omitempty" yaml:"interPlmnFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	Ipv4Addresses    []string    `json:"ipv4Addresses,omitempty" yaml:"ipv4Addresses,omitempty"`
 	Ipv6Addresses    []string    `json:"ipv6Addresses,omitempty" yaml:"ipv6Addresses,omitempty"`
 	AllowedPlmns     []PlmnId    `json:"allowedPlmns,omitempty" yaml:"allowedPlmns,omitempty"`
@@ -3356,6 +3356,14 @@ func (o *NotificationDataAllOfNfProfile) HasSharedProfileDataId() bool {
 // SetSharedProfileDataId gets a reference to the given string and assigns it to the SharedProfileDataId field.
 func (o *NotificationDataAllOfNfProfile) SetSharedProfileDataId(v string) {
 	o.SharedProfileDataId = &v
+}
+
+func (o NotificationDataAllOfNfProfile) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NotificationDataAllOfNfProfile) ToMap() (map[string]any, error) {

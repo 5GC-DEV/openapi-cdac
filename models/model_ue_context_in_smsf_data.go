@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeContextInSmsfData type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *UeContextInSmsfData) HasSmsfInfoNon3GppAccess() bool {
 // SetSmsfInfoNon3GppAccess gets a reference to the given SmsfInfoUdm and assigns it to the SmsfInfoNon3GppAccess field.
 func (o *UeContextInSmsfData) SetSmsfInfoNon3GppAccess(v SmsfInfoUdm) {
 	o.SmsfInfoNon3GppAccess = &v
+}
+
+func (o UeContextInSmsfData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeContextInSmsfData) ToMap() (map[string]any, error) {

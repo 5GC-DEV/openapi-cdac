@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the StringMatchingCondition type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *StringMatchingCondition) GetMatchingOperatorOk() (*MatchingOperator, bo
 // SetMatchingOperator sets field value
 func (o *StringMatchingCondition) SetMatchingOperator(v MatchingOperator) {
 	o.MatchingOperator = v
+}
+
+func (o StringMatchingCondition) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o StringMatchingCondition) ToMap() (map[string]any, error) {

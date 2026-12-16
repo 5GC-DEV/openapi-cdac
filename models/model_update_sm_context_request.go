@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UpdateSmContextRequest type satisfies the MappedNullable interface at compile time
@@ -179,6 +179,14 @@ func (o *UpdateSmContextRequest) HasBinaryDataN2SmInformationExt1() bool {
 // SetBinaryDataN2SmInformationExt1 gets a reference to the given *os.File and assigns it to the BinaryDataN2SmInformationExt1 field.
 func (o *UpdateSmContextRequest) SetBinaryDataN2SmInformationExt1(v *os.File) {
 	o.BinaryDataN2SmInformationExt1 = &v
+}
+
+func (o UpdateSmContextRequest) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UpdateSmContextRequest) ToMap() (map[string]any, error) {

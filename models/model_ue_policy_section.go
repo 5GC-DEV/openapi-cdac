@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UePolicySection type satisfies the MappedNullable interface at compile time
@@ -99,6 +99,14 @@ func (o *UePolicySection) GetUpsiOk() (*string, bool) {
 // SetUpsi sets field value
 func (o *UePolicySection) SetUpsi(v string) {
 	o.Upsi = v
+}
+
+func (o UePolicySection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UePolicySection) ToMap() (map[string]any, error) {

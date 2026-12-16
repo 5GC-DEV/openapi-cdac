@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LadnInfo type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *LadnInfo) HasPresence() bool {
 // SetPresence gets a reference to the given PresenceState and assigns it to the Presence field.
 func (o *LadnInfo) SetPresence(v PresenceState) {
 	o.Presence = &v
+}
+
+func (o LadnInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LadnInfo) ToMap() (map[string]any, error) {

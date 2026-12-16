@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RetrievedData type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *RetrievedData) HasAfCoordinationInfo() bool {
 // SetAfCoordinationInfo gets a reference to the given AfCoordinationInfo and assigns it to the AfCoordinationInfo field.
 func (o *RetrievedData) SetAfCoordinationInfo(v AfCoordinationInfo) {
 	o.AfCoordinationInfo = &v
+}
+
+func (o RetrievedData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RetrievedData) ToMap() (map[string]any, error) {

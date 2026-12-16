@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeRegStatusUpdateReqData type satisfies the MappedNullable interface at compile time
@@ -237,6 +237,14 @@ func (o *UeRegStatusUpdateReqData) HasToReleaseSessionInfo() bool {
 // SetToReleaseSessionInfo gets a reference to the given []ReleaseSessionInfo and assigns it to the ToReleaseSessionInfo field.
 func (o *UeRegStatusUpdateReqData) SetToReleaseSessionInfo(v []ReleaseSessionInfo) {
 	o.ToReleaseSessionInfo = v
+}
+
+func (o UeRegStatusUpdateReqData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeRegStatusUpdateReqData) ToMap() (map[string]any, error) {

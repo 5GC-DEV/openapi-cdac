@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ErrorReport type satisfies the MappedNullable interface at compile time
@@ -215,6 +215,14 @@ func (o *ErrorReport) HasInvalidPolicyDecs() bool {
 // SetInvalidPolicyDecs gets a reference to the given []InvalidParam and assigns it to the InvalidPolicyDecs field.
 func (o *ErrorReport) SetInvalidPolicyDecs(v []InvalidParam) {
 	o.InvalidPolicyDecs = v
+}
+
+func (o ErrorReport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ErrorReport) ToMap() (map[string]any, error) {

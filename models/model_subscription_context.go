@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SubscriptionContext type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *SubscriptionContext) HasSubscrCond() bool {
 // SetSubscrCond gets a reference to the given SubscrCond and assigns it to the SubscrCond field.
 func (o *SubscriptionContext) SetSubscrCond(v SubscrCond) {
 	o.SubscrCond = &v
+}
+
+func (o SubscriptionContext) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SubscriptionContext) ToMap() (map[string]any, error) {

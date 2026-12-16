@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TimeSyncSubscriptionData type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *TimeSyncSubscriptionData) GetServiceIdsOk() ([]TimeSyncServiceId, bool)
 // SetServiceIds sets field value
 func (o *TimeSyncSubscriptionData) SetServiceIds(v []TimeSyncServiceId) {
 	o.ServiceIds = v
+}
+
+func (o TimeSyncSubscriptionData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TimeSyncSubscriptionData) ToMap() (map[string]any, error) {

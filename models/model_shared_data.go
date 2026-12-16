@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SharedData type satisfies the MappedNullable interface at compile time
@@ -149,6 +149,14 @@ func (o *SharedData) HasSharedServiceData() bool {
 // SetSharedServiceData gets a reference to the given NFService and assigns it to the SharedServiceData field.
 func (o *SharedData) SetSharedServiceData(v NFService) {
 	o.SharedServiceData = &v
+}
+
+func (o SharedData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SharedData) ToMap() (map[string]any, error) {

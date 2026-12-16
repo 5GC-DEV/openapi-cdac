@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AuthenticationSubscription type satisfies the MappedNullable interface at compile time
@@ -42,7 +42,7 @@ type AuthenticationSubscription struct {
 	HssGroupId          *string     `json:"hssGroupId,omitempty" yaml:"hssGroupId,omitempty"`
 	N5gcAuthMethod      *AuthMethod `json:"n5gcAuthMethod,omitempty" yaml:"n5gcAuthMethod,omitempty"`
 	RgAuthenticationInd *bool       `json:"rgAuthenticationInd,omitempty" yaml:"rgAuthenticationInd,omitempty"`
-	// String identifying a Supi that shall contain either an IMSI, a network specific identifier, a Global Cable Identifier (GCI) or a Global Line Identifier (GLI) as specified in clause  2.2A of 3GPP TS 23.003. It shall be formatted as follows  - for an IMSI \"imsi-<imsi>\", where <imsi> shall be formatted according to clause 2.2    of 3GPP TS 23.003 that describes an IMSI.  - for a network specific identifier \"nai-<nai>, where <nai> shall be formatted    according to clause 28.7.2 of 3GPP TS 23.003 that describes an NAI.  - for a GCI \"gci-<gci>\", where <gci> shall be formatted according to clause 28.15.2    of 3GPP TS 23.003.  - for a GLI \"gli-<gli>\", where <gli> shall be formatted according to clause 28.16.2 of    3GPP TS 23.003.To enable that the value is used as part of an URI, the string shall    only contain characters allowed according to the \"lower-with-hyphen\" naming convention    defined in 3GPP TS 29.501.
+	// String identifying a Supi that shall contain either an IMSI, a network specific identifier, a Global Cable Identifier (GCI) or a Global Line Identifier (GLI) as specified in clause 2.2A of 3GPP TS 23.003. It shall be formatted as follows  - for an IMSI \"imsi-<imsi>\", where <imsi> shall be formatted according to clause 2.2    of 3GPP TS 23.003 that describes an IMSI.  - for a network specific identifier \"nai-<nai>, where <nai> shall be formatted    according to clause 28.7.2 of 3GPP TS 23.003 that describes an NAI.  - for a GCI \"gci-<gci>\", where <gci> shall be formatted according to clause 28.15.2    of 3GPP TS 23.003.  - for a GLI \"gli-<gli>\", where <gli> shall be formatted according to clause 28.16.2 of    3GPP TS 23.003.To enable that the value is used as part of an URI, the string shall    only contain characters allowed according to the \"lower-with-hyphen\" naming convention    defined in 3GPP TS 29.501.
 	Supi               *string `json:"supi,omitempty" yaml:"supi,omitempty" validate:"regexp=^(imsi-[0-9]{5,15}|nai-.+|gci-.+|gli-.+|.+)$"`
 	AkmaAllowed        *bool   `json:"akmaAllowed,omitempty" yaml:"akmaAllowed,omitempty"`
 	RoutingId          *string `json:"routingId,omitempty" yaml:"routingId,omitempty" validate:"regexp=^[0-9]{1,4}$"`
@@ -585,6 +585,14 @@ func (o *AuthenticationSubscription) HasVar5gKeyHierarSupp() bool {
 // SetVar5gKeyHierarSupp gets a reference to the given bool and assigns it to the Var5gKeyHierarSupp field.
 func (o *AuthenticationSubscription) SetVar5gKeyHierarSupp(v bool) {
 	o.Var5gKeyHierarSupp = &v
+}
+
+func (o AuthenticationSubscription) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AuthenticationSubscription) ToMap() (map[string]any, error) {

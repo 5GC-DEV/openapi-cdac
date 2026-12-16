@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QosMonitoringInformationRm type satisfies the MappedNullable interface at compile time
@@ -33,9 +33,9 @@ type QosMonitoringInformationRm struct {
 	RepThreshUl *int32 `json:"repThreshUl,omitempty" yaml:"repThreshUl,omitempty"`
 	RepThreshRp *int32 `json:"repThreshRp,omitempty" yaml:"repThreshRp,omitempty"`
 	// This data type is defined in the same way as the 'BitRate' data type, but with the OpenAPI 'nullable: true' property.
-	RepThreshDatRateUl openapi.NullableString `json:"repThreshDatRateUl" yaml:"repThreshDatRateUl,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	RepThreshDatRateUl openapi.NullableString `json:"repThreshDatRateUl" yaml:"repThreshDatRateUl,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// This data type is defined in the same way as the 'BitRate' data type, but with the OpenAPI 'nullable: true' property.
-	RepThreshDatRateDl openapi.NullableString `json:"repThreshDatRateDl" yaml:"repThreshDatRateDl,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	RepThreshDatRateDl openapi.NullableString `json:"repThreshDatRateDl" yaml:"repThreshDatRateDl,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible with the OpenAPI 'nullable: true' property.
 	ConThreshDl openapi.NullableInt32 `json:"conThreshDl" yaml:"conThreshDl,omitempty"`
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible with the OpenAPI 'nullable: true' property.
@@ -325,6 +325,14 @@ func (o *QosMonitoringInformationRm) SetConThreshUlNil() {
 // UnsetConThreshUl ensures that no value is present for ConThreshUl, not even an explicit nil
 func (o *QosMonitoringInformationRm) UnsetConThreshUl() {
 	o.ConThreshUl.Unset()
+}
+
+func (o QosMonitoringInformationRm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QosMonitoringInformationRm) ToMap() (map[string]any, error) {

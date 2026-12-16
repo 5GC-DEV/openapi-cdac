@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UmtLocationArea5G type satisfies the MappedNullable interface at compile time
@@ -215,6 +215,14 @@ func (o *UmtLocationArea5G) HasUmtDuration() bool {
 // SetUmtDuration gets a reference to the given int32 and assigns it to the UmtDuration field.
 func (o *UmtLocationArea5G) SetUmtDuration(v int32) {
 	o.UmtDuration = &v
+}
+
+func (o UmtLocationArea5G) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UmtLocationArea5G) ToMap() (map[string]any, error) {

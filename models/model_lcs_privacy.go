@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LcsPrivacy type satisfies the MappedNullable interface at compile time
@@ -287,6 +287,14 @@ func (o *LcsPrivacy) HasUpLocRepIndAf() bool {
 // SetUpLocRepIndAf gets a reference to the given UpLocRepIndAf and assigns it to the UpLocRepIndAf field.
 func (o *LcsPrivacy) SetUpLocRepIndAf(v UpLocRepIndAf) {
 	o.UpLocRepIndAf = &v
+}
+
+func (o LcsPrivacy) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LcsPrivacy) ToMap() (map[string]any, error) {

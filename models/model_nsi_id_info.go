@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NsiIdInfo type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *NsiIdInfo) HasNsiIds() bool {
 // SetNsiIds gets a reference to the given []string and assigns it to the NsiIds field.
 func (o *NsiIdInfo) SetNsiIds(v []string) {
 	o.NsiIds = v
+}
+
+func (o NsiIdInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NsiIdInfo) ToMap() (map[string]any, error) {

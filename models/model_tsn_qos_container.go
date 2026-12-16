@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TsnQosContainer type satisfies the MappedNullable interface at compile time
@@ -182,6 +182,14 @@ func (o *TsnQosContainer) HasTscPrioLevel() bool {
 // SetTscPrioLevel gets a reference to the given int32 and assigns it to the TscPrioLevel field.
 func (o *TsnQosContainer) SetTscPrioLevel(v int32) {
 	o.TscPrioLevel = &v
+}
+
+func (o TsnQosContainer) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TsnQosContainer) ToMap() (map[string]any, error) {

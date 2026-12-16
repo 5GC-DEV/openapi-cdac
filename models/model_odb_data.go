@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the OdbData type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *OdbData) HasRoamingOdb() bool {
 // SetRoamingOdb gets a reference to the given RoamingOdb and assigns it to the RoamingOdb field.
 func (o *OdbData) SetRoamingOdb(v RoamingOdb) {
 	o.RoamingOdb = &v
+}
+
+func (o OdbData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o OdbData) ToMap() (map[string]any, error) {

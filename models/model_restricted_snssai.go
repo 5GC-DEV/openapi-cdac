@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RestrictedSnssai type satisfies the MappedNullable interface at compile time
@@ -168,6 +168,14 @@ func (o *RestrictedSnssai) HasRoamingRestriction() bool {
 // SetRoamingRestriction gets a reference to the given bool and assigns it to the RoamingRestriction field.
 func (o *RestrictedSnssai) SetRoamingRestriction(v bool) {
 	o.RoamingRestriction = &v
+}
+
+func (o RestrictedSnssai) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RestrictedSnssai) ToMap() (map[string]any, error) {

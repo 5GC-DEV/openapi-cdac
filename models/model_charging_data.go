@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ChargingData type satisfies the MappedNullable interface at compile time
@@ -32,11 +32,11 @@ type ChargingData struct {
 	// Univocally identifies the charging control policy data within a PDU session.
 	ChgId          string                 `json:"chgId" yaml:"chgId"`
 	MeteringMethod NullableMeteringMethod `json:"meteringMethod" yaml:"meteringMethod,omitempty"`
-	// Indicates the offline charging is applicable to the PCC rule when it is included and set  to true.
+	// Indicates the offline charging is applicable to the PCC rule when it is included and set to true.
 	Offline *bool `json:"offline,omitempty" yaml:"offline,omitempty"`
-	// Indicates the online charging is applicable to the PCC rule when it is included and set  to true.
+	// Indicates the online charging is applicable to the PCC rule when it is included and set to true.
 	Online *bool `json:"online,omitempty" yaml:"online,omitempty"`
-	// Indicates whether the service data flow is allowed to start while the SMF is waiting for  the response to the credit request.
+	// Indicates whether the service data flow is allowed to start while the SMF is waiting for the response to the credit request.
 	SdfHandl *bool `json:"sdfHandl,omitempty" yaml:"sdfHandl,omitempty"`
 	// Integer where the allowed values correspond to the value range of an unsigned 32-bit integer.
 	RatingGroup    *int32                 `json:"ratingGroup,omitempty" yaml:"ratingGroup,omitempty"`
@@ -471,6 +471,14 @@ func (o *ChargingData) HasAfChargId() bool {
 // SetAfChargId gets a reference to the given string and assigns it to the AfChargId field.
 func (o *ChargingData) SetAfChargId(v string) {
 	o.AfChargId = &v
+}
+
+func (o ChargingData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ChargingData) ToMap() (map[string]any, error) {

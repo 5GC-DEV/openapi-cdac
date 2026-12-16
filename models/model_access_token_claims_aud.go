@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // AccessTokenClaimsAud struct for AccessTokenClaimsAud
@@ -32,9 +32,8 @@ type AccessTokenClaimsAud struct {
 
 // Unmarshal JSON data into any of the pointers in the struct
 func (dst *AccessTokenClaimsAud) UnmarshalJSON(data []byte) error {
-	var err error
 	// try to unmarshal JSON data into NFType
-	err = json.Unmarshal(data, &dst.NFType)
+	err := json.Unmarshal(data, &dst.NFType)
 	if err == nil {
 		jsonNFType, _ := json.Marshal(dst.NFType)
 		if string(jsonNFType) == "{}" { // empty struct

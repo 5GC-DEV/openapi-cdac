@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MSAccessActivityCollection type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *MSAccessActivityCollection) GetMsAccActsOk() ([]MediaStreamingAccessRec
 // SetMsAccActs sets field value
 func (o *MSAccessActivityCollection) SetMsAccActs(v []MediaStreamingAccessRecord) {
 	o.MsAccActs = v
+}
+
+func (o MSAccessActivityCollection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MSAccessActivityCollection) ToMap() (map[string]any, error) {

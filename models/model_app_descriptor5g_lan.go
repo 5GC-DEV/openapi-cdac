@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AppDescriptor5gLan type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *AppDescriptor5gLan) GetAppIdsOk() (*map[string]string, bool) {
 // SetAppIds sets field value
 func (o *AppDescriptor5gLan) SetAppIds(v map[string]string) {
 	o.AppIds = v
+}
+
+func (o AppDescriptor5gLan) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AppDescriptor5gLan) ToMap() (map[string]any, error) {

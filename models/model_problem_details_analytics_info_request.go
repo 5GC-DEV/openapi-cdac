@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ProblemDetailsAnalyticsInfoRequest type satisfies the MappedNullable interface at compile time
@@ -45,7 +45,7 @@ type ProblemDetailsAnalyticsInfoRequest struct {
 	AccessTokenError   *AccessTokenErr `json:"accessTokenError,omitempty" yaml:"accessTokenError,omitempty"`
 	AccessTokenRequest *AccessTokenReq `json:"accessTokenRequest,omitempty" yaml:"accessTokenRequest,omitempty"`
 	// Fully Qualified Domain Name
-	NrfId                *string             `json:"nrfId,omitempty" yaml:"nrfId,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	NrfId                *string             `json:"nrfId,omitempty" yaml:"nrfId,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	SupportedApiVersions []string            `json:"supportedApiVersions,omitempty" yaml:"supportedApiVersions,omitempty"`
 	NoProfileMatchInfo   *NoProfileMatchInfo `json:"noProfileMatchInfo,omitempty" yaml:"noProfileMatchInfo,omitempty"`
 	// indicating a time in seconds.

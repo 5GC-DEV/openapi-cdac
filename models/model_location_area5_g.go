@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LocationArea5G type satisfies the MappedNullable interface at compile time
@@ -147,6 +147,14 @@ func (o *LocationArea5G) HasNwAreaInfo() bool {
 // SetNwAreaInfo gets a reference to the given NetworkAreaInfo and assigns it to the NwAreaInfo field.
 func (o *LocationArea5G) SetNwAreaInfo(v NetworkAreaInfo) {
 	o.NwAreaInfo = &v
+}
+
+func (o LocationArea5G) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LocationArea5G) ToMap() (map[string]any, error) {

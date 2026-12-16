@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LocationInfo type satisfies the MappedNullable interface at compile time
@@ -240,6 +240,14 @@ func (o *LocationInfo) HasDistThreshold() bool {
 // SetDistThreshold gets a reference to the given int32 and assigns it to the DistThreshold field.
 func (o *LocationInfo) SetDistThreshold(v int32) {
 	o.DistThreshold = &v
+}
+
+func (o LocationInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LocationInfo) ToMap() (map[string]any, error) {

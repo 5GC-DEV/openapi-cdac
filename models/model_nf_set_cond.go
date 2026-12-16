@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NfSetCond type satisfies the MappedNullable interface at compile time
@@ -73,6 +73,14 @@ func (o *NfSetCond) GetNfSetIdOk() (*string, bool) {
 // SetNfSetId sets field value
 func (o *NfSetCond) SetNfSetId(v string) {
 	o.NfSetId = v
+}
+
+func (o NfSetCond) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NfSetCond) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeMobilityCollection type satisfies the MappedNullable interface at compile time
@@ -234,6 +234,14 @@ func (o *UeMobilityCollection) HasAreas() bool {
 // SetAreas gets a reference to the given []LocationArea5G and assigns it to the Areas field.
 func (o *UeMobilityCollection) SetAreas(v []LocationArea5G) {
 	o.Areas = v
+}
+
+func (o UeMobilityCollection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeMobilityCollection) ToMap() (map[string]any, error) {

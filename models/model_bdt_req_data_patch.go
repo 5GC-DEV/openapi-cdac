@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the BdtReqDataPatch type satisfies the MappedNullable interface at compile time
@@ -80,6 +80,14 @@ func (o *BdtReqDataPatch) HasWarnNotifReq() bool {
 // SetWarnNotifReq gets a reference to the given bool and assigns it to the WarnNotifReq field.
 func (o *BdtReqDataPatch) SetWarnNotifReq(v bool) {
 	o.WarnNotifReq = &v
+}
+
+func (o BdtReqDataPatch) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o BdtReqDataPatch) ToMap() (map[string]any, error) {

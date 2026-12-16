@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the FailureEventInfo type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *FailureEventInfo) GetFailureCodeOk() (*NwdafFailureCode, bool) {
 // SetFailureCode sets field value
 func (o *FailureEventInfo) SetFailureCode(v NwdafFailureCode) {
 	o.FailureCode = v
+}
+
+func (o FailureEventInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o FailureEventInfo) ToMap() (map[string]any, error) {

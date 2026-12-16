@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MinorLocationQoS type satisfies the MappedNullable interface at compile time
@@ -114,6 +114,14 @@ func (o *MinorLocationQoS) HasVAccuracy() bool {
 // SetVAccuracy gets a reference to the given float32 and assigns it to the VAccuracy field.
 func (o *MinorLocationQoS) SetVAccuracy(v float32) {
 	o.VAccuracy = &v
+}
+
+func (o MinorLocationQoS) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MinorLocationQoS) ToMap() (map[string]any, error) {

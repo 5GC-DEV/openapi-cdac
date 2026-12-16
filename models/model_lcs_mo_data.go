@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LcsMoData type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *LcsMoData) HasMoAssistanceDataTypes() bool {
 // SetMoAssistanceDataTypes gets a reference to the given LcsBroadcastAssistanceTypesData and assigns it to the MoAssistanceDataTypes field.
 func (o *LcsMoData) SetMoAssistanceDataTypes(v LcsBroadcastAssistanceTypesData) {
 	o.MoAssistanceDataTypes = &v
+}
+
+func (o LcsMoData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LcsMoData) ToMap() (map[string]any, error) {

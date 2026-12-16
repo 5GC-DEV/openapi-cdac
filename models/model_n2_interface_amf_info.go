@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N2InterfaceAmfInfo type satisfies the MappedNullable interface at compile time
@@ -29,10 +29,10 @@ var _ openapi.MappedNullable = &N2InterfaceAmfInfo{}
 
 // N2InterfaceAmfInfo AMF N2 interface information
 type N2InterfaceAmfInfo struct {
-	Ipv4EndpointAddress []string
-	Ipv6EndpointAddress []string
+	Ipv4EndpointAddress []string `json:"ipv4EndpointAddress,omitempty" yaml:"ipv4EndpointAddress,omitempty"`
+	Ipv6EndpointAddress []string `json:"ipv6EndpointAddress,omitempty" yaml:"ipv6EndpointAddress,omitempty"`
 	// Fully Qualified Domain Name
-	AmfName *string
+	AmfName *string `json:"amfName,omitempty" yaml:"amfName,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 }
 
 // NewN2InterfaceAmfInfo instantiates a new N2InterfaceAmfInfo object
@@ -146,6 +146,14 @@ func (o *N2InterfaceAmfInfo) HasAmfName() bool {
 // SetAmfName gets a reference to the given string and assigns it to the AmfName field.
 func (o *N2InterfaceAmfInfo) SetAmfName(v string) {
 	o.AmfName = &v
+}
+
+func (o N2InterfaceAmfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N2InterfaceAmfInfo) ToMap() (map[string]any, error) {

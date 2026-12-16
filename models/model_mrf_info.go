@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MrfInfo type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *MrfInfo) HasMediaCapabilityList() bool {
 // SetMediaCapabilityList gets a reference to the given []string and assigns it to the MediaCapabilityList field.
 func (o *MrfInfo) SetMediaCapabilityList(v []string) {
 	o.MediaCapabilityList = v
+}
+
+func (o MrfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MrfInfo) ToMap() (map[string]any, error) {

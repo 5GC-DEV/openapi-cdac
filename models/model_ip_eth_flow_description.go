@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the IpEthFlowDescription type satisfies the MappedNullable interface at compile time
@@ -30,8 +30,8 @@ var _ openapi.MappedNullable = &IpEthFlowDescription{}
 // IpEthFlowDescription Contains the description of an Uplink and/or Downlink Ethernet flow.
 type IpEthFlowDescription struct {
 	// Defines a packet filter of an IP flow.
-	IpTrafficFilter  *string
-	EthTrafficFilter *EthFlowDescription
+	IpTrafficFilter  *string             `json:"ipTrafficFilter,omitempty" yaml:"ipTrafficFilter,omitempty"`
+	EthTrafficFilter *EthFlowDescription `json:"ethTrafficFilter,omitempty" yaml:"ethTrafficFilter,omitempty"`
 }
 
 // NewIpEthFlowDescription instantiates a new IpEthFlowDescription object
@@ -113,6 +113,14 @@ func (o *IpEthFlowDescription) HasEthTrafficFilter() bool {
 // SetEthTrafficFilter gets a reference to the given EthFlowDescription and assigns it to the EthTrafficFilter field.
 func (o *IpEthFlowDescription) SetEthTrafficFilter(v EthFlowDescription) {
 	o.EthTrafficFilter = &v
+}
+
+func (o IpEthFlowDescription) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o IpEthFlowDescription) ToMap() (map[string]any, error) {

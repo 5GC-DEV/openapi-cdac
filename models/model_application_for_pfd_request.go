@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ApplicationForPfdRequest type satisfies the MappedNullable interface at compile time
@@ -108,6 +108,14 @@ func (o *ApplicationForPfdRequest) HasPfdTimestamp() bool {
 // SetPfdTimestamp gets a reference to the given time.Time and assigns it to the PfdTimestamp field.
 func (o *ApplicationForPfdRequest) SetPfdTimestamp(v time.Time) {
 	o.PfdTimestamp = &v
+}
+
+func (o ApplicationForPfdRequest) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ApplicationForPfdRequest) ToMap() (map[string]any, error) {

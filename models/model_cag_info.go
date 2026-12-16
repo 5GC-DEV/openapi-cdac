@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the CagInfo type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *CagInfo) GetCagListOk() ([]string, bool) {
 // SetCagList sets field value
 func (o *CagInfo) SetCagList(v []string) {
 	o.CagList = v
+}
+
+func (o CagInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o CagInfo) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RangeDirection type satisfies the MappedNullable interface at compile time
@@ -147,6 +147,14 @@ func (o *RangeDirection) HasElevationDirection() bool {
 // SetElevationDirection gets a reference to the given int32 and assigns it to the ElevationDirection field.
 func (o *RangeDirection) SetElevationDirection(v int32) {
 	o.ElevationDirection = &v
+}
+
+func (o RangeDirection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RangeDirection) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AtsssCapability type satisfies the MappedNullable interface at compile time
@@ -198,6 +198,14 @@ func (o *AtsssCapability) HasRttWithoutPmf() bool {
 // SetRttWithoutPmf gets a reference to the given bool and assigns it to the RttWithoutPmf field.
 func (o *AtsssCapability) SetRttWithoutPmf(v bool) {
 	o.RttWithoutPmf = &v
+}
+
+func (o AtsssCapability) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AtsssCapability) ToMap() (map[string]any, error) {

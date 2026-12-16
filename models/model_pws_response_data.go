@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PWSResponseData type satisfies the MappedNullable interface at compile time
@@ -192,6 +192,14 @@ func (o *PWSResponseData) HasN2PwsSubMissInd() bool {
 // SetN2PwsSubMissInd gets a reference to the given bool and assigns it to the N2PwsSubMissInd field.
 func (o *PWSResponseData) SetN2PwsSubMissInd(v bool) {
 	o.N2PwsSubMissInd = &v
+}
+
+func (o PWSResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PWSResponseData) ToMap() (map[string]any, error) {

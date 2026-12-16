@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SnssaiMbSmfInfoItem type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *SnssaiMbSmfInfoItem) GetDnnInfoListOk() ([]DnnMbSmfInfoItem, bool) {
 // SetDnnInfoList sets field value
 func (o *SnssaiMbSmfInfoItem) SetDnnInfoList(v []DnnMbSmfInfoItem) {
 	o.DnnInfoList = v
+}
+
+func (o SnssaiMbSmfInfoItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SnssaiMbSmfInfoItem) ToMap() (map[string]any, error) {

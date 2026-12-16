@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PolicyAssociationUpdateRequest type satisfies the MappedNullable interface at compile time
@@ -41,7 +41,7 @@ type PolicyAssociationUpdateRequest struct {
 	Triggers      []RequestTrigger                `json:"triggers,omitempty" yaml:"triggers,omitempty"`
 	ServAreaRes   *ServiceAreaRestriction         `json:"servAreaRes,omitempty" yaml:"servAreaRes,omitempty"`
 	WlServAreaRes *WirelineServiceAreaRestriction `json:"wlServAreaRes,omitempty" yaml:"wlServAreaRes,omitempty"`
-	// Unsigned integer representing the \"Subscriber Profile ID for RAT/Frequency Priority\"  as specified in 3GPP TS 36.413.
+	// Unsigned integer representing the \"Subscriber Profile ID for RAT/Frequency Priority\" as specified in 3GPP TS 36.413.
 	Rfsp       *int32                   `json:"rfsp,omitempty" yaml:"rfsp,omitempty"`
 	SmfSelInfo NullableSmfSelectionData `json:"smfSelInfo" yaml:"smfSelInfo,omitempty"`
 	UeAmbr     *Ambr                    `json:"ueAmbr,omitempty" yaml:"ueAmbr,omitempty"`
@@ -55,9 +55,9 @@ type PolicyAssociationUpdateRequest struct {
 	// Represents the Partially Allowed NSSAI. The key of the map shall be set to the value of the \"snssai\" attribute of the corresponding map entry (encoded using the PartiallyAllowedSnssai data structure).
 	PartAllowedNssai *map[string]PartiallyAllowedSnssai `json:"partAllowedNssai,omitempty" yaml:"partAllowedNssai,omitempty"`
 	// Represents the set of S-NSSAI(s) rejected partially in the RA. The key of the map shall be set to the value of the \"snssai\" attribute of the corresponding map entry (encoded using the SnssaiPartRejected data structure).
-	SnssaisPartRejected *map[string]SnssaiPartRejected `json:"snssaisPartRejected,omitempty" yaml:"snssaisPartRejected,omitempty"`
-	RejectedSnssais     []Snssai                       `json:"rejectedSnssais,omitempty" yaml:"rejectedSnssais,omitempty"`
-	PendingNssai        []Snssai                       `json:"pendingNssai,omitempty" yaml:"pendingNssai,omitempty"`
+	SnssaisPartRejected *map[string]*SnssaiPartRejected `json:"snssaisPartRejected,omitempty" yaml:"snssaisPartRejected,omitempty"`
+	RejectedSnssais     []Snssai                        `json:"rejectedSnssais,omitempty" yaml:"rejectedSnssais,omitempty"`
+	PendingNssai        []Snssai                        `json:"pendingNssai,omitempty" yaml:"pendingNssai,omitempty"`
 	// array of target S-NSSAIs.
 	TargetSnssais []Snssai `json:"targetSnssais,omitempty" yaml:"targetSnssais,omitempty"`
 	// mapping of each S-NSSAI of the Allowed NSSAI to the corresponding S-NSSAI of the HPLMN.
@@ -71,7 +71,7 @@ type PolicyAssociationUpdateRequest struct {
 	TraceReq       NullableTraceData `json:"traceReq" yaml:"traceReq,omitempty"`
 	Guami          *Guami            `json:"guami,omitempty" yaml:"guami,omitempty"`
 	NwdafDatas     []NwdafData       `json:"nwdafDatas,omitempty" yaml:"nwdafDatas,omitempty"`
-	// A string used to indicate the features supported by an API that is used as defined in clause  6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in  hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\",  \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in  table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
+	// A string used to indicate the features supported by an API that is used as defined in clause 6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\", \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
 	SuppFeat *string `json:"suppFeat,omitempty" yaml:"suppFeat,omitempty" validate:"regexp=^[A-Fa-f0-9]*$"`
 }
 
@@ -584,9 +584,9 @@ func (o *PolicyAssociationUpdateRequest) SetPartAllowedNssai(v map[string]Partia
 }
 
 // GetSnssaisPartRejected returns the SnssaisPartRejected field value if set, zero value otherwise.
-func (o *PolicyAssociationUpdateRequest) GetSnssaisPartRejected() map[string]SnssaiPartRejected {
+func (o *PolicyAssociationUpdateRequest) GetSnssaisPartRejected() map[string]*SnssaiPartRejected {
 	if o == nil || openapi.IsNil(o.SnssaisPartRejected) {
-		var ret map[string]SnssaiPartRejected
+		var ret map[string]*SnssaiPartRejected
 		return ret
 	}
 	return *o.SnssaisPartRejected
@@ -594,7 +594,7 @@ func (o *PolicyAssociationUpdateRequest) GetSnssaisPartRejected() map[string]Sns
 
 // GetSnssaisPartRejectedOk returns a tuple with the SnssaisPartRejected field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PolicyAssociationUpdateRequest) GetSnssaisPartRejectedOk() (*map[string]SnssaiPartRejected, bool) {
+func (o *PolicyAssociationUpdateRequest) GetSnssaisPartRejectedOk() (*map[string]*SnssaiPartRejected, bool) {
 	if o == nil || openapi.IsNil(o.SnssaisPartRejected) {
 		return nil, false
 	}
@@ -610,8 +610,8 @@ func (o *PolicyAssociationUpdateRequest) HasSnssaisPartRejected() bool {
 	return false
 }
 
-// SetSnssaisPartRejected gets a reference to the given map[string]SnssaiPartRejected and assigns it to the SnssaisPartRejected field.
-func (o *PolicyAssociationUpdateRequest) SetSnssaisPartRejected(v map[string]SnssaiPartRejected) {
+// SetSnssaisPartRejected gets a reference to the given map[string]*SnssaiPartRejected and assigns it to the SnssaisPartRejected field.
+func (o *PolicyAssociationUpdateRequest) SetSnssaisPartRejected(v map[string]*SnssaiPartRejected) {
 	o.SnssaisPartRejected = &v
 }
 
@@ -1009,6 +1009,14 @@ func (o *PolicyAssociationUpdateRequest) HasSuppFeat() bool {
 // SetSuppFeat gets a reference to the given string and assigns it to the SuppFeat field.
 func (o *PolicyAssociationUpdateRequest) SetSuppFeat(v string) {
 	o.SuppFeat = &v
+}
+
+func (o PolicyAssociationUpdateRequest) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PolicyAssociationUpdateRequest) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the HssInfo type satisfies the MappedNullable interface at compile time
@@ -311,6 +311,14 @@ func (o *HssInfo) HasAdditionalDiamAddresses() bool {
 // SetAdditionalDiamAddresses gets a reference to the given []NetworkNodeDiameterAddress and assigns it to the AdditionalDiamAddresses field.
 func (o *HssInfo) SetAdditionalDiamAddresses(v []NetworkNodeDiameterAddress) {
 	o.AdditionalDiamAddresses = v
+}
+
+func (o HssInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o HssInfo) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PerformanceDataCollection type satisfies the MappedNullable interface at compile time
@@ -310,6 +310,14 @@ func (o *PerformanceDataCollection) GetTimeStampOk() (*time.Time, bool) {
 // SetTimeStamp sets field value
 func (o *PerformanceDataCollection) SetTimeStamp(v time.Time) {
 	o.TimeStamp = v
+}
+
+func (o PerformanceDataCollection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PerformanceDataCollection) ToMap() (map[string]any, error) {

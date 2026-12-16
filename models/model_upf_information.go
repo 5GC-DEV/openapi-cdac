@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UpfInformation type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *UpfInformation) HasUpfAddr() bool {
 // SetUpfAddr gets a reference to the given AddrFqdn and assigns it to the UpfAddr field.
 func (o *UpfInformation) SetUpfAddr(v AddrFqdn) {
 	o.UpfAddr = &v
+}
+
+func (o UpfInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UpfInformation) ToMap() (map[string]any, error) {

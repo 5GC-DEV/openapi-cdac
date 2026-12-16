@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SmContextReleaseData type satisfies the MappedNullable interface at compile time
@@ -34,7 +34,7 @@ type SmContextReleaseData struct {
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible.
 	Var5gMmCauseValue *int32        `json:"5gMmCauseValue,omitempty" yaml:"5gMmCauseValue,omitempty"`
 	UeLocation        *UserLocation `json:"ueLocation,omitempty" yaml:"ueLocation,omitempty"`
-	// String with format \"time-numoffset\" optionally appended by \"daylightSavingTime\", where  - \"time-numoffset\" shall represent the time zone adjusted for daylight saving time and be    encoded as time-numoffset as defined in clause 5.6 of IETF RFC 3339;  - \"daylightSavingTime\" shall represent the adjustment that has been made and shall be    encoded as \"+1\" or \"+2\" for a +1 or +2 hours adjustment.   The example is for 8 hours behind UTC, +1 hour adjustment for Daylight Saving Time.
+	// String with format \"time-numoffset\" optionally appended by \"daylightSavingTime\", where - \"time-numoffset\" shall represent the time zone adjusted for daylight saving time and be    encoded as time-numoffset as defined in clause 5.6 of IETF RFC 3339; - \"daylightSavingTime\" shall represent the adjustment that has been made and shall be    encoded as \"+1\" or \"+2\" for a +1 or +2 hours adjustment.  The example is for 8 hours behind UTC, +1 hour adjustment for Daylight Saving Time.
 	UeTimeZone      *string          `json:"ueTimeZone,omitempty" yaml:"ueTimeZone,omitempty"`
 	AddUeLocation   *UserLocation    `json:"addUeLocation,omitempty" yaml:"addUeLocation,omitempty"`
 	VsmfReleaseOnly *bool            `json:"vsmfReleaseOnly,omitempty" yaml:"vsmfReleaseOnly,omitempty"`
@@ -386,6 +386,14 @@ func (o *SmContextReleaseData) HasIsmfReleaseOnly() bool {
 // SetIsmfReleaseOnly gets a reference to the given bool and assigns it to the IsmfReleaseOnly field.
 func (o *SmContextReleaseData) SetIsmfReleaseOnly(v bool) {
 	o.IsmfReleaseOnly = &v
+}
+
+func (o SmContextReleaseData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmContextReleaseData) ToMap() (map[string]any, error) {

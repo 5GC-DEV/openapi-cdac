@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AvEpsAka type satisfies the MappedNullable interface at compile time
@@ -176,6 +176,14 @@ func (o *AvEpsAka) GetKasmeOk() (*string, bool) {
 // SetKasme sets field value
 func (o *AvEpsAka) SetKasme(v string) {
 	o.Kasme = v
+}
+
+func (o AvEpsAka) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AvEpsAka) ToMap() (map[string]any, error) {

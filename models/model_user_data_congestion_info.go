@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UserDataCongestionInfo type satisfies the MappedNullable interface at compile time
@@ -131,6 +131,14 @@ func (o *UserDataCongestionInfo) HasSnssai() bool {
 // SetSnssai gets a reference to the given Snssai and assigns it to the Snssai field.
 func (o *UserDataCongestionInfo) SetSnssai(v Snssai) {
 	o.Snssai = &v
+}
+
+func (o UserDataCongestionInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UserDataCongestionInfo) ToMap() (map[string]any, error) {

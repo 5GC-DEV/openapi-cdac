@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TrafficInfluDataNotif type satisfies the MappedNullable interface at compile time
@@ -106,6 +106,14 @@ func (o *TrafficInfluDataNotif) HasTrafficInfluData() bool {
 // SetTrafficInfluData gets a reference to the given TrafficInfluData and assigns it to the TrafficInfluData field.
 func (o *TrafficInfluDataNotif) SetTrafficInfluData(v TrafficInfluData) {
 	o.TrafficInfluData = &v
+}
+
+func (o TrafficInfluDataNotif) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TrafficInfluDataNotif) ToMap() (map[string]any, error) {

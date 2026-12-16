@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MbsrOperationAllowed type satisfies the MappedNullable interface at compile time
@@ -149,6 +149,14 @@ func (o *MbsrOperationAllowed) HasMbsrTimeInfo() bool {
 // SetMbsrTimeInfo gets a reference to the given MbsrTimeInfo and assigns it to the MbsrTimeInfo field.
 func (o *MbsrOperationAllowed) SetMbsrTimeInfo(v MbsrTimeInfo) {
 	o.MbsrTimeInfo = &v
+}
+
+func (o MbsrOperationAllowed) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MbsrOperationAllowed) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SmPolicyDataPatch type satisfies the MappedNullable interface at compile time
@@ -115,6 +115,14 @@ func (o *SmPolicyDataPatch) HasSmPolicySnssaiData() bool {
 // SetSmPolicySnssaiData gets a reference to the given map[string]SmPolicySnssaiDataPatch and assigns it to the SmPolicySnssaiData field.
 func (o *SmPolicyDataPatch) SetSmPolicySnssaiData(v map[string]SmPolicySnssaiDataPatch) {
 	o.SmPolicySnssaiData = &v
+}
+
+func (o SmPolicyDataPatch) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmPolicyDataPatch) ToMap() (map[string]any, error) {

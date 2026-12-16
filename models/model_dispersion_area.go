@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DispersionArea type satisfies the MappedNullable interface at compile time
@@ -182,6 +182,14 @@ func (o *DispersionArea) HasN3gaInd() bool {
 // SetN3gaInd gets a reference to the given bool and assigns it to the N3gaInd field.
 func (o *DispersionArea) SetN3gaInd(v bool) {
 	o.N3gaInd = &v
+}
+
+func (o DispersionArea) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DispersionArea) ToMap() (map[string]any, error) {

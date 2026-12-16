@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PfdChangeReport type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *PfdChangeReport) GetApplicationIdOk() ([]string, bool) {
 // SetApplicationId sets field value
 func (o *PfdChangeReport) SetApplicationId(v []string) {
 	o.ApplicationId = v
+}
+
+func (o PfdChangeReport) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PfdChangeReport) ToMap() (map[string]any, error) {

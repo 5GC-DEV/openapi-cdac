@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SharedDataIdList type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *SharedDataIdList) GetSharedDataIdsOk() ([]string, bool) {
 // SetSharedDataIds sets field value
 func (o *SharedDataIdList) SetSharedDataIds(v []string) {
 	o.SharedDataIds = v
+}
+
+func (o SharedDataIdList) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SharedDataIdList) ToMap() (map[string]any, error) {

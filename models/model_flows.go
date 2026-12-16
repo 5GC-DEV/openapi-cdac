@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Flows type satisfies the MappedNullable interface at compile time
@@ -138,6 +138,14 @@ func (o *Flows) GetMedCompNOk() (*int32, bool) {
 // SetMedCompN sets field value
 func (o *Flows) SetMedCompN(v int32) {
 	o.MedCompN = v
+}
+
+func (o Flows) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Flows) ToMap() (map[string]any, error) {

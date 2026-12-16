@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AfSfcRequirement type satisfies the MappedNullable interface at compile time
@@ -225,6 +225,14 @@ func (o *AfSfcRequirement) SetMetadataNil() {
 // UnsetMetadata ensures that no value is present for Metadata, not even an explicit nil
 func (o *AfSfcRequirement) UnsetMetadata() {
 	o.Metadata.Unset()
+}
+
+func (o AfSfcRequirement) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AfSfcRequirement) ToMap() (map[string]any, error) {

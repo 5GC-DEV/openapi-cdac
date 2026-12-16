@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EllipsoidArc type satisfies the MappedNullable interface at compile time
@@ -251,6 +251,14 @@ func (o *EllipsoidArc) HasConfidence() bool {
 // SetConfidence gets a reference to the given int32 and assigns it to the Confidence field.
 func (o *EllipsoidArc) SetConfidence(v int32) {
 	o.Confidence = &v
+}
+
+func (o EllipsoidArc) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EllipsoidArc) ToMap() (map[string]any, error) {

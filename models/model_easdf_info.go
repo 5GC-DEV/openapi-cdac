@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EasdfInfo type satisfies the MappedNullable interface at compile time
@@ -145,6 +145,14 @@ func (o *EasdfInfo) HasUpfN6IpAddressList() bool {
 // SetUpfN6IpAddressList gets a reference to the given []IpAddr and assigns it to the UpfN6IpAddressList field.
 func (o *EasdfInfo) SetUpfN6IpAddressList(v []IpAddr) {
 	o.UpfN6IpAddressList = v
+}
+
+func (o EasdfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EasdfInfo) ToMap() (map[string]any, error) {

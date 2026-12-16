@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LimitIdToMonitoringKey type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *LimitIdToMonitoringKey) HasMonkey() bool {
 // SetMonkey gets a reference to the given []string and assigns it to the Monkey field.
 func (o *LimitIdToMonitoringKey) SetMonkey(v []string) {
 	o.Monkey = v
+}
+
+func (o LimitIdToMonitoringKey) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LimitIdToMonitoringKey) ToMap() (map[string]any, error) {

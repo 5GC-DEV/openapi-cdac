@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UmtTime type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *UmtTime) GetDayOfWeekOk() (*int32, bool) {
 // SetDayOfWeek sets field value
 func (o *UmtTime) SetDayOfWeek(v int32) {
 	o.DayOfWeek = v
+}
+
+func (o UmtTime) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UmtTime) ToMap() (map[string]any, error) {

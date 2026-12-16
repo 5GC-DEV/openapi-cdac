@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Pc5QosFlowItem type satisfies the MappedNullable interface at compile time
@@ -140,6 +140,14 @@ func (o *Pc5QosFlowItem) HasRange() bool {
 // SetRange gets a reference to the given int32 and assigns it to the Range field.
 func (o *Pc5QosFlowItem) SetRange(v int32) {
 	o.Range = &v
+}
+
+func (o Pc5QosFlowItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Pc5QosFlowItem) ToMap() (map[string]any, error) {

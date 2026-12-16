@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TransferMtDataReqData type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *TransferMtDataReqData) GetMtDataOk() (*RefToBinaryData, bool) {
 // SetMtData sets field value
 func (o *TransferMtDataReqData) SetMtData(v RefToBinaryData) {
 	o.MtData = v
+}
+
+func (o TransferMtDataReqData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TransferMtDataReqData) ToMap() (map[string]any, error) {

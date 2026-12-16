@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MdtConfiguration type satisfies the MappedNullable interface at compile time
@@ -1002,6 +1002,14 @@ func (o *MdtConfiguration) HasInterFreqTargetList() bool {
 // SetInterFreqTargetList gets a reference to the given []InterFreqTargetInfo and assigns it to the InterFreqTargetList field.
 func (o *MdtConfiguration) SetInterFreqTargetList(v []InterFreqTargetInfo) {
 	o.InterFreqTargetList = v
+}
+
+func (o MdtConfiguration) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MdtConfiguration) ToMap() (map[string]any, error) {

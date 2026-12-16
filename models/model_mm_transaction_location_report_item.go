@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MmTransactionLocationReportItem type satisfies the MappedNullable interface at compile time
@@ -232,6 +232,14 @@ func (o *MmTransactionLocationReportItem) GetTransactionsOk() (*int32, bool) {
 // SetTransactions sets field value
 func (o *MmTransactionLocationReportItem) SetTransactions(v int32) {
 	o.Transactions = v
+}
+
+func (o MmTransactionLocationReportItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MmTransactionLocationReportItem) ToMap() (map[string]any, error) {

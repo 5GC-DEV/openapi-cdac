@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LocationArea type satisfies the MappedNullable interface at compile time
@@ -180,6 +180,14 @@ func (o *LocationArea) HasUmtTime() bool {
 // SetUmtTime gets a reference to the given UmtTime and assigns it to the UmtTime field.
 func (o *LocationArea) SetUmtTime(v UmtTime) {
 	o.UmtTime = &v
+}
+
+func (o LocationArea) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LocationArea) ToMap() (map[string]any, error) {

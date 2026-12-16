@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N6JitterInformation type satisfies the MappedNullable interface at compile time
@@ -114,6 +114,14 @@ func (o *N6JitterInformation) HasHigherJitterInfo() bool {
 // SetHigherJitterInfo gets a reference to the given int32 and assigns it to the HigherJitterInfo field.
 func (o *N6JitterInformation) SetHigherJitterInfo(v int32) {
 	o.HigherJitterInfo = &v
+}
+
+func (o N6JitterInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N6JitterInformation) ToMap() (map[string]any, error) {

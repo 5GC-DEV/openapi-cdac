@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ClassCriterion type satisfies the MappedNullable interface at compile time
@@ -125,6 +125,14 @@ func (o *ClassCriterion) GetThresMatchOk() (*MatchingDirection, bool) {
 // SetThresMatch sets field value
 func (o *ClassCriterion) SetThresMatch(v MatchingDirection) {
 	o.ThresMatch = v
+}
+
+func (o ClassCriterion) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ClassCriterion) ToMap() (map[string]any, error) {

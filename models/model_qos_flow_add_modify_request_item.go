@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QosFlowAddModifyRequestItem type satisfies the MappedNullable interface at compile time
@@ -385,6 +385,14 @@ func (o *QosFlowAddModifyRequestItem) HasTscaiDl() bool {
 // SetTscaiDl gets a reference to the given TscAssistanceInformation and assigns it to the TscaiDl field.
 func (o *QosFlowAddModifyRequestItem) SetTscaiDl(v TscAssistanceInformation) {
 	o.TscaiDl = &v
+}
+
+func (o QosFlowAddModifyRequestItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QosFlowAddModifyRequestItem) ToMap() (map[string]any, error) {

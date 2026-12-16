@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TemporalValidity type satisfies the MappedNullable interface at compile time
@@ -115,6 +115,14 @@ func (o *TemporalValidity) HasStopTime() bool {
 // SetStopTime gets a reference to the given time.Time and assigns it to the StopTime field.
 func (o *TemporalValidity) SetStopTime(v time.Time) {
 	o.StopTime = &v
+}
+
+func (o TemporalValidity) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TemporalValidity) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Area type satisfies the MappedNullable interface at compile time
@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &Area{}
 
 // Area Provides area information.
 type Area struct {
-	Tacs []string
+	Tacs []string `json:"tacs,omitempty" yaml:"tacs,omitempty"`
 	// Values are operator specific.
-	AreaCode *string
+	AreaCode *string `json:"areaCode,omitempty" yaml:"areaCode,omitempty"`
 }
 
 // NewArea instantiates a new Area object
@@ -113,6 +113,14 @@ func (o *Area) HasAreaCode() bool {
 // SetAreaCode gets a reference to the given string and assigns it to the AreaCode field.
 func (o *Area) SetAreaCode(v string) {
 	o.AreaCode = &v
+}
+
+func (o Area) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Area) ToMap() (map[string]any, error) {

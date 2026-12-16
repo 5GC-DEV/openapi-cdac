@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LocAccuracyReq type satisfies the MappedNullable interface at compile time
@@ -213,6 +213,14 @@ func (o *LocAccuracyReq) HasPosMethod() bool {
 // SetPosMethod gets a reference to the given PositioningMethod and assigns it to the PosMethod field.
 func (o *LocAccuracyReq) SetPosMethod(v PositioningMethod) {
 	o.PosMethod = &v
+}
+
+func (o LocAccuracyReq) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LocAccuracyReq) ToMap() (map[string]any, error) {

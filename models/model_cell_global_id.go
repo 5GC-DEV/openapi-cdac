@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the CellGlobalId type satisfies the MappedNullable interface at compile time
@@ -124,6 +124,14 @@ func (o *CellGlobalId) GetCellIdOk() (*string, bool) {
 // SetCellId sets field value
 func (o *CellGlobalId) SetCellId(v string) {
 	o.CellId = v
+}
+
+func (o CellGlobalId) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o CellGlobalId) ToMap() (map[string]any, error) {

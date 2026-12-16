@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DnPerformanceReq type satisfies the MappedNullable interface at compile time
@@ -145,6 +145,14 @@ func (o *DnPerformanceReq) HasReportThresholds() bool {
 // SetReportThresholds gets a reference to the given []ThresholdLevel and assigns it to the ReportThresholds field.
 func (o *DnPerformanceReq) SetReportThresholds(v []ThresholdLevel) {
 	o.ReportThresholds = v
+}
+
+func (o DnPerformanceReq) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DnPerformanceReq) ToMap() (map[string]any, error) {

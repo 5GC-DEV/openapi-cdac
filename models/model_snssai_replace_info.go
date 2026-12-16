@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SnssaiReplaceInfo type satisfies the MappedNullable interface at compile time
@@ -237,6 +237,14 @@ func (o *SnssaiReplaceInfo) HasMitigationInfo() bool {
 // SetMitigationInfo gets a reference to the given MitigationInfo and assigns it to the MitigationInfo field.
 func (o *SnssaiReplaceInfo) SetMitigationInfo(v MitigationInfo) {
 	o.MitigationInfo = &v
+}
+
+func (o SnssaiReplaceInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SnssaiReplaceInfo) ToMap() (map[string]any, error) {

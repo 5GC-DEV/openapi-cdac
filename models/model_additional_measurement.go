@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AdditionalMeasurement type satisfies the MappedNullable interface at compile time
@@ -245,6 +245,14 @@ func (o *AdditionalMeasurement) HasCircums() bool {
 // SetCircums gets a reference to the given []CircumstanceDescription and assigns it to the Circums field.
 func (o *AdditionalMeasurement) SetCircums(v []CircumstanceDescription) {
 	o.Circums = v
+}
+
+func (o AdditionalMeasurement) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AdditionalMeasurement) ToMap() (map[string]any, error) {

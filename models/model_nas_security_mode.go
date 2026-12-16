@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NasSecurityMode type satisfies the MappedNullable interface at compile time
@@ -98,6 +98,14 @@ func (o *NasSecurityMode) GetCipheringAlgorithmOk() (*CipheringAlgorithm, bool) 
 // SetCipheringAlgorithm sets field value
 func (o *NasSecurityMode) SetCipheringAlgorithm(v CipheringAlgorithm) {
 	o.CipheringAlgorithm = v
+}
+
+func (o NasSecurityMode) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NasSecurityMode) ToMap() (map[string]any, error) {

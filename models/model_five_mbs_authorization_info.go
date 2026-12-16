@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the FiveMbsAuthorizationInfo type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *FiveMbsAuthorizationInfo) HasVar5mbsSessionIds() bool {
 // SetVar5mbsSessionIds gets a reference to the given []MbsSessionId and assigns it to the Var5mbsSessionIds field.
 func (o *FiveMbsAuthorizationInfo) SetVar5mbsSessionIds(v []MbsSessionId) {
 	o.Var5mbsSessionIds = v
+}
+
+func (o FiveMbsAuthorizationInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o FiveMbsAuthorizationInfo) ToMap() (map[string]any, error) {

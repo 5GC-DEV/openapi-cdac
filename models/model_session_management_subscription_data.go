@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SessionManagementSubscriptionData type satisfies the MappedNullable interface at compile time
@@ -44,7 +44,7 @@ type SessionManagementSubscriptionData struct {
 	// A map(list of key-value pairs) where DNN serves as key
 	ExpectedUeBehaviourData *map[string]map[string]ExpectedUeBehaviourData `json:"expectedUeBehaviourData,omitempty" yaml:"expectedUeBehaviourData,omitempty"`
 	// A map(list of key-value pairs) where DNN serves as key
-	AppSpecificExpectedUeBehaviourData *map[string]map[string]AppSpecificExpectedUeBehaviourData `json:"appSpecificExpectedUeBehaviourData,omitempty" yaml:"appSpecificExpectedUeBehaviourData,omitempty"`
+	AppSpecificExpectedUeBehaviourData *map[string]map[string]*AppSpecificExpectedUeBehaviourData `json:"appSpecificExpectedUeBehaviourData,omitempty" yaml:"appSpecificExpectedUeBehaviourData,omitempty"`
 	// A map(list of key-value pairs) where Dnn serves as key of SuggestedPacketNumDl
 	SuggestedPacketNumDlList       *map[string]SuggestedPacketNumDl `json:"suggestedPacketNumDlList,omitempty" yaml:"suggestedPacketNumDlList,omitempty"`
 	Var3gppChargingCharacteristics *string                          `json:"3gppChargingCharacteristics,omitempty" yaml:"3gppChargingCharacteristics,omitempty"`
@@ -52,7 +52,7 @@ type SessionManagementSubscriptionData struct {
 	// indicating a time in seconds.
 	SessInactTimer *int32 `json:"sessInactTimer,omitempty" yaml:"sessInactTimer,omitempty"`
 	OnDemand       *bool  `json:"onDemand,omitempty" yaml:"onDemand,omitempty"`
-	// A string used to indicate the features supported by an API that is used as defined in clause  6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in  hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\",  \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in  table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
+	// A string used to indicate the features supported by an API that is used as defined in clause 6.6 in 3GPP TS 29.500. The string shall contain a bitmask indicating supported features in hexadecimal representation Each character in the string shall take a value of \"0\" to \"9\", \"a\" to \"f\" or \"A\" to \"F\" and shall represent the support of 4 features as described in table 5.2.2-3. The most significant character representing the highest-numbered features shall  appear first in the string, and the character representing features 1 to 4 shall appear last  in the string. The list of features and their numbering (starting with 1) are defined  separately for each API. If the string contains a lower number of characters than there are  defined features for an API, all features that would be represented by characters that are not  present in the string are not supported.
 	SupportedFeatures                    *string  `json:"supportedFeatures,omitempty" yaml:"supportedFeatures,omitempty" validate:"regexp=^[A-Fa-f0-9]*$"`
 	AdditionalSharedDnnConfigurationsIds []string `json:"additionalSharedDnnConfigurationsIds,omitempty" yaml:"additionalSharedDnnConfigurationsIds,omitempty"`
 }
@@ -414,9 +414,9 @@ func (o *SessionManagementSubscriptionData) SetExpectedUeBehaviourData(v map[str
 }
 
 // GetAppSpecificExpectedUeBehaviourData returns the AppSpecificExpectedUeBehaviourData field value if set, zero value otherwise.
-func (o *SessionManagementSubscriptionData) GetAppSpecificExpectedUeBehaviourData() map[string]map[string]AppSpecificExpectedUeBehaviourData {
+func (o *SessionManagementSubscriptionData) GetAppSpecificExpectedUeBehaviourData() map[string]map[string]*AppSpecificExpectedUeBehaviourData {
 	if o == nil || openapi.IsNil(o.AppSpecificExpectedUeBehaviourData) {
-		var ret map[string]map[string]AppSpecificExpectedUeBehaviourData
+		var ret map[string]map[string]*AppSpecificExpectedUeBehaviourData
 		return ret
 	}
 	return *o.AppSpecificExpectedUeBehaviourData
@@ -424,7 +424,7 @@ func (o *SessionManagementSubscriptionData) GetAppSpecificExpectedUeBehaviourDat
 
 // GetAppSpecificExpectedUeBehaviourDataOk returns a tuple with the AppSpecificExpectedUeBehaviourData field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SessionManagementSubscriptionData) GetAppSpecificExpectedUeBehaviourDataOk() (*map[string]map[string]AppSpecificExpectedUeBehaviourData, bool) {
+func (o *SessionManagementSubscriptionData) GetAppSpecificExpectedUeBehaviourDataOk() (*map[string]map[string]*AppSpecificExpectedUeBehaviourData, bool) {
 	if o == nil || openapi.IsNil(o.AppSpecificExpectedUeBehaviourData) {
 		return nil, false
 	}
@@ -440,8 +440,8 @@ func (o *SessionManagementSubscriptionData) HasAppSpecificExpectedUeBehaviourDat
 	return false
 }
 
-// SetAppSpecificExpectedUeBehaviourData gets a reference to the given map[string]map[string]AppSpecificExpectedUeBehaviourData and assigns it to the AppSpecificExpectedUeBehaviourData field.
-func (o *SessionManagementSubscriptionData) SetAppSpecificExpectedUeBehaviourData(v map[string]map[string]AppSpecificExpectedUeBehaviourData) {
+// SetAppSpecificExpectedUeBehaviourData gets a reference to the given map[string]map[string]*AppSpecificExpectedUeBehaviourData and assigns it to the AppSpecificExpectedUeBehaviourData field.
+func (o *SessionManagementSubscriptionData) SetAppSpecificExpectedUeBehaviourData(v map[string]map[string]*AppSpecificExpectedUeBehaviourData) {
 	o.AppSpecificExpectedUeBehaviourData = &v
 }
 
@@ -667,6 +667,14 @@ func (o *SessionManagementSubscriptionData) HasAdditionalSharedDnnConfigurations
 // SetAdditionalSharedDnnConfigurationsIds gets a reference to the given []string and assigns it to the AdditionalSharedDnnConfigurationsIds field.
 func (o *SessionManagementSubscriptionData) SetAdditionalSharedDnnConfigurationsIds(v []string) {
 	o.AdditionalSharedDnnConfigurationsIds = v
+}
+
+func (o SessionManagementSubscriptionData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SessionManagementSubscriptionData) ToMap() (map[string]any, error) {

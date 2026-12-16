@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DownlinkDataNotificationControl type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *DownlinkDataNotificationControl) HasTypesOfNotif() bool {
 // SetTypesOfNotif gets a reference to the given []DlDataDeliveryStatus and assigns it to the TypesOfNotif field.
 func (o *DownlinkDataNotificationControl) SetTypesOfNotif(v []DlDataDeliveryStatus) {
 	o.TypesOfNotif = v
+}
+
+func (o DownlinkDataNotificationControl) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DownlinkDataNotificationControl) ToMap() (map[string]any, error) {

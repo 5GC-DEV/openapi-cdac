@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SmsfInfo type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *SmsfInfo) HasRemotePlmnRangeList() bool {
 // SetRemotePlmnRangeList gets a reference to the given []PlmnRange and assigns it to the RemotePlmnRangeList field.
 func (o *SmsfInfo) SetRemotePlmnRangeList(v []PlmnRange) {
 	o.RemotePlmnRangeList = v
+}
+
+func (o SmsfInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmsfInfo) ToMap() (map[string]any, error) {

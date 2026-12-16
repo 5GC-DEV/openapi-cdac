@@ -18,16 +18,19 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/Nnrf_NFDiscovery"
-	"github.com/omec-project/openapi/v2/logger"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2/Nnrf_NFDiscovery"
+	"github.com/5GC-DEV/openapi-cdac/v2/logger"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 const (
 	testDnnInternet = "internet"
 	testAmfSetID    = "3f8"
 )
+
+// testTimeUnit is the duration of one "second" of validityPeriod/evictionInterval
+// in the TTL and eviction tests, keeping them fast.
+const testTimeUnit = 100 * time.Millisecond
 
 type testContext struct {
 	nfProfilesDb           map[string]string
@@ -542,45 +545,66 @@ func setupTest(t *testing.T) (*testContext, func()) {
 
 	tc.initTestData()
 
+	origUnit := validityPeriodUnit
+	validityPeriodUnit = testTimeUnit
+
 	cleanup := func() {
 		disableNrfCaching()
+		validityPeriodUnit = origUnit
 	}
 
 	return tc, cleanup
 }
 
 func createTestParam() Nnrf_NFDiscovery.ApiSearchNFInstancesRequest {
-	param := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}
+	var param Nnrf_NFDiscovery.ApiSearchNFInstancesRequest
 	param = param.ServiceNames([]models.ServiceName{models.SERVICENAME_NSMF_PDUSESSION})
 	param = param.Dnn(testDnnInternet)
-	param = param.Snssais([]models.Snssai{{Sst: 1, Sd: openapi.PtrString("010203")}})
+	param = param.Snssais([]models.Snssai{{Sst: 1, Sd: new("010203")}})
 	return param
 }
 
 func createSMFParam(dnn, sd string) Nnrf_NFDiscovery.ApiSearchNFInstancesRequest {
-	param := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}
+	var param Nnrf_NFDiscovery.ApiSearchNFInstancesRequest
 	param = param.ServiceNames([]models.ServiceName{models.SERVICENAME_NSMF_PDUSESSION})
 	param = param.Dnn(dnn)
-	param = param.Snssais([]models.Snssai{{Sst: 1, Sd: openapi.PtrString(sd)}})
+	param = param.Snssais([]models.Snssai{{Sst: 1, Sd: new(sd)}})
 	return param
 }
 
 func createAusfParam(supi string) Nnrf_NFDiscovery.ApiSearchNFInstancesRequest {
-	param := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}
+	var param Nnrf_NFDiscovery.ApiSearchNFInstancesRequest
 	param = param.Supi(supi)
 	return param
 }
 
 func createAmfParamWithPlmns(plmnList []models.PlmnId) Nnrf_NFDiscovery.ApiSearchNFInstancesRequest {
-	param := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}
+	var param Nnrf_NFDiscovery.ApiSearchNFInstancesRequest
 	param = param.TargetPlmnList(plmnList)
 	return param
 }
 
-func waitForEviction(evictionIntervalSeconds int32) {
-	// Wait longer than the eviction interval to ensure eviction has run
-	sleepDuration := time.Duration(evictionIntervalSeconds+1) * time.Second
-	time.Sleep(sleepDuration)
+// pollUntil repeatedly invokes condition until it returns true or timeout
+// elapses, failing the test on timeout. Used instead of a fixed time.Sleep so
+// timing-sensitive assertions proceed as soon as the condition is actually met
+// rather than waiting a worst-case margin (see omec-project/ausf#360).
+func pollUntil(t *testing.T, timeout time.Duration, condition func() bool) {
+	t.Helper()
+
+	deadline := time.After(timeout)
+	ticker := time.NewTicker(10 * time.Millisecond)
+	defer ticker.Stop()
+
+	for {
+		if condition() {
+			return
+		}
+		select {
+		case <-ticker.C:
+		case <-deadline:
+			t.Fatal("timed out waiting for condition")
+		}
+	}
 }
 
 func assertSearchResult(t *testing.T, result *models.SearchResult, err error, expectedInstances int) {
@@ -648,21 +672,24 @@ func TestCacheMissOnTTlExpiry(t *testing.T) {
 	testCtx.evictionInterval = 4
 
 	ctx := context.Background()
-	evictionTimerVal := time.Duration(testCtx.evictionInterval)
-	InitNrfCaching(evictionTimerVal*time.Second, testCtx.nrfDbCallback)
+	evictionTimerVal := time.Duration(testCtx.evictionInterval) * testTimeUnit
+	InitNrfCaching(evictionTimerVal, testCtx.nrfDbCallback)
 
 	// First call with empty request - should be cache miss
-	emptyParam := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}
+	var emptyParam Nnrf_NFDiscovery.ApiSearchNFInstancesRequest
 	result, err := SearchNFInstances(ctx, "testNrf", models.NFTYPE_SMF, models.NFTYPE_AMF, emptyParam)
 	assertSearchResult(t, result, err, 3) // Expecting all 3 SMF profiles
 	assertCallbackCount(t, testCtx.getCallbackCount(), 1)
 
-	t.Log("waiting for profile validity timeout")
-	time.Sleep(3 * time.Second)
+	// Poll for TTL expiry instead of a fixed sleep, so the test proceeds as
+	// soon as the entry actually expires.
+	param := createSMFParam(testDnnInternet, "0a0b0c")
+	pollUntil(t, 5*time.Second, func() bool {
+		result, err = SearchNFInstances(ctx, "testNrf", models.NFTYPE_SMF, models.NFTYPE_AMF, param)
+		return testCtx.getCallbackCount() >= 2
+	})
 
 	// After TTL expiry, this should be a cache miss
-	param := createSMFParam(testDnnInternet, "0a0b0c")
-	result, err = SearchNFInstances(ctx, "testNrf", models.NFTYPE_SMF, models.NFTYPE_AMF, param)
 	assertSearchResult(t, result, err, 1)
 	assertCallbackCount(t, testCtx.getCallbackCount(), 2)
 
@@ -677,10 +704,10 @@ func TestCacheTTLExpiry(t *testing.T) {
 	defer cleanup()
 
 	// Use shorter, more predictable intervals for testing
-	ctx.validityPeriod = 1   // 1 second
-	ctx.evictionInterval = 2 // 2 seconds
+	ctx.validityPeriod = 1   // 1 time unit
+	ctx.evictionInterval = 2 // 2 time units
 
-	evictionTimerVal := time.Duration(ctx.evictionInterval) * time.Second
+	evictionTimerVal := time.Duration(ctx.evictionInterval) * testTimeUnit
 	InitNrfCaching(evictionTimerVal, ctx.nrfDbCallback)
 
 	param := createTestParam()
@@ -695,11 +722,14 @@ func TestCacheTTLExpiry(t *testing.T) {
 	assertSearchResult(t, result, err, 1)
 	assertCallbackCount(t, ctx.getCallbackCount(), 1) // No additional calls
 
-	// Wait for TTL expiry with some buffer
-	time.Sleep(time.Duration(ctx.validityPeriod+1) * time.Second)
+	// Poll for TTL expiry instead of a fixed sleep, so the test proceeds as
+	// soon as the entry actually expires.
+	pollUntil(t, time.Duration(ctx.validityPeriod+5)*time.Second, func() bool {
+		result, err = SearchNFInstances(context.Background(), "testNrf", models.NFTYPE_SMF, models.NFTYPE_AMF, param)
+		return ctx.getCallbackCount() >= 2
+	})
 
 	// Third call after expiry - should be cache miss again
-	result, err = SearchNFInstances(context.Background(), "testNrf", models.NFTYPE_SMF, models.NFTYPE_AMF, param)
 	assertSearchResult(t, result, err, 1)
 	assertCallbackCount(t, ctx.getCallbackCount(), 2) // One additional call
 }
@@ -709,11 +739,11 @@ func TestCacheEviction(t *testing.T) {
 	defer cleanup()
 
 	// Use shorter intervals for faster testing
-	testCtx.evictionInterval = 2 // 2 seconds eviction check
+	testCtx.evictionInterval = 2 // 2 time units eviction check
 
 	ctx := context.Background()
-	evictionTimerVal := time.Duration(testCtx.evictionInterval)
-	InitNrfCaching(evictionTimerVal*time.Second, testCtx.nrfDbCallback)
+	evictionTimerVal := time.Duration(testCtx.evictionInterval) * testTimeUnit
+	InitNrfCaching(evictionTimerVal, testCtx.nrfDbCallback)
 
 	testCases := []struct {
 		name           string
@@ -727,21 +757,21 @@ func TestCacheEviction(t *testing.T) {
 			dnn:            testDnnInternet,
 			sd:             "010203",
 			validityPeriod: 1,
-			description:    "Entry with 1 second TTL (will expire first)",
+			description:    "Entry with 1 time unit TTL (will expire first)",
 		},
 		{
 			name:           "medium_ttl_entry",
 			dnn:            "ims",
 			sd:             "010203",
 			validityPeriod: 5,
-			description:    "Entry with 5 second TTL",
+			description:    "Entry with 5 time unit TTL",
 		},
 		{
 			name:           "long_ttl_entry",
 			dnn:            testDnnInternet,
 			sd:             "0a0b0c",
 			validityPeriod: 30,
-			description:    "Entry with 30 second TTL (will survive)",
+			description:    "Entry with 30 time unit TTL (will survive)",
 		},
 	}
 
@@ -761,17 +791,28 @@ func TestCacheEviction(t *testing.T) {
 
 	// Wait for eviction to occur
 	t.Run("verify_eviction", func(t *testing.T) {
-		t.Log("waiting for eviction timeout")
-		waitForEviction(testCtx.evictionInterval + 2) // Wait a bit longer than eviction interval
-
 		// Test that short TTL entry was evicted (should cause new callback)
 		testCtx.setValidityPeriod(60) // Reset to reasonable TTL
 		shortTTLParam := createSMFParam(testDnnInternet, "010203")
-		result, err := SearchNFInstances(ctx, "testNrf", models.NFTYPE_SMF, models.NFTYPE_AMF, shortTTLParam)
-		assertSearchResult(t, result, err, 1)
+		shortTTLInstanceId := "b926f193-1083-49a8-adb3-5fcf57a1f0bf"
+
+		// Poll for the entry's actual removal from the cache under its read
+		// lock, without performing lookups: SearchNFInstances would refresh
+		// the expired entry via the callback as soon as it expires, which is
+		// well before the eviction sweep runs, masking whether background
+		// eviction actually occurred.
+		smfCache := masterCache.getNrfCacheInstance(models.NFTYPE_SMF)
+		pollUntil(t, time.Duration(testCtx.evictionInterval+5)*time.Second, func() bool {
+			smfCache.mutex.RLock()
+			defer smfCache.mutex.RUnlock()
+			_, exists := smfCache.cache[shortTTLInstanceId]
+			return !exists
+		})
 
 		// This should be a cache miss (new callback) if eviction worked
 		expectedCallbacks := int32(4) // 3 initial + 1 after eviction
+		result, err := SearchNFInstances(ctx, "testNrf", models.NFTYPE_SMF, models.NFTYPE_AMF, shortTTLParam)
+		assertSearchResult(t, result, err, 1)
 		assertCallbackCount(t, testCtx.getCallbackCount(), expectedCallbacks)
 
 		t.Log("eviction verification completed")
@@ -901,7 +942,7 @@ func TestAusfMatchFilters(t *testing.T) {
 			// Count how many should actually match
 			expectedMatches := 0
 			for _, instance := range result.NfInstances {
-				match, err := MatchAusfProfile(&instance, param)
+				match, err := matchAusfProfile(&instance, param)
 				if err != nil {
 					// Handle the error appropriately - could log, fail test, or skip
 					t.Errorf("MatchAusfProfile failed: %v", err)
@@ -970,7 +1011,7 @@ func TestAmfMatchFilters(t *testing.T) {
 				// Test the matching logic separately
 				matchCount := 0
 				for _, instance := range result.NfInstances {
-					if match, err := MatchAmfProfile(&instance, param); err == nil && match {
+					if match, err := matchAmfProfile(&instance, param); err == nil && match {
 						matchCount++
 					}
 				}
@@ -1029,8 +1070,8 @@ func TestAusfMatchFiltersIsolated(t *testing.T) {
 			// Test matching against each profile
 			param := createAusfParam(tc.supi)
 
-			match1, err1 := MatchAusfProfile(&ausf1Profile, param)
-			match2, err2 := MatchAusfProfile(&ausf2Profile, param)
+			match1, err1 := matchAusfProfile(&ausf1Profile, param)
+			match2, err2 := matchAusfProfile(&ausf2Profile, param)
 
 			if err1 != nil || err2 != nil {
 				t.Fatalf("Matching failed: %v, %v", err1, err2)
@@ -1077,7 +1118,7 @@ func TestCacheKeyBehavior(t *testing.T) {
 			t.Fatalf("First SearchNFInstances failed: %v", err)
 		}
 
-		t.Logf("First query returned %d instances", len(result1.NfInstances))
+		t.Logf("First query returned %d instances", len(result1.GetNfInstances()))
 		expectedCallCount := initialCallCount + 1
 		assertCallbackCount(t, testCtx.getCallbackCount(), expectedCallCount)
 
@@ -1088,7 +1129,7 @@ func TestCacheKeyBehavior(t *testing.T) {
 			t.Fatalf("Second SearchNFInstances failed: %v", err)
 		}
 
-		t.Logf("Second query returned %d instances", len(result2.NfInstances))
+		t.Logf("Second query returned %d instances", len(result2.GetNfInstances()))
 		assertCallbackCount(t, testCtx.getCallbackCount(), expectedCallCount) // Should be same
 
 		// Third query: Different SUPI that should match AUSF-2
@@ -1099,7 +1140,7 @@ func TestCacheKeyBehavior(t *testing.T) {
 			t.Fatalf("Third SearchNFInstances failed: %v", err)
 		}
 
-		t.Logf("Third query returned %d instances", len(result3.NfInstances))
+		t.Logf("Third query returned %d instances", len(result3.GetNfInstances()))
 		// This might or might not cause a new callback depending on cache implementation
 
 		// Fourth query: SUPI that matches nothing
@@ -1110,7 +1151,7 @@ func TestCacheKeyBehavior(t *testing.T) {
 			t.Fatalf("Fourth SearchNFInstances failed: %v", err)
 		}
 
-		t.Logf("Fourth query returned %d instances", len(result4.NfInstances))
+		t.Logf("Fourth query returned %d instances", len(result4.GetNfInstances()))
 
 		// Log final callback count
 		t.Logf("Final callback count: %d", testCtx.getCallbackCount())
@@ -1122,10 +1163,10 @@ func TestAmfProfileMatching(t *testing.T) {
 	// Create a test AMF profile
 	amfProfile := models.NewNFProfileDiscovery("9f7d5a3f-88ab-4525-b31e-334da7faedab", models.NFTYPE_AMF, models.NFSTATUS_REGISTERED)
 	amfProfile.SetPlmnList([]models.PlmnId{{Mcc: "208", Mnc: "93"}})
-	amfProfile.SetAmfInfo(models.AmfInfo{
-		AmfRegionId: "ca",
-		AmfSetId:    testAmfSetID,
-	})
+	var amfInfo models.AmfInfo
+	amfInfo.SetAmfRegionId("ca")
+	amfInfo.SetAmfSetId(testAmfSetID)
+	amfProfile.SetAmfInfo(amfInfo)
 
 	testCases := []struct {
 		param    Nnrf_NFDiscovery.ApiSearchNFInstancesRequest
@@ -1146,7 +1187,7 @@ func TestAmfProfileMatching(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			match, err := MatchAmfProfile(amfProfile, tc.param)
+			match, err := matchAmfProfile(amfProfile, tc.param)
 			if err != nil {
 				t.Fatalf("MatchAmfProfile failed: %v", err)
 			}
@@ -1168,21 +1209,21 @@ func TestMatchProfileWithoutSupiRangesIsUnrestricted(t *testing.T) {
 
 	testCases := []struct {
 		profile models.NFProfileDiscovery
-		matcher MatchFilter
+		matcher matchFilterFunc
 		name    string
 	}{
 		{
 			name:    "udm_info_without_supi_ranges",
-			matcher: MatchUdmProfile,
+			matcher: matchUdmProfile,
 			profile: models.NFProfileDiscovery{
 				NfInstanceId: "UDM-no-ranges",
 				NfType:       models.NFTYPE_UDM,
-				UdmInfo:      &models.UdmInfo{},
+				UdmInfo:      models.NewUdmInfo(),
 			},
 		},
 		{
 			name:    "udm_info_absent",
-			matcher: MatchUdmProfile,
+			matcher: matchUdmProfile,
 			profile: models.NFProfileDiscovery{
 				NfInstanceId: "UDM-no-info",
 				NfType:       models.NFTYPE_UDM,
@@ -1190,16 +1231,16 @@ func TestMatchProfileWithoutSupiRangesIsUnrestricted(t *testing.T) {
 		},
 		{
 			name:    "pcf_info_without_supi_ranges",
-			matcher: MatchPcfProfile,
+			matcher: matchPcfProfile,
 			profile: models.NFProfileDiscovery{
 				NfInstanceId: "PCF-no-ranges",
 				NfType:       models.NFTYPE_PCF,
-				PcfInfo:      &models.PcfInfo{},
+				PcfInfo:      models.NewPcfInfo(),
 			},
 		},
 		{
 			name:    "pcf_info_absent",
-			matcher: MatchPcfProfile,
+			matcher: matchPcfProfile,
 			profile: models.NFProfileDiscovery{
 				NfInstanceId: "PCF-no-info",
 				NfType:       models.NFTYPE_PCF,
@@ -1207,16 +1248,16 @@ func TestMatchProfileWithoutSupiRangesIsUnrestricted(t *testing.T) {
 		},
 		{
 			name:    "ausf_info_without_supi_ranges",
-			matcher: MatchAusfProfile,
+			matcher: matchAusfProfile,
 			profile: models.NFProfileDiscovery{
 				NfInstanceId: "AUSF-no-ranges",
 				NfType:       models.NFTYPE_AUSF,
-				AusfInfo:     &models.AusfInfo{},
+				AusfInfo:     models.NewAusfInfo(),
 			},
 		},
 		{
 			name:    "ausf_info_absent",
-			matcher: MatchAusfProfile,
+			matcher: matchAusfProfile,
 			profile: models.NFProfileDiscovery{
 				NfInstanceId: "AUSF-no-info",
 				NfType:       models.NFTYPE_AUSF,
@@ -1224,16 +1265,16 @@ func TestMatchProfileWithoutSupiRangesIsUnrestricted(t *testing.T) {
 		},
 		{
 			name:    "udr_info_without_supi_ranges",
-			matcher: MatchUdrProfile,
+			matcher: matchUdrProfile,
 			profile: models.NFProfileDiscovery{
 				NfInstanceId: "UDR-no-ranges",
 				NfType:       models.NFTYPE_UDR,
-				UdrInfo:      &models.UdrInfo{},
+				UdrInfo:      models.NewUdrInfo(),
 			},
 		},
 		{
 			name:    "udr_info_absent",
-			matcher: MatchUdrProfile,
+			matcher: matchUdrProfile,
 			profile: models.NFProfileDiscovery{
 				NfInstanceId: "UDR-no-info",
 				NfType:       models.NFTYPE_UDR,
@@ -1270,7 +1311,7 @@ func TestMatchProfileWithSupiRangesStillFiltersOut(t *testing.T) {
 	udmInfo.SetSupiRanges(ranges)
 	profile := models.NewNFProfileDiscovery("UDM-ranged", models.NFTYPE_UDM, models.NFSTATUS_REGISTERED)
 	profile.SetUdmInfo(*udmInfo)
-	match, err := MatchUdmProfile(profile, param)
+	match, err := matchUdmProfile(profile, param)
 	if err != nil {
 		t.Fatalf("MatchUdmProfile returned error: %v", err)
 	}
@@ -1297,7 +1338,7 @@ func TestUdrProfileIsSelectableFromCache(t *testing.T) {
 	profile.SetUdrInfo(*udrInfo)
 
 	inRange := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Supi("imsi-208930100007550")
-	match, err := MatchUdrProfile(profile, inRange)
+	match, err := matchUdrProfile(profile, inRange)
 	if err != nil {
 		t.Fatalf("MatchUdrProfile returned error: %v", err)
 	}
@@ -1306,7 +1347,7 @@ func TestUdrProfileIsSelectableFromCache(t *testing.T) {
 	}
 
 	outOfRange := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Supi("imsi-208930100009999")
-	match, err = MatchUdrProfile(profile, outOfRange)
+	match, err = matchUdrProfile(profile, outOfRange)
 	if err != nil {
 		t.Fatalf("MatchUdrProfile returned error: %v", err)
 	}
@@ -1325,7 +1366,7 @@ func TestAmfMatchesProfileWithoutPlmnList(t *testing.T) {
 		NfStatus:     models.NFSTATUS_REGISTERED,
 	}
 	param := createAmfParamWithPlmns([]models.PlmnId{{Mcc: "208", Mnc: "93"}})
-	match, err := MatchAmfProfile(&profile, param)
+	match, err := matchAmfProfile(&profile, param)
 	if err != nil {
 		t.Fatalf("MatchAmfProfile returned error: %v", err)
 	}
@@ -1353,12 +1394,12 @@ func TestAmfTaiFilter(t *testing.T) {
 	}
 
 	paramMatch := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Tai(matchingTai)
-	if match, err := MatchAmfProfile(&profile, paramMatch); err != nil || !match {
+	if match, err := matchAmfProfile(&profile, paramMatch); err != nil || !match {
 		t.Errorf("expected TAI match: match=%v err=%v", match, err)
 	}
 
 	paramMiss := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Tai(otherTai)
-	if match, err := MatchAmfProfile(&profile, paramMiss); err != nil || match {
+	if match, err := matchAmfProfile(&profile, paramMiss); err != nil || match {
 		t.Errorf("expected TAI miss: match=%v err=%v", match, err)
 	}
 
@@ -1369,7 +1410,7 @@ func TestAmfTaiFilter(t *testing.T) {
 		NfStatus:     models.NFSTATUS_REGISTERED,
 		AmfInfo:      &models.AmfInfo{AmfRegionId: "ca", AmfSetId: testAmfSetID},
 	}
-	if match, err := MatchAmfProfile(&unrestricted, paramMatch); err != nil || !match {
+	if match, err := matchAmfProfile(&unrestricted, paramMatch); err != nil || !match {
 		t.Errorf("AMF with absent taiList must match any TAI query: match=%v err=%v", match, err)
 	}
 }
@@ -1378,14 +1419,19 @@ func TestAmfTaiFilter(t *testing.T) {
 // included in the comparison so that TAIs with equal PLMN+TAC but different
 // NIDs do not produce false-positive matches across SNPNs (TS 23.501 5.30.2.1).
 func TestAmfTaiFilterSnpn(t *testing.T) {
-	nid1 := openapi.PtrString("1234567890a")
-	nid2 := openapi.PtrString("b0987654321")
-	plmn := models.PlmnId{Mcc: "208", Mnc: "93"}
 	tac := "000001"
-
-	snpnTai1 := models.Tai{PlmnId: plmn, Tac: tac, Nid: nid1}
-	snpnTai2 := models.Tai{PlmnId: plmn, Tac: tac, Nid: nid2}
-	plmnTai := models.Tai{PlmnId: plmn, Tac: tac} // no Nid – standard PLMN context
+	plmn := models.PlmnId{Mcc: "208", Mnc: "93"}
+	var snpnTai1 models.Tai
+	snpnTai1.SetPlmnId(plmn)
+	snpnTai1.SetTac(tac)
+	snpnTai1.SetNid("1234567890a")
+	var snpnTai2 models.Tai
+	snpnTai2.SetPlmnId(plmn)
+	snpnTai2.SetTac(tac)
+	snpnTai2.SetNid("b0987654321")
+	var plmnTai models.Tai
+	plmnTai.SetPlmnId(plmn)
+	plmnTai.SetTac(tac) // no Nid – standard PLMN context
 
 	profile := models.NFProfileDiscovery{
 		NfInstanceId: "AMF-snpn",
@@ -1399,15 +1445,15 @@ func TestAmfTaiFilterSnpn(t *testing.T) {
 	}
 
 	// Same NID: must match.
-	if match, err := MatchAmfProfile(&profile, Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Tai(snpnTai1)); err != nil || !match {
+	if match, err := matchAmfProfile(&profile, Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Tai(snpnTai1)); err != nil || !match {
 		t.Errorf("expected match for same NID: match=%v err=%v", match, err)
 	}
 	// Different NID, same PLMN+TAC: must not match (cross-SNPN false positive).
-	if match, err := MatchAmfProfile(&profile, Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Tai(snpnTai2)); err != nil || match {
+	if match, err := matchAmfProfile(&profile, Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Tai(snpnTai2)); err != nil || match {
 		t.Errorf("expected no match for different NID: match=%v err=%v", match, err)
 	}
 	// Query without NID against SNPN profile TAI: must not match.
-	if match, err := MatchAmfProfile(&profile, Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Tai(plmnTai)); err != nil || match {
+	if match, err := matchAmfProfile(&profile, Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.Tai(plmnTai)); err != nil || match {
 		t.Errorf("expected no match for PLMN query vs SNPN profile: match=%v err=%v", match, err)
 	}
 }
@@ -1417,8 +1463,12 @@ func TestAmfTaiFilterSnpn(t *testing.T) {
 // snssais filter. Without this, an SMF with {snssai-A/dnn-X, snssai-B/dnn-Y}
 // would falsely match a query for {snssai-A, dnn-Y}.
 func TestSmfDnnScopedToMatchedSnssai(t *testing.T) {
-	snssaiA := models.Snssai{Sst: 1, Sd: openapi.PtrString("010203")}
-	snssaiB := models.Snssai{Sst: 1, Sd: openapi.PtrString("0a0b0c")}
+	var snssaiA models.Snssai
+	snssaiA.SetSst(1)
+	snssaiA.SetSd("010203")
+	var snssaiB models.Snssai
+	snssaiB.SetSst(1)
+	snssaiB.SetSd("0a0b0c")
 
 	profile := models.NFProfileDiscovery{
 		NfInstanceId: "SMF-cross-snssai",
@@ -1445,7 +1495,7 @@ func TestSmfDnnScopedToMatchedSnssai(t *testing.T) {
 	paramMatch := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.
 		Snssais([]models.Snssai{snssaiA}).
 		Dnn(testDnnInternet)
-	if match, err := MatchSmfProfile(&profile, paramMatch); err != nil || !match {
+	if match, err := matchSmfProfile(&profile, paramMatch); err != nil || !match {
 		t.Errorf("expected match for snssai-A/internet: match=%v err=%v", match, err)
 	}
 
@@ -1453,7 +1503,35 @@ func TestSmfDnnScopedToMatchedSnssai(t *testing.T) {
 	paramCross := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.
 		Snssais([]models.Snssai{snssaiA}).
 		Dnn("ims")
-	if match, err := MatchSmfProfile(&profile, paramCross); err != nil || match {
+	if match, err := matchSmfProfile(&profile, paramCross); err != nil || match {
 		t.Errorf("expected no match for snssai-A/ims cross-SNSSAI: match=%v err=%v", match, err)
+	}
+}
+
+// TestSmfMatchNfServiceList guards allNFServices' handling of nfServiceList,
+// the TS 29.510 Rel-16 replacement for the deprecated nfServices array. A
+// profile populated only via nfServiceList must still be selectable by
+// service-name filtering, and a service name absent from it must not match.
+func TestSmfMatchNfServiceList(t *testing.T) {
+	profile := models.NewNFProfileDiscovery("SMF-nfservicelist-only", models.NFTYPE_SMF, models.NFSTATUS_REGISTERED)
+	profile.SetNfServiceList(map[string]models.NFService{
+		"nsmf-pdusession-1": {
+			ServiceInstanceId: "nsmf-pdusession-1",
+			ServiceName:       models.SERVICENAME_NSMF_PDUSESSION,
+			Scheme:            models.URISCHEME_HTTPS,
+			NfServiceStatus:   models.NFSERVICESTATUS_REGISTERED,
+		},
+	})
+
+	paramMatch := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.
+		ServiceNames([]models.ServiceName{models.SERVICENAME_NSMF_PDUSESSION})
+	if match, err := matchSmfProfile(profile, paramMatch); err != nil || !match {
+		t.Errorf("expected match for service name present only in nfServiceList: match=%v err=%v", match, err)
+	}
+
+	paramMiss := Nnrf_NFDiscovery.ApiSearchNFInstancesRequest{}.
+		ServiceNames([]models.ServiceName{models.SERVICENAME_NSMF_EVENT_EXPOSURE})
+	if match, err := matchSmfProfile(profile, paramMiss); err != nil || match {
+		t.Errorf("expected no match for service name absent from nfServiceList: match=%v err=%v", match, err)
 	}
 }

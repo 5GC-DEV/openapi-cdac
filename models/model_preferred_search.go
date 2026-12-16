@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PreferredSearch type satisfies the MappedNullable interface at compile time
@@ -466,6 +466,14 @@ func (o *PreferredSearch) HasNoPreferredFeaturesInd() bool {
 // SetNoPreferredFeaturesInd gets a reference to the given bool and assigns it to the NoPreferredFeaturesInd field.
 func (o *PreferredSearch) SetNoPreferredFeaturesInd(v bool) {
 	o.NoPreferredFeaturesInd = &v
+}
+
+func (o PreferredSearch) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PreferredSearch) ToMap() (map[string]any, error) {

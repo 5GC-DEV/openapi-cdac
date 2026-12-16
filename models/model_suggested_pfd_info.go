@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SuggestedPfdInfo type satisfies the MappedNullable interface at compile time
@@ -242,6 +242,14 @@ func (o *SuggestedPfdInfo) HasPfdConfidence() bool {
 // SetPfdConfidence gets a reference to the given int32 and assigns it to the PfdConfidence field.
 func (o *SuggestedPfdInfo) SetPfdConfidence(v int32) {
 	o.PfdConfidence = &v
+}
+
+func (o SuggestedPfdInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SuggestedPfdInfo) ToMap() (map[string]any, error) {

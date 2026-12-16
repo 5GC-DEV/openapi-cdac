@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N1MessageContainer type satisfies the MappedNullable interface at compile time
@@ -31,7 +31,7 @@ var _ openapi.MappedNullable = &N1MessageContainer{}
 type N1MessageContainer struct {
 	N1MessageClass   N1MessageClass  `json:"n1MessageClass" yaml:"n1MessageClass"`
 	N1MessageContent RefToBinaryData `json:"n1MessageContent" yaml:"n1MessageContent"`
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	NfId              *string `json:"nfId,omitempty" yaml:"nfId,omitempty"`
 	ServiceInstanceId *string `json:"serviceInstanceId,omitempty" yaml:"serviceInstanceId,omitempty"`
 }
@@ -165,6 +165,14 @@ func (o *N1MessageContainer) HasServiceInstanceId() bool {
 // SetServiceInstanceId gets a reference to the given string and assigns it to the ServiceInstanceId field.
 func (o *N1MessageContainer) SetServiceInstanceId(v string) {
 	o.ServiceInstanceId = &v
+}
+
+func (o N1MessageContainer) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N1MessageContainer) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RangingSlPosAuth type satisfies the MappedNullable interface at compile time
@@ -211,6 +211,14 @@ func (o *RangingSlPosAuth) HasRgSlPosServerAuth() bool {
 // SetRgSlPosServerAuth gets a reference to the given UeAuth and assigns it to the RgSlPosServerAuth field.
 func (o *RangingSlPosAuth) SetRgSlPosServerAuth(v UeAuth) {
 	o.RgSlPosServerAuth = &v
+}
+
+func (o RangingSlPosAuth) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RangingSlPosAuth) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EcRestrictionDataWbUdm type satisfies the MappedNullable interface at compile time
@@ -29,8 +29,8 @@ var _ openapi.MappedNullable = &EcRestrictionDataWbUdm{}
 
 // EcRestrictionDataWbUdm struct for EcRestrictionDataWbUdm
 type EcRestrictionDataWbUdm struct {
-	EcModeARestricted *bool
-	EcModeBRestricted *bool
+	EcModeARestricted *bool `json:"ecModeARestricted,omitempty" yaml:"ecModeARestricted,omitempty"`
+	EcModeBRestricted *bool `json:"ecModeBRestricted,omitempty" yaml:"ecModeBRestricted,omitempty"`
 }
 
 // NewEcRestrictionDataWbUdm instantiates a new EcRestrictionDataWbUdm object
@@ -112,6 +112,14 @@ func (o *EcRestrictionDataWbUdm) HasEcModeBRestricted() bool {
 // SetEcModeBRestricted gets a reference to the given bool and assigns it to the EcModeBRestricted field.
 func (o *EcRestrictionDataWbUdm) SetEcModeBRestricted(v bool) {
 	o.EcModeBRestricted = &v
+}
+
+func (o EcRestrictionDataWbUdm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EcRestrictionDataWbUdm) ToMap() (map[string]any, error) {

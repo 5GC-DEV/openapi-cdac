@@ -26,14 +26,14 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SendRoutingInfoSMCustomOperationAPI interface {
 
 	/*
-		SendRoutingInfoSm Retreive addressing information for SMS delivery
+		SendRoutingInfoSm Retrieve addressing information for SMS delivery
 
 			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 			@param ueId Identifier of the UE
@@ -66,7 +66,7 @@ func (r ApiSendRoutingInfoSmRequest) Execute() (*models.RoutingInfoSmResponse, *
 }
 
 /*
-SendRoutingInfoSm Retreive addressing information for SMS delivery
+SendRoutingInfoSm Retrieve addressing information for SMS delivery
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param ueId Identifier of the UE

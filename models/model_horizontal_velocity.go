@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the HorizontalVelocity type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *HorizontalVelocity) GetBearingOk() (*int32, bool) {
 // SetBearing sets field value
 func (o *HorizontalVelocity) SetBearing(v int32) {
 	o.Bearing = v
+}
+
+func (o HorizontalVelocity) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o HorizontalVelocity) ToMap() (map[string]any, error) {

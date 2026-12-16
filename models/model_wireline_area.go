@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the WirelineArea type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &WirelineArea{}
 
-// WirelineArea One and only one of the \"globLineIds\", \"hfcNIds\", \"areaCodeB\",d \"areaCodeC\" and  combGciAndHfcNIds attributes        shall be included in a WirelineArea data structure
+// WirelineArea One and only one of the \"globLineIds\", \"hfcNIds\", \"areaCodeB\",d \"areaCodeC\" and combGciAndHfcNIds attributes        shall be included in a WirelineArea data structure
 type WirelineArea struct {
 	GlobalLineIds []string `json:"globalLineIds,omitempty" yaml:"globalLineIds,omitempty"`
 	HfcNIds       []string `json:"hfcNIds,omitempty" yaml:"hfcNIds,omitempty"`
@@ -213,6 +213,14 @@ func (o *WirelineArea) HasCombGciAndHfcNIds() bool {
 // SetCombGciAndHfcNIds gets a reference to the given []CombGciAndHfcNIds and assigns it to the CombGciAndHfcNIds field.
 func (o *WirelineArea) SetCombGciAndHfcNIds(v []CombGciAndHfcNIds) {
 	o.CombGciAndHfcNIds = v
+}
+
+func (o WirelineArea) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o WirelineArea) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DeregistrationData type satisfies the MappedNullable interface at compile time
@@ -31,9 +31,9 @@ var _ openapi.MappedNullable = &DeregistrationData{}
 type DeregistrationData struct {
 	DeregReason DeregistrationReason `json:"deregReason" yaml:"deregReason"`
 	AccessType  *AccessType          `json:"accessType,omitempty" yaml:"accessType,omitempty"`
-	// Unsigned integer identifying a PDU session, within the range 0 to 255, as specified in  clause 11.2.3.1b, bits 1 to 8, of 3GPP TS 24.007. If the PDU Session ID is allocated by the  Core Network for UEs not supporting N1 mode, reserved range 64 to 95 is used. PDU Session ID  within the reserved range is only visible in the Core Network.
+	// Unsigned integer identifying a PDU session, within the range 0 to 255, as specified in clause 11.2.3.1b, bits 1 to 8, of 3GPP TS 24.007. If the PDU Session ID is allocated by the Core Network for UEs not supporting N1 mode, reserved range 64 to 95 is used. PDU Session ID within the reserved range is only visible in the Core Network.
 	PduSessionId *int32 `json:"pduSessionId,omitempty" yaml:"pduSessionId,omitempty"`
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
 	NewSmfInstanceId *string `json:"newSmfInstanceId,omitempty" yaml:"newSmfInstanceId,omitempty"`
 }
 
@@ -173,6 +173,14 @@ func (o *DeregistrationData) HasNewSmfInstanceId() bool {
 // SetNewSmfInstanceId gets a reference to the given string and assigns it to the NewSmfInstanceId field.
 func (o *DeregistrationData) SetNewSmfInstanceId(v string) {
 	o.NewSmfInstanceId = &v
+}
+
+func (o DeregistrationData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DeregistrationData) ToMap() (map[string]any, error) {

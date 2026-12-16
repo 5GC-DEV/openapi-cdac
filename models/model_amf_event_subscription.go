@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AmfEventSubscription type satisfies the MappedNullable interface at compile time
@@ -619,6 +619,14 @@ func (o *AmfEventSubscription) HasTermNotifyInd() bool {
 // SetTermNotifyInd gets a reference to the given bool and assigns it to the TermNotifyInd field.
 func (o *AmfEventSubscription) SetTermNotifyInd(v bool) {
 	o.TermNotifyInd = &v
+}
+
+func (o AmfEventSubscription) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AmfEventSubscription) ToMap() (map[string]any, error) {

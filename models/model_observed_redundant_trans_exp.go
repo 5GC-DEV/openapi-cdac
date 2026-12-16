@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ObservedRedundantTransExp type satisfies the MappedNullable interface at compile time
@@ -590,6 +590,14 @@ func (o *ObservedRedundantTransExp) HasVarE2ePktLossRateDl() bool {
 // SetVarE2ePktLossRateDl gets a reference to the given float32 and assigns it to the VarE2ePktLossRateDl field.
 func (o *ObservedRedundantTransExp) SetVarE2ePktLossRateDl(v float32) {
 	o.VarE2ePktLossRateDl = &v
+}
+
+func (o ObservedRedundantTransExp) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ObservedRedundantTransExp) ToMap() (map[string]any, error) {

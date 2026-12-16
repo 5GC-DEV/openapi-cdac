@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RouteSelectionParameterSet type satisfies the MappedNullable interface at compile time
@@ -29,14 +29,14 @@ var _ openapi.MappedNullable = &RouteSelectionParameterSet{}
 
 // RouteSelectionParameterSet Contains parameters that can be used to guide the Route Selection Descriptors of the URSP.
 type RouteSelectionParameterSet struct {
-	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003;  it shall contain either a DNN Network Identifier, or a full DNN with both the Network  Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots  (e.g. \"Label1.Label2.Label3\").
+	// String representing a Data Network as defined in clause 9A of 3GPP TS 23.003; it shall contain either a DNN Network Identifier, or a full DNN with both the Network Identifier and Operator Identifier, as specified in 3GPP TS 23.003 clause 9.1.1 and 9.1.2. It shall be coded as string in which the labels are separated by dots (e.g. \"Label1.Label2.Label3\").
 	Dnn    *string `json:"dnn,omitempty" yaml:"dnn,omitempty"`
 	Snssai *Snssai `json:"snssai,omitempty" yaml:"snssai,omitempty"`
 	// Unsigned Integer, i.e. only value 0 and integers above 0 are permissible.
 	Precedence *int32 `json:"precedence,omitempty" yaml:"precedence,omitempty"`
 	// Indicates where the route selection parameters apply. It may correspond to a geographical area, for example using a geographic shape that is known to the AF and is configured by the operator to correspond to a list of or TAIs.
 	SpatialValidityAreas []GeographicalArea `json:"spatialValidityAreas,omitempty" yaml:"spatialValidityAreas,omitempty"`
-	// Indicates the TAIs in which the route selection parameters apply. This attribute is  applicable only within the 5GC and it shall not be included in the request messages of  untrusted AFs for URSP guidance.
+	// Indicates the TAIs in which the route selection parameters apply. This attribute is applicable only within the 5GC and it shall not be included in the request messages of untrusted AFs for URSP guidance.
 	SpatialValidityTais []Tai           `json:"spatialValidityTais,omitempty" yaml:"spatialValidityTais,omitempty"`
 	PduSessType         *PduSessionType `json:"pduSessType,omitempty" yaml:"pduSessType,omitempty"`
 }
@@ -248,6 +248,14 @@ func (o *RouteSelectionParameterSet) HasPduSessType() bool {
 // SetPduSessType gets a reference to the given PduSessionType and assigns it to the PduSessType field.
 func (o *RouteSelectionParameterSet) SetPduSessType(v PduSessionType) {
 	o.PduSessType = &v
+}
+
+func (o RouteSelectionParameterSet) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RouteSelectionParameterSet) ToMap() (map[string]any, error) {

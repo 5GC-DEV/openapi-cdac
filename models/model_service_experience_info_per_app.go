@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ServiceExperienceInfoPerApp type satisfies the MappedNullable interface at compile time
@@ -238,6 +238,14 @@ func (o *ServiceExperienceInfoPerApp) HasContrWeights() bool {
 // SetContrWeights gets a reference to the given []int32 and assigns it to the ContrWeights field.
 func (o *ServiceExperienceInfoPerApp) SetContrWeights(v []int32) {
 	o.ContrWeights = v
+}
+
+func (o ServiceExperienceInfoPerApp) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ServiceExperienceInfoPerApp) ToMap() (map[string]any, error) {

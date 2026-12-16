@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RatFreqInformation type satisfies the MappedNullable interface at compile time
@@ -247,6 +247,14 @@ func (o *RatFreqInformation) HasMatchingDir() bool {
 // SetMatchingDir gets a reference to the given MatchingDirection and assigns it to the MatchingDir field.
 func (o *RatFreqInformation) SetMatchingDir(v MatchingDirection) {
 	o.MatchingDir = &v
+}
+
+func (o RatFreqInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RatFreqInformation) ToMap() (map[string]any, error) {

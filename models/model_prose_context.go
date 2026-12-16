@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ProseContext type satisfies the MappedNullable interface at compile time
@@ -41,7 +41,7 @@ type ProseContext struct {
 	L3End           *UeAuth `json:"l3End,omitempty" yaml:"l3End,omitempty"`
 	MultiPathComm   *UeAuth `json:"multiPathComm,omitempty" yaml:"multiPathComm,omitempty"`
 	// String representing a bit rate; the prefixes follow the standard symbols from The International System of Units, and represent x1000 multipliers, with the exception that prefix \"K\" is used to represent the standard symbol \"k\".
-	NrUePc5Ambr *string     `json:"nrUePc5Ambr,omitempty" yaml:"nrUePc5Ambr,omitempty" validate:"regexp=^\\\\d+(\\\\.\\\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
+	NrUePc5Ambr *string     `json:"nrUePc5Ambr,omitempty" yaml:"nrUePc5Ambr,omitempty" validate:"regexp=^\\d+(\\.\\d+)? (bps|Kbps|Mbps|Gbps|Tbps)$"`
 	Pc5QoSPara  *Pc5QoSPara `json:"pc5QoSPara,omitempty" yaml:"pc5QoSPara,omitempty"`
 }
 
@@ -476,6 +476,14 @@ func (o *ProseContext) HasPc5QoSPara() bool {
 // SetPc5QoSPara gets a reference to the given Pc5QoSPara and assigns it to the Pc5QoSPara field.
 func (o *ProseContext) SetPc5QoSPara(v Pc5QoSPara) {
 	o.Pc5QoSPara = &v
+}
+
+func (o ProseContext) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ProseContext) ToMap() (map[string]any, error) {

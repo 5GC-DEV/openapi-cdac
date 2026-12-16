@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ScpDomainRoutingInformation type satisfies the MappedNullable interface at compile time
@@ -73,6 +73,14 @@ func (o *ScpDomainRoutingInformation) GetScpDomainListOk() (*map[string]ScpDomai
 // SetScpDomainList sets field value
 func (o *ScpDomainRoutingInformation) SetScpDomainList(v map[string]ScpDomainConnectivity) {
 	o.ScpDomainList = v
+}
+
+func (o ScpDomainRoutingInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ScpDomainRoutingInformation) ToMap() (map[string]any, error) {

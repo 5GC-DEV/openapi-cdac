@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SupportedSnssai type satisfies the MappedNullable interface at compile time
@@ -109,6 +109,14 @@ func (o *SupportedSnssai) HasRestrictionInd() bool {
 // SetRestrictionInd gets a reference to the given bool and assigns it to the RestrictionInd field.
 func (o *SupportedSnssai) SetRestrictionInd(v bool) {
 	o.RestrictionInd = &v
+}
+
+func (o SupportedSnssai) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SupportedSnssai) ToMap() (map[string]any, error) {

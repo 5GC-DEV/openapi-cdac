@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LcsSubscriptionData type satisfies the MappedNullable interface at compile time
@@ -183,6 +183,14 @@ func (o *LcsSubscriptionData) HasUserPlanePosIndLmf() bool {
 // SetUserPlanePosIndLmf gets a reference to the given bool and assigns it to the UserPlanePosIndLmf field.
 func (o *LcsSubscriptionData) SetUserPlanePosIndLmf(v bool) {
 	o.UserPlanePosIndLmf = &v
+}
+
+func (o LcsSubscriptionData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LcsSubscriptionData) ToMap() (map[string]any, error) {

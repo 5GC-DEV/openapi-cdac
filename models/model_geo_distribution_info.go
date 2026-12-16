@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the GeoDistributionInfo type satisfies the MappedNullable interface at compile time
@@ -29,9 +29,9 @@ var _ openapi.MappedNullable = &GeoDistributionInfo{}
 
 // GeoDistributionInfo Represents the geographical distribution of the UEs.
 type GeoDistributionInfo struct {
-	Loc   UserLocation
-	Supis []string
-	Gpsis []string
+	Loc   UserLocation `json:"loc" yaml:"loc"`
+	Supis []string     `json:"supis,omitempty" yaml:"supis,omitempty"`
+	Gpsis []string     `json:"gpsis,omitempty" yaml:"gpsis,omitempty"`
 }
 
 // NewGeoDistributionInfo instantiates a new GeoDistributionInfo object
@@ -137,6 +137,14 @@ func (o *GeoDistributionInfo) HasGpsis() bool {
 // SetGpsis gets a reference to the given []string and assigns it to the Gpsis field.
 func (o *GeoDistributionInfo) SetGpsis(v []string) {
 	o.Gpsis = v
+}
+
+func (o GeoDistributionInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o GeoDistributionInfo) ToMap() (map[string]any, error) {

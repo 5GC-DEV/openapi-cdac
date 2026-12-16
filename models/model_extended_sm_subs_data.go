@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ExtendedSmSubsData type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *ExtendedSmSubsData) HasIndividualSmSubsData() bool {
 // SetIndividualSmSubsData gets a reference to the given []SessionManagementSubscriptionData and assigns it to the IndividualSmSubsData field.
 func (o *ExtendedSmSubsData) SetIndividualSmSubsData(v []SessionManagementSubscriptionData) {
 	o.IndividualSmSubsData = v
+}
+
+func (o ExtendedSmSubsData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ExtendedSmSubsData) ToMap() (map[string]any, error) {

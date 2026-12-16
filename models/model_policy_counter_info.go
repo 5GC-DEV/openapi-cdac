@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PolicyCounterInfo type satisfies the MappedNullable interface at compile time
@@ -134,6 +134,14 @@ func (o *PolicyCounterInfo) HasPenPolCounterStatuses() bool {
 // SetPenPolCounterStatuses gets a reference to the given []PendingPolicyCounterStatus and assigns it to the PenPolCounterStatuses field.
 func (o *PolicyCounterInfo) SetPenPolCounterStatuses(v []PendingPolicyCounterStatus) {
 	o.PenPolCounterStatuses = v
+}
+
+func (o PolicyCounterInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PolicyCounterInfo) ToMap() (map[string]any, error) {

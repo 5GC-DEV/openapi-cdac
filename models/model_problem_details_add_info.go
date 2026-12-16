@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ProblemDetailsAddInfo type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *ProblemDetailsAddInfo) HasRemoteError() bool {
 // SetRemoteError gets a reference to the given bool and assigns it to the RemoteError field.
 func (o *ProblemDetailsAddInfo) SetRemoteError(v bool) {
 	o.RemoteError = &v
+}
+
+func (o ProblemDetailsAddInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ProblemDetailsAddInfo) ToMap() (map[string]any, error) {

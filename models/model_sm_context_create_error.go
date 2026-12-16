@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SmContextCreateError type satisfies the MappedNullable interface at compile time
@@ -206,6 +206,14 @@ func (o *SmContextCreateError) HasRecoveryTime() bool {
 // SetRecoveryTime gets a reference to the given time.Time and assigns it to the RecoveryTime field.
 func (o *SmContextCreateError) SetRecoveryTime(v time.Time) {
 	o.RecoveryTime = &v
+}
+
+func (o SmContextCreateError) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SmContextCreateError) ToMap() (map[string]any, error) {

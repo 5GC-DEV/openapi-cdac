@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SvcExperience type satisfies the MappedNullable interface at compile time
@@ -148,6 +148,14 @@ func (o *SvcExperience) HasLowerRange() bool {
 // SetLowerRange gets a reference to the given float32 and assigns it to the LowerRange field.
 func (o *SvcExperience) SetLowerRange(v float32) {
 	o.LowerRange = &v
+}
+
+func (o SvcExperience) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SvcExperience) ToMap() (map[string]any, error) {

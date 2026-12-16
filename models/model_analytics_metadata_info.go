@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AnalyticsMetadataInfo type satisfies the MappedNullable interface at compile time
@@ -212,6 +212,14 @@ func (o *AnalyticsMetadataInfo) HasAccuracy() bool {
 // SetAccuracy gets a reference to the given Accuracy and assigns it to the Accuracy field.
 func (o *AnalyticsMetadataInfo) SetAccuracy(v Accuracy) {
 	o.Accuracy = &v
+}
+
+func (o AnalyticsMetadataInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AnalyticsMetadataInfo) ToMap() (map[string]any, error) {

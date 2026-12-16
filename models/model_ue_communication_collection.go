@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeCommunicationCollection type satisfies the MappedNullable interface at compile time
@@ -267,6 +267,14 @@ func (o *UeCommunicationCollection) GetCommsOk() ([]CommunicationCollection, boo
 // SetComms sets field value
 func (o *UeCommunicationCollection) SetComms(v []CommunicationCollection) {
 	o.Comms = v
+}
+
+func (o UeCommunicationCollection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeCommunicationCollection) ToMap() (map[string]any, error) {

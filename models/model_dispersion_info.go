@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DispersionInfo type satisfies the MappedNullable interface at compile time
@@ -153,6 +153,14 @@ func (o *DispersionInfo) GetDisperTypeOk() (*DispersionType, bool) {
 // SetDisperType sets field value
 func (o *DispersionInfo) SetDisperType(v DispersionType) {
 	o.DisperType = v
+}
+
+func (o DispersionInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DispersionInfo) ToMap() (map[string]any, error) {

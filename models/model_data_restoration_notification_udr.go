@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DataRestorationNotificationUdr type satisfies the MappedNullable interface at compile time
@@ -245,6 +245,14 @@ func (o *DataRestorationNotificationUdr) HasUdrGroupId() bool {
 // SetUdrGroupId gets a reference to the given string and assigns it to the UdrGroupId field.
 func (o *DataRestorationNotificationUdr) SetUdrGroupId(v string) {
 	o.UdrGroupId = &v
+}
+
+func (o DataRestorationNotificationUdr) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DataRestorationNotificationUdr) ToMap() (map[string]any, error) {

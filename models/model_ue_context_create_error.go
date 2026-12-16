@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeContextCreateError type satisfies the MappedNullable interface at compile time
@@ -138,6 +138,14 @@ func (o *UeContextCreateError) HasTargetToSourceFailureData() bool {
 // SetTargetToSourceFailureData gets a reference to the given N2InfoContent and assigns it to the TargetToSourceFailureData field.
 func (o *UeContextCreateError) SetTargetToSourceFailureData(v N2InfoContent) {
 	o.TargetToSourceFailureData = &v
+}
+
+func (o UeContextCreateError) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeContextCreateError) ToMap() (map[string]any, error) {

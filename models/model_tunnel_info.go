@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TunnelInfo type satisfies the MappedNullable interface at compile time
@@ -30,9 +30,9 @@ var _ openapi.MappedNullable = &TunnelInfo{}
 // TunnelInfo Tunnel Information
 type TunnelInfo struct {
 	// String identifying a IPv4 address formatted in the 'dotted decimal' notation as defined in RFC 1166.
-	Ipv4Addr *string `json:"ipv4Addr,omitempty" yaml:"ipv4Addr,omitempty" validate:"regexp=^(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])$"`
+	Ipv4Addr *string `json:"ipv4Addr,omitempty" yaml:"ipv4Addr,omitempty" validate:"regexp=^(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])$"`
 	// String identifying an IPv6 address formatted according to clause 4 of RFC5952. The mixed IPv4 IPv6 notation according to clause 5 of RFC5952 shall not be used.
-	Ipv6Addr *string `json:"ipv6Addr,omitempty" yaml:"ipv6Addr,omitempty" validate:"regexp=^(((:|(0?|([1-9a-f][0-9a-f]{0,3}))):)((0?|([1-9a-f][0-9a-f]{0,3})):){0,6}(:|(0?|([1-9a-f][0-9a-f]{0,3}))))|((([^:]+:){7}([^:]+))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)))$"`
+	Ipv6Addr *string `json:"ipv6Addr,omitempty" yaml:"ipv6Addr,omitempty" validate:"regexp=^((((:|(0?|([1-9a-f][0-9a-f]{0,3}))):)((0?|([1-9a-f][0-9a-f]{0,3})):){0,6}(:|(0?|([1-9a-f][0-9a-f]{0,3}))))|((([^:]+:){7}([^:]+))|((([^:]+:)*[^:]+)?::(([^:]+:)*[^:]+)?)))$"`
 	// GTP Tunnel Endpoint Identifier
 	GtpTeid string      `json:"gtpTeid" yaml:"gtpTeid" validate:"regexp=^[A-Fa-f0-9]{8}$"`
 	AnType  *AccessType `json:"anType,omitempty" yaml:"anType,omitempty"`
@@ -174,6 +174,14 @@ func (o *TunnelInfo) HasAnType() bool {
 // SetAnType gets a reference to the given AccessType and assigns it to the AnType field.
 func (o *TunnelInfo) SetAnType(v AccessType) {
 	o.AnType = &v
+}
+
+func (o TunnelInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TunnelInfo) ToMap() (map[string]any, error) {

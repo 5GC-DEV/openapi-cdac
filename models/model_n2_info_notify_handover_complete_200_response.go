@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N2InfoNotifyHandoverComplete200Response type satisfies the MappedNullable interface at compile time
@@ -608,6 +608,14 @@ func (o *N2InfoNotifyHandoverComplete200Response) HasBinaryDataN2InformationExt1
 // SetBinaryDataN2InformationExt16 gets a reference to the given *os.File and assigns it to the BinaryDataN2InformationExt16 field.
 func (o *N2InfoNotifyHandoverComplete200Response) SetBinaryDataN2InformationExt16(v *os.File) {
 	o.BinaryDataN2InformationExt16 = &v
+}
+
+func (o N2InfoNotifyHandoverComplete200Response) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N2InfoNotifyHandoverComplete200Response) ToMap() (map[string]any, error) {

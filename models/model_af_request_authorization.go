@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AfRequestAuthorization type satisfies the MappedNullable interface at compile time
@@ -29,8 +29,8 @@ var _ openapi.MappedNullable = &AfRequestAuthorization{}
 
 // AfRequestAuthorization AF Request Authorization
 type AfRequestAuthorization struct {
-	GptpAllowedInfoList []GptpAllowedInfo
-	AstiAllowedInfo     *AstiAllowedInfo
+	GptpAllowedInfoList []GptpAllowedInfo `json:"gptpAllowedInfoList,omitempty" yaml:"gptpAllowedInfoList,omitempty"`
+	AstiAllowedInfo     *AstiAllowedInfo  `json:"astiAllowedInfo,omitempty" yaml:"astiAllowedInfo,omitempty"`
 }
 
 // NewAfRequestAuthorization instantiates a new AfRequestAuthorization object
@@ -112,6 +112,14 @@ func (o *AfRequestAuthorization) HasAstiAllowedInfo() bool {
 // SetAstiAllowedInfo gets a reference to the given AstiAllowedInfo and assigns it to the AstiAllowedInfo field.
 func (o *AfRequestAuthorization) SetAstiAllowedInfo(v AstiAllowedInfo) {
 	o.AstiAllowedInfo = &v
+}
+
+func (o AfRequestAuthorization) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AfRequestAuthorization) ToMap() (map[string]any, error) {

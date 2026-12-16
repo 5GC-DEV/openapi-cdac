@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EmergencyInfo type satisfies the MappedNullable interface at compile time
@@ -31,14 +31,14 @@ var _ openapi.MappedNullable = &EmergencyInfo{}
 // EmergencyInfo struct for EmergencyInfo
 type EmergencyInfo struct {
 	// Fully Qualified Domain Name
-	PgwFqdn      *string
-	PgwIpAddress NullableIpAddress
-	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a  Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
-	SmfInstanceId *string
-	EpdgInd       *bool
-	PlmnId        *PlmnId
+	PgwFqdn      *string           `json:"pgwFqdn,omitempty" yaml:"pgwFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
+	PgwIpAddress NullableIpAddress `json:"pgwIpAddress" yaml:"pgwIpAddress,omitempty"`
+	// String uniquely identifying a NF instance. The format of the NF Instance ID shall be a Universally Unique Identifier (UUID) version 4, as described in IETF RFC 4122.
+	SmfInstanceId *string `json:"smfInstanceId,omitempty" yaml:"smfInstanceId,omitempty"`
+	EpdgInd       *bool   `json:"epdgInd,omitempty" yaml:"epdgInd,omitempty"`
+	PlmnId        *PlmnId `json:"plmnId,omitempty" yaml:"plmnId,omitempty"`
 	// string with format 'date-time' as defined in OpenAPI.
-	EmergencyRegistrationTime *time.Time
+	EmergencyRegistrationTime *time.Time `json:"emergencyRegistrationTime,omitempty" yaml:"emergencyRegistrationTime,omitempty"`
 }
 
 // NewEmergencyInfo instantiates a new EmergencyInfo object
@@ -261,6 +261,14 @@ func (o *EmergencyInfo) HasEmergencyRegistrationTime() bool {
 // SetEmergencyRegistrationTime gets a reference to the given time.Time and assigns it to the EmergencyRegistrationTime field.
 func (o *EmergencyInfo) SetEmergencyRegistrationTime(v time.Time) {
 	o.EmergencyRegistrationTime = &v
+}
+
+func (o EmergencyInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EmergencyInfo) ToMap() (map[string]any, error) {

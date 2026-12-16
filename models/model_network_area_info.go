@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NetworkAreaInfo type satisfies the MappedNullable interface at compile time
@@ -182,6 +182,14 @@ func (o *NetworkAreaInfo) HasTais() bool {
 // SetTais gets a reference to the given []Tai and assigns it to the Tais field.
 func (o *NetworkAreaInfo) SetTais(v []Tai) {
 	o.Tais = v
+}
+
+func (o NetworkAreaInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NetworkAreaInfo) ToMap() (map[string]any, error) {

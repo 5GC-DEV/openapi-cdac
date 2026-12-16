@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ExternalUnrelatedClass type satisfies the MappedNullable interface at compile time
@@ -145,6 +145,14 @@ func (o *ExternalUnrelatedClass) HasLcsClientGroupExternals() bool {
 // SetLcsClientGroupExternals gets a reference to the given []LcsClientGroupExternal and assigns it to the LcsClientGroupExternals field.
 func (o *ExternalUnrelatedClass) SetLcsClientGroupExternals(v []LcsClientGroupExternal) {
 	o.LcsClientGroupExternals = v
+}
+
+func (o ExternalUnrelatedClass) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ExternalUnrelatedClass) ToMap() (map[string]any, error) {

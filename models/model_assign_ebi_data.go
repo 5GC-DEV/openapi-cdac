@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AssignEbiData type satisfies the MappedNullable interface at compile time
@@ -29,7 +29,7 @@ var _ openapi.MappedNullable = &AssignEbiData{}
 
 // AssignEbiData Data within an EBI assignment request
 type AssignEbiData struct {
-	// Unsigned integer identifying a PDU session, within the range 0 to 255, as specified in  clause 11.2.3.1b, bits 1 to 8, of 3GPP TS 24.007. If the PDU Session ID is allocated by the  Core Network for UEs not supporting N1 mode, reserved range 64 to 95 is used. PDU Session ID  within the reserved range is only visible in the Core Network.
+	// Unsigned integer identifying a PDU session, within the range 0 to 255, as specified in clause 11.2.3.1b, bits 1 to 8, of 3GPP TS 24.007. If the PDU Session ID is allocated by the Core Network for UEs not supporting N1 mode, reserved range 64 to 95 is used. PDU Session ID within the reserved range is only visible in the Core Network.
 	PduSessionId    int32           `json:"pduSessionId" yaml:"pduSessionId"`
 	ArpList         []Arp           `json:"arpList,omitempty" yaml:"arpList,omitempty"`
 	ReleasedEbiList []int32         `json:"releasedEbiList,omitempty" yaml:"releasedEbiList,omitempty"`
@@ -205,6 +205,14 @@ func (o *AssignEbiData) HasModifiedEbiList() bool {
 // SetModifiedEbiList gets a reference to the given []EbiArpMapping and assigns it to the ModifiedEbiList field.
 func (o *AssignEbiData) SetModifiedEbiList(v []EbiArpMapping) {
 	o.ModifiedEbiList = v
+}
+
+func (o AssignEbiData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AssignEbiData) ToMap() (map[string]any, error) {

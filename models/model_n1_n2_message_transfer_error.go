@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N1N2MessageTransferError type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *N1N2MessageTransferError) HasErrInfo() bool {
 // SetErrInfo gets a reference to the given N1N2MsgTxfrErrDetail and assigns it to the ErrInfo field.
 func (o *N1N2MessageTransferError) SetErrInfo(v N1N2MsgTxfrErrDetail) {
 	o.ErrInfo = &v
+}
+
+func (o N1N2MessageTransferError) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N1N2MessageTransferError) ToMap() (map[string]any, error) {

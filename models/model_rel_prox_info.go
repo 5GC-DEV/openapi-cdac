@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RelProxInfo type satisfies the MappedNullable interface at compile time
@@ -226,6 +226,14 @@ func (o *RelProxInfo) HasTtcInfo() bool {
 // SetTtcInfo gets a reference to the given TimeToCollisionInfo and assigns it to the TtcInfo field.
 func (o *RelProxInfo) SetTtcInfo(v TimeToCollisionInfo) {
 	o.TtcInfo = &v
+}
+
+func (o RelProxInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RelProxInfo) ToMap() (map[string]any, error) {

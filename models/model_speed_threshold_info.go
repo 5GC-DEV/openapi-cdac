@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SpeedThresholdInfo type satisfies the MappedNullable interface at compile time
@@ -114,6 +114,14 @@ func (o *SpeedThresholdInfo) HasRatio() bool {
 // SetRatio gets a reference to the given int32 and assigns it to the Ratio field.
 func (o *SpeedThresholdInfo) SetRatio(v int32) {
 	o.Ratio = &v
+}
+
+func (o SpeedThresholdInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SpeedThresholdInfo) ToMap() (map[string]any, error) {

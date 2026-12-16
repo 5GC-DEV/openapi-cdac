@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the RuleSet type satisfies the MappedNullable interface at compile time
@@ -329,6 +329,14 @@ func (o *RuleSet) GetActionOk() (*RuleSetAction, bool) {
 // SetAction sets field value
 func (o *RuleSet) SetAction(v RuleSetAction) {
 	o.Action = v
+}
+
+func (o RuleSet) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o RuleSet) ToMap() (map[string]any, error) {

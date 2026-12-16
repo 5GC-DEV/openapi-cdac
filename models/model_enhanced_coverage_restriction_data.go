@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EnhancedCoverageRestrictionData type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *EnhancedCoverageRestrictionData) HasPlmnEcInfoList() bool {
 // SetPlmnEcInfoList gets a reference to the given []PlmnEcInfo and assigns it to the PlmnEcInfoList field.
 func (o *EnhancedCoverageRestrictionData) SetPlmnEcInfoList(v []PlmnEcInfo) {
 	o.PlmnEcInfoList = v
+}
+
+func (o EnhancedCoverageRestrictionData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EnhancedCoverageRestrictionData) ToMap() (map[string]any, error) {

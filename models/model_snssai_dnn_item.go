@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SnssaiDnnItem type satisfies the MappedNullable interface at compile time
@@ -29,8 +29,8 @@ var _ openapi.MappedNullable = &SnssaiDnnItem{}
 
 // SnssaiDnnItem Combination of S-NSSAIs and DNNs
 type SnssaiDnnItem struct {
-	SnssaiList []Snssai
-	DnnList    []string
+	SnssaiList []Snssai `json:"snssaiList,omitempty" yaml:"snssaiList,omitempty"`
+	DnnList    []string `json:"dnnList,omitempty" yaml:"dnnList,omitempty"`
 }
 
 // NewSnssaiDnnItem instantiates a new SnssaiDnnItem object
@@ -112,6 +112,14 @@ func (o *SnssaiDnnItem) HasDnnList() bool {
 // SetDnnList gets a reference to the given []string and assigns it to the DnnList field.
 func (o *SnssaiDnnItem) SetDnnList(v []string) {
 	o.DnnList = v
+}
+
+func (o SnssaiDnnItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SnssaiDnnItem) ToMap() (map[string]any, error) {

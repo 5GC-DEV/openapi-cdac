@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AnchorSmfFeatures type satisfies the MappedNullable interface at compile time
@@ -79,6 +79,14 @@ func (o *AnchorSmfFeatures) HasPsetrSupportInd() bool {
 // SetPsetrSupportInd gets a reference to the given bool and assigns it to the PsetrSupportInd field.
 func (o *AnchorSmfFeatures) SetPsetrSupportInd(v bool) {
 	o.PsetrSupportInd = &v
+}
+
+func (o AnchorSmfFeatures) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AnchorSmfFeatures) ToMap() (map[string]any, error) {

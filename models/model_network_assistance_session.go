@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NetworkAssistanceSession type satisfies the MappedNullable interface at compile time
@@ -293,6 +293,14 @@ func (o *NetworkAssistanceSession) HasNotficationURL() bool {
 // SetNotficationURL gets a reference to the given string and assigns it to the NotficationURL field.
 func (o *NetworkAssistanceSession) SetNotficationURL(v string) {
 	o.NotficationURL = &v
+}
+
+func (o NetworkAssistanceSession) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NetworkAssistanceSession) ToMap() (map[string]any, error) {

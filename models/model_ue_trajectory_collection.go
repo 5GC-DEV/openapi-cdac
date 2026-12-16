@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UeTrajectoryCollection type satisfies the MappedNullable interface at compile time
@@ -100,6 +100,14 @@ func (o *UeTrajectoryCollection) GetLocAreaOk() (*LocationArea5G, bool) {
 // SetLocArea sets field value
 func (o *UeTrajectoryCollection) SetLocArea(v LocationArea5G) {
 	o.LocArea = v
+}
+
+func (o UeTrajectoryCollection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UeTrajectoryCollection) ToMap() (map[string]any, error) {

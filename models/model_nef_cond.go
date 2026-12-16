@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NefCond type satisfies the MappedNullable interface at compile time
@@ -270,6 +270,14 @@ func (o *NefCond) HasServedFqdnList() bool {
 // SetServedFqdnList gets a reference to the given []string and assigns it to the ServedFqdnList field.
 func (o *NefCond) SetServedFqdnList(v []string) {
 	o.ServedFqdnList = v
+}
+
+func (o NefCond) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NefCond) ToMap() (map[string]any, error) {

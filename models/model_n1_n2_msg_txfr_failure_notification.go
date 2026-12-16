@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the N1N2MsgTxfrFailureNotification type satisfies the MappedNullable interface at compile time
@@ -133,6 +133,14 @@ func (o *N1N2MsgTxfrFailureNotification) HasRetryAfter() bool {
 // SetRetryAfter gets a reference to the given int32 and assigns it to the RetryAfter field.
 func (o *N1N2MsgTxfrFailureNotification) SetRetryAfter(v int32) {
 	o.RetryAfter = &v
+}
+
+func (o N1N2MsgTxfrFailureNotification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o N1N2MsgTxfrFailureNotification) ToMap() (map[string]any, error) {

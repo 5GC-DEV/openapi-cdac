@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TscaiInputContainer type satisfies the MappedNullable interface at compile time
@@ -260,6 +260,14 @@ func (o *TscaiInputContainer) SetPeriodicityRangeNil() {
 // UnsetPeriodicityRange ensures that no value is present for PeriodicityRange, not even an explicit nil
 func (o *TscaiInputContainer) UnsetPeriodicityRange() {
 	o.PeriodicityRange.Unset()
+}
+
+func (o TscaiInputContainer) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TscaiInputContainer) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the EutraLocation type satisfies the MappedNullable interface at compile time
@@ -398,6 +398,14 @@ func (o *EutraLocation) SetGlobalENbIdNil() {
 // UnsetGlobalENbId ensures that no value is present for GlobalENbId, not even an explicit nil
 func (o *EutraLocation) UnsetGlobalENbId() {
 	o.GlobalENbId.Unset()
+}
+
+func (o EutraLocation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o EutraLocation) ToMap() (map[string]any, error) {

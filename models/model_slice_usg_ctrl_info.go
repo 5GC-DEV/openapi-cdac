@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SliceUsgCtrlInfo type satisfies the MappedNullable interface at compile time
@@ -117,6 +117,14 @@ func (o *SliceUsgCtrlInfo) SetDeregInactivTimerNil() {
 // UnsetDeregInactivTimer ensures that no value is present for DeregInactivTimer, not even an explicit nil
 func (o *SliceUsgCtrlInfo) UnsetDeregInactivTimer() {
 	o.DeregInactivTimer.Unset()
+}
+
+func (o SliceUsgCtrlInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SliceUsgCtrlInfo) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the UnrelatedClass type satisfies the MappedNullable interface at compile time
@@ -138,6 +138,14 @@ func (o *UnrelatedClass) HasServiceTypeUnrelatedClasses() bool {
 // SetServiceTypeUnrelatedClasses gets a reference to the given []ServiceTypeUnrelatedClass and assigns it to the ServiceTypeUnrelatedClasses field.
 func (o *UnrelatedClass) SetServiceTypeUnrelatedClasses(v []ServiceTypeUnrelatedClass) {
 	o.ServiceTypeUnrelatedClasses = v
+}
+
+func (o UnrelatedClass) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o UnrelatedClass) ToMap() (map[string]any, error) {

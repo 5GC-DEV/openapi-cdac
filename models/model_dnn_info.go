@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DnnInfo type satisfies the MappedNullable interface at compile time
@@ -340,6 +340,14 @@ func (o *DnnInfo) HasHrSboAllowed() bool {
 // SetHrSboAllowed gets a reference to the given bool and assigns it to the HrSboAllowed field.
 func (o *DnnInfo) SetHrSboAllowed(v bool) {
 	o.HrSboAllowed = &v
+}
+
+func (o DnnInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DnnInfo) ToMap() (map[string]any, error) {

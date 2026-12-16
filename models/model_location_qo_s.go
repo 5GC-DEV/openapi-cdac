@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the LocationQoS type satisfies the MappedNullable interface at compile time
@@ -246,6 +246,14 @@ func (o *LocationQoS) HasLcsQosClass() bool {
 // SetLcsQosClass gets a reference to the given LcsQosClass and assigns it to the LcsQosClass field.
 func (o *LocationQoS) SetLcsQosClass(v LcsQosClass) {
 	o.LcsQosClass = &v
+}
+
+func (o LocationQoS) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o LocationQoS) ToMap() (map[string]any, error) {

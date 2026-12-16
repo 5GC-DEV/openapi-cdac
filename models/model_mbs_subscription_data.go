@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MbsSubscriptionData type satisfies the MappedNullable interface at compile time
@@ -149,6 +149,14 @@ func (o *MbsSubscriptionData) HasUeMbsAssistanceInfo() bool {
 // SetUeMbsAssistanceInfo gets a reference to the given []MbsSessionId and assigns it to the UeMbsAssistanceInfo field.
 func (o *MbsSubscriptionData) SetUeMbsAssistanceInfo(v []MbsSessionId) {
 	o.UeMbsAssistanceInfo = v
+}
+
+func (o MbsSubscriptionData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MbsSubscriptionData) ToMap() (map[string]any, error) {

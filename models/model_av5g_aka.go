@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the Av5gAka type satisfies the MappedNullable interface at compile time
@@ -125,6 +125,14 @@ func (o *Av5gAka) GetAutnOk() (*string, bool) {
 // SetAutn sets field value
 func (o *Av5gAka) SetAutn(v string) {
 	o.Autn = v
+}
+
+func (o Av5gAka) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o Av5gAka) ToMap() (map[string]any, error) {

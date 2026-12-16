@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SeppInfo type satisfies the MappedNullable interface at compile time
@@ -213,6 +213,14 @@ func (o *SeppInfo) HasN32Purposes() bool {
 // SetN32Purposes gets a reference to the given []N32Purpose and assigns it to the N32Purposes field.
 func (o *SeppInfo) SetN32Purposes(v []N32Purpose) {
 	o.N32Purposes = v
+}
+
+func (o SeppInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SeppInfo) ToMap() (map[string]any, error) {

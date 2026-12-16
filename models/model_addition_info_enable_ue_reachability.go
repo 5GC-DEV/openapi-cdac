@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AdditionInfoEnableUeReachability type satisfies the MappedNullable interface at compile time
@@ -80,6 +80,14 @@ func (o *AdditionInfoEnableUeReachability) HasMaxWaitingTime() bool {
 // SetMaxWaitingTime gets a reference to the given int32 and assigns it to the MaxWaitingTime field.
 func (o *AdditionInfoEnableUeReachability) SetMaxWaitingTime(v int32) {
 	o.MaxWaitingTime = &v
+}
+
+func (o AdditionInfoEnableUeReachability) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AdditionInfoEnableUeReachability) ToMap() (map[string]any, error) {

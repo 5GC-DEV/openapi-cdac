@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QoEMetricsEventAllOfMetrics type satisfies the MappedNullable interface at compile time
@@ -107,6 +107,14 @@ func (o *QoEMetricsEventAllOfMetrics) HasValue() bool {
 // SetValue gets a reference to the given any and assigns it to the Value field.
 func (o *QoEMetricsEventAllOfMetrics) SetValue(v any) {
 	o.Value = v
+}
+
+func (o QoEMetricsEventAllOfMetrics) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QoEMetricsEventAllOfMetrics) ToMap() (map[string]any, error) {

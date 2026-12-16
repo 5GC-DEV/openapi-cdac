@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MsQoeMetricsCollection type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *MsQoeMetricsCollection) GetMsQoeMetricsOk() ([]string, bool) {
 // SetMsQoeMetrics sets field value
 func (o *MsQoeMetricsCollection) SetMsQoeMetrics(v []string) {
 	o.MsQoeMetrics = v
+}
+
+func (o MsQoeMetricsCollection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MsQoeMetricsCollection) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SpatialValidityCond type satisfies the MappedNullable interface at compile time
@@ -145,6 +145,14 @@ func (o *SpatialValidityCond) HasGeographicalServiceArea() bool {
 // SetGeographicalServiceArea gets a reference to the given GeoServiceArea and assigns it to the GeographicalServiceArea field.
 func (o *SpatialValidityCond) SetGeographicalServiceArea(v GeoServiceArea) {
 	o.GeographicalServiceArea = &v
+}
+
+func (o SpatialValidityCond) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SpatialValidityCond) ToMap() (map[string]any, error) {

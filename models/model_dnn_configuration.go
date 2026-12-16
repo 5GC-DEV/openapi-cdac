@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DnnConfiguration type satisfies the MappedNullable interface at compile time
@@ -52,7 +52,7 @@ type DnnConfiguration struct {
 	DnAaaAddress             NullableIpAddress `json:"dnAaaAddress" yaml:"dnAaaAddress,omitempty"`
 	AdditionalDnAaaAddresses []IpAddress       `json:"additionalDnAaaAddresses,omitempty" yaml:"additionalDnAaaAddresses,omitempty"`
 	// Fully Qualified Domain Name
-	DnAaaFqdn                            *string                   `json:"dnAaaFqdn,omitempty" yaml:"dnAaaFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\\\.)+[A-Za-z]{2,63}\\\\.?$"`
+	DnAaaFqdn                            *string                   `json:"dnAaaFqdn,omitempty" yaml:"dnAaaFqdn,omitempty" validate:"regexp=^([0-9A-Za-z]([-0-9A-Za-z]{0,61}[0-9A-Za-z])?\\.)+[A-Za-z]{2,63}\\.?$"`
 	IptvAccCtrlInfo                      *string                   `json:"iptvAccCtrlInfo,omitempty" yaml:"iptvAccCtrlInfo,omitempty"`
 	Ipv4Index                            *IpIndex                  `json:"ipv4Index,omitempty" yaml:"ipv4Index,omitempty"`
 	Ipv6Index                            *IpIndex                  `json:"ipv6Index,omitempty" yaml:"ipv6Index,omitempty"`
@@ -1198,6 +1198,14 @@ func (o *DnnConfiguration) HasHrSboAuthorized() bool {
 // SetHrSboAuthorized gets a reference to the given bool and assigns it to the HrSboAuthorized field.
 func (o *DnnConfiguration) SetHrSboAuthorized(v bool) {
 	o.HrSboAuthorized = &v
+}
+
+func (o DnnConfiguration) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DnnConfiguration) ToMap() (map[string]any, error) {

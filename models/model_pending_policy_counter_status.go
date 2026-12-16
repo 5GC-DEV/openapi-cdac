@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PendingPolicyCounterStatus type satisfies the MappedNullable interface at compile time
@@ -101,6 +101,14 @@ func (o *PendingPolicyCounterStatus) GetActivationTimeOk() (*time.Time, bool) {
 // SetActivationTime sets field value
 func (o *PendingPolicyCounterStatus) SetActivationTime(v time.Time) {
 	o.ActivationTime = v
+}
+
+func (o PendingPolicyCounterStatus) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PendingPolicyCounterStatus) ToMap() (map[string]any, error) {

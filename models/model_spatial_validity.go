@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SpatialValidity type satisfies the MappedNullable interface at compile time
@@ -73,6 +73,14 @@ func (o *SpatialValidity) GetPresenceInfoListOk() (*map[string]PresenceInfo, boo
 // SetPresenceInfoList sets field value
 func (o *SpatialValidity) SetPresenceInfoList(v map[string]PresenceInfo) {
 	o.PresenceInfoList = v
+}
+
+func (o SpatialValidity) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SpatialValidity) ToMap() (map[string]any, error) {

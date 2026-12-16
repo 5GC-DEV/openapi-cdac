@@ -21,13 +21,13 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the TrafficControlData type satisfies the MappedNullable interface at compile time
 var _ openapi.MappedNullable = &TrafficControlData{}
 
-// TrafficControlData Contains parameters determining how flows associated with a PCC Rule are treated (e.g.  blocked, redirected, etc).
+// TrafficControlData Contains parameters determining how flows associated with a PCC Rule are treated (e.g. blocked, redirected, etc).
 type TrafficControlData struct {
 	// Univocally identifies the traffic control policy data within a PDU session.
 	TcId            string                 `json:"tcId" yaml:"tcId"`
@@ -51,7 +51,7 @@ type TrafficControlData struct {
 	EasIpReplaceInfos []EasIpReplacementInfo         `json:"easIpReplaceInfos,omitempty" yaml:"easIpReplaceInfos,omitempty"`
 	TraffCorreInd     *bool                          `json:"traffCorreInd,omitempty" yaml:"traffCorreInd,omitempty"`
 	TfcCorreInfo      NullableTrafficCorrelationInfo `json:"tfcCorreInfo" yaml:"tfcCorreInfo,omitempty"`
-	// Indicates whether simultaneous connectivity should be temporarily maintained for the  source and target PSA.
+	// Indicates whether simultaneous connectivity should be temporarily maintained for the source and target PSA.
 	SimConnInd *bool `json:"simConnInd,omitempty" yaml:"simConnInd,omitempty"`
 	// indicating a time in seconds.
 	SimConnTerm    *int32                  `json:"simConnTerm,omitempty" yaml:"simConnTerm,omitempty"`
@@ -911,6 +911,14 @@ func (o *TrafficControlData) HasDatEndMarkInd() bool {
 // SetDatEndMarkInd gets a reference to the given bool and assigns it to the DatEndMarkInd field.
 func (o *TrafficControlData) SetDatEndMarkInd(v bool) {
 	o.DatEndMarkInd = &v
+}
+
+func (o TrafficControlData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o TrafficControlData) ToMap() (map[string]any, error) {

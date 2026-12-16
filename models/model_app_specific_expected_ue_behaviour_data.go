@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AppSpecificExpectedUeBehaviourData type satisfies the MappedNullable interface at compile time
@@ -31,14 +31,14 @@ var _ openapi.MappedNullable = &AppSpecificExpectedUeBehaviourData{}
 // AppSpecificExpectedUeBehaviourData struct for AppSpecificExpectedUeBehaviourData
 type AppSpecificExpectedUeBehaviourData struct {
 	// String providing an application identifier.
-	AppId          *string
-	TrafficFilters []FlowInfo
+	AppId          *string    `json:"appId,omitempty" yaml:"appId,omitempty"`
+	TrafficFilters []FlowInfo `json:"trafficFilters,omitempty" yaml:"trafficFilters,omitempty"`
 	// indicating a time in seconds.
-	ExpectedInactivityTime *int32
+	ExpectedInactivityTime *int32 `json:"expectedInactivityTime,omitempty" yaml:"expectedInactivityTime,omitempty"`
 	// string with format 'date-time' as defined in OpenAPI.
-	ValidityTime    *time.Time
-	ConfidenceLevel *string
-	AccuracyLevel   *string
+	ValidityTime    *time.Time `json:"validityTime,omitempty" yaml:"validityTime,omitempty"`
+	ConfidenceLevel *string    `json:"confidenceLevel,omitempty" yaml:"confidenceLevel,omitempty" validate:"regexp=^[0]\\.[0-9]{2}$|^1\\.00$"`
+	AccuracyLevel   *string    `json:"accuracyLevel,omitempty" yaml:"accuracyLevel,omitempty" validate:"regexp=^[0]\\.[0-9]{2}$|^1\\.00$"`
 }
 
 // NewAppSpecificExpectedUeBehaviourData instantiates a new AppSpecificExpectedUeBehaviourData object
@@ -248,6 +248,14 @@ func (o *AppSpecificExpectedUeBehaviourData) HasAccuracyLevel() bool {
 // SetAccuracyLevel gets a reference to the given string and assigns it to the AccuracyLevel field.
 func (o *AppSpecificExpectedUeBehaviourData) SetAccuracyLevel(v string) {
 	o.AccuracyLevel = &v
+}
+
+func (o AppSpecificExpectedUeBehaviourData) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AppSpecificExpectedUeBehaviourData) ToMap() (map[string]any, error) {

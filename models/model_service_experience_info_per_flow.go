@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ServiceExperienceInfoPerFlow type satisfies the MappedNullable interface at compile time
@@ -212,6 +212,14 @@ func (o *ServiceExperienceInfoPerFlow) HasEthTrafficFilter() bool {
 // SetEthTrafficFilter gets a reference to the given EthFlowDescription and assigns it to the EthTrafficFilter field.
 func (o *ServiceExperienceInfoPerFlow) SetEthTrafficFilter(v EthFlowDescription) {
 	o.EthTrafficFilter = &v
+}
+
+func (o ServiceExperienceInfoPerFlow) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ServiceExperienceInfoPerFlow) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the SnssaiUpfInfoItem type satisfies the MappedNullable interface at compile time
@@ -29,11 +29,11 @@ var _ openapi.MappedNullable = &SnssaiUpfInfoItem{}
 
 // SnssaiUpfInfoItem Set of parameters supported by UPF for a given S-NSSAI
 type SnssaiUpfInfoItem struct {
-	SNssai               Snssai
-	DnnUpfInfoList       []DnnUpfInfoItem
-	RedundantTransport   *bool
-	InterfaceUpfInfoList []InterfaceUpfInfoItem
-	DnnUpfInfoListId     *int32
+	SNssai               Snssai                 `json:"sNssai" yaml:"sNssai"`
+	DnnUpfInfoList       []DnnUpfInfoItem       `json:"dnnUpfInfoList,omitempty" yaml:"dnnUpfInfoList,omitempty"`
+	RedundantTransport   *bool                  `json:"redundantTransport,omitempty" yaml:"redundantTransport,omitempty"`
+	InterfaceUpfInfoList []InterfaceUpfInfoItem `json:"interfaceUpfInfoList,omitempty" yaml:"interfaceUpfInfoList,omitempty"`
+	DnnUpfInfoListId     *int32                 `json:"dnnUpfInfoListId,omitempty" yaml:"dnnUpfInfoListId,omitempty"`
 }
 
 // NewSnssaiUpfInfoItem instantiates a new SnssaiUpfInfoItem object
@@ -205,6 +205,14 @@ func (o *SnssaiUpfInfoItem) HasDnnUpfInfoListId() bool {
 // SetDnnUpfInfoListId gets a reference to the given int32 and assigns it to the DnnUpfInfoListId field.
 func (o *SnssaiUpfInfoItem) SetDnnUpfInfoListId(v int32) {
 	o.DnnUpfInfoListId = &v
+}
+
+func (o SnssaiUpfInfoItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o SnssaiUpfInfoItem) ToMap() (map[string]any, error) {

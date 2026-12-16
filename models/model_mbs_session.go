@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MbsSession type satisfies the MappedNullable interface at compile time
@@ -108,6 +108,14 @@ func (o *MbsSession) HasMbsAreaSessions() bool {
 // SetMbsAreaSessions gets a reference to the given map[string]MbsServiceAreaInfo and assigns it to the MbsAreaSessions field.
 func (o *MbsSession) SetMbsAreaSessions(v map[string]MbsServiceAreaInfo) {
 	o.MbsAreaSessions = &v
+}
+
+func (o MbsSession) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MbsSession) ToMap() (map[string]any, error) {

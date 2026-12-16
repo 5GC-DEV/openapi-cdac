@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QosFlowInfo type satisfies the MappedNullable interface at compile time
@@ -208,6 +208,14 @@ func (o *QosFlowInfo) HasDlDataSize() bool {
 // SetDlDataSize gets a reference to the given int32 and assigns it to the DlDataSize field.
 func (o *QosFlowInfo) SetDlDataSize(v int32) {
 	o.DlDataSize = &v
+}
+
+func (o QosFlowInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QosFlowInfo) ToMap() (map[string]any, error) {

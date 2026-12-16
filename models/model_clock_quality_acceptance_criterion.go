@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the ClockQualityAcceptanceCriterion type satisfies the MappedNullable interface at compile time
@@ -145,6 +145,14 @@ func (o *ClockQualityAcceptanceCriterion) HasParentTimeSource() bool {
 // SetParentTimeSource gets a reference to the given []TimeSource and assigns it to the ParentTimeSource field.
 func (o *ClockQualityAcceptanceCriterion) SetParentTimeSource(v []TimeSource) {
 	o.ParentTimeSource = v
+}
+
+func (o ClockQualityAcceptanceCriterion) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o ClockQualityAcceptanceCriterion) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DatalinkReportingConfiguration type satisfies the MappedNullable interface at compile time
@@ -179,6 +179,14 @@ func (o *DatalinkReportingConfiguration) HasDddStatusList() bool {
 // SetDddStatusList gets a reference to the given []DlDataDeliveryStatus and assigns it to the DddStatusList field.
 func (o *DatalinkReportingConfiguration) SetDddStatusList(v []DlDataDeliveryStatus) {
 	o.DddStatusList = v
+}
+
+func (o DatalinkReportingConfiguration) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DatalinkReportingConfiguration) ToMap() (map[string]any, error) {

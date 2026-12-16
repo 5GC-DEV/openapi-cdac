@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the OutOfCreditInformation type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *OutOfCreditInformation) HasFlows() bool {
 // SetFlows gets a reference to the given []Flows and assigns it to the Flows field.
 func (o *OutOfCreditInformation) SetFlows(v []Flows) {
 	o.Flows = v
+}
+
+func (o OutOfCreditInformation) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o OutOfCreditInformation) ToMap() (map[string]any, error) {

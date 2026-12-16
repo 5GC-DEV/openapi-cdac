@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MsConsumptionCollection type satisfies the MappedNullable interface at compile time
@@ -72,6 +72,14 @@ func (o *MsConsumptionCollection) GetMsConsumpsOk() ([]string, bool) {
 // SetMsConsumps sets field value
 func (o *MsConsumptionCollection) SetMsConsumps(v []string) {
 	o.MsConsumps = v
+}
+
+func (o MsConsumptionCollection) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MsConsumptionCollection) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the DnaiEasMapping type satisfies the MappedNullable interface at compile time
@@ -73,6 +73,14 @@ func (o *DnaiEasMapping) GetDnaiEasInfosOk() ([]DnaiEasInfo, bool) {
 // SetDnaiEasInfos sets field value
 func (o *DnaiEasMapping) SetDnaiEasInfos(v []DnaiEasInfo) {
 	o.DnaiEasInfos = v
+}
+
+func (o DnaiEasMapping) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o DnaiEasMapping) ToMap() (map[string]any, error) {

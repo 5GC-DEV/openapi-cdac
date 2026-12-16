@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the PruExistenceInfo type satisfies the MappedNullable interface at compile time
@@ -112,6 +112,14 @@ func (o *PruExistenceInfo) HasTaiRangeList() bool {
 // SetTaiRangeList gets a reference to the given []TaiRange and assigns it to the TaiRangeList field.
 func (o *PruExistenceInfo) SetTaiRangeList(v []TaiRange) {
 	o.TaiRangeList = v
+}
+
+func (o PruExistenceInfo) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o PruExistenceInfo) ToMap() (map[string]any, error) {

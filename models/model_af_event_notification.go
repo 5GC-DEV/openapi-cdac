@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the AfEventNotification type satisfies the MappedNullable interface at compile time
@@ -139,6 +139,14 @@ func (o *AfEventNotification) HasRetryAfter() bool {
 // SetRetryAfter gets a reference to the given int32 and assigns it to the RetryAfter field.
 func (o *AfEventNotification) SetRetryAfter(v int32) {
 	o.RetryAfter = &v
+}
+
+func (o AfEventNotification) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o AfEventNotification) ToMap() (map[string]any, error) {

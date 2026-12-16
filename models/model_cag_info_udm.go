@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the CagInfoUdm type satisfies the MappedNullable interface at compile time
@@ -105,6 +105,14 @@ func (o *CagInfoUdm) HasCagOnlyIndicator() bool {
 // SetCagOnlyIndicator gets a reference to the given bool and assigns it to the CagOnlyIndicator field.
 func (o *CagInfoUdm) SetCagOnlyIndicator(v bool) {
 	o.CagOnlyIndicator = &v
+}
+
+func (o CagInfoUdm) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o CagInfoUdm) ToMap() (map[string]any, error) {

@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the MmeCapabilities type satisfies the MappedNullable interface at compile time
@@ -157,6 +157,14 @@ func (o *MmeCapabilities) HasUpipSupported() bool {
 // SetUpipSupported gets a reference to the given bool and assigns it to the UpipSupported field.
 func (o *MmeCapabilities) SetUpipSupported(v bool) {
 	o.UpipSupported = &v
+}
+
+func (o MmeCapabilities) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o MmeCapabilities) ToMap() (map[string]any, error) {

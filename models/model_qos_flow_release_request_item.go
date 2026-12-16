@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the QosFlowReleaseRequestItem type satisfies the MappedNullable interface at compile time
@@ -141,6 +141,14 @@ func (o *QosFlowReleaseRequestItem) HasQosFlowDescription() bool {
 // SetQosFlowDescription gets a reference to the given string and assigns it to the QosFlowDescription field.
 func (o *QosFlowReleaseRequestItem) SetQosFlowDescription(v string) {
 	o.QosFlowDescription = &v
+}
+
+func (o QosFlowReleaseRequestItem) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o QosFlowReleaseRequestItem) ToMap() (map[string]any, error) {

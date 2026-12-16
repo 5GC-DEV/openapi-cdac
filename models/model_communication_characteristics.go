@@ -21,7 +21,7 @@ package models
 import (
 	"encoding/json"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the CommunicationCharacteristics type satisfies the MappedNullable interface at compile time
@@ -310,6 +310,14 @@ func (o *CommunicationCharacteristics) SetPpMaximumLatencyNil() {
 // UnsetPpMaximumLatency ensures that no value is present for PpMaximumLatency, not even an explicit nil
 func (o *CommunicationCharacteristics) UnsetPpMaximumLatency() {
 	o.PpMaximumLatency.Unset()
+}
+
+func (o CommunicationCharacteristics) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o CommunicationCharacteristics) ToMap() (map[string]any, error) {

@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // checks if the NonUeN2MessageTransferRequest type satisfies the MappedNullable interface at compile time
@@ -113,6 +113,14 @@ func (o *NonUeN2MessageTransferRequest) HasBinaryDataN2Information() bool {
 // SetBinaryDataN2Information gets a reference to the given *os.File and assigns it to the BinaryDataN2Information field.
 func (o *NonUeN2MessageTransferRequest) SetBinaryDataN2Information(v *os.File) {
 	o.BinaryDataN2Information = &v
+}
+
+func (o NonUeN2MessageTransferRequest) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
 }
 
 func (o NonUeN2MessageTransferRequest) ToMap() (map[string]any, error) {
