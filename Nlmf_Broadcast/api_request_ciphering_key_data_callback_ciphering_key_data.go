@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type RequestCipheringKeyDataCallbackCipheringKeyDataAPI interface {
@@ -57,6 +57,11 @@ type ApiCipheringKeyDataPostRequest struct {
 func (r ApiCipheringKeyDataPostRequest) CipheringKeyInfo(cipheringKeyInfo models.CipheringKeyInfo) ApiCipheringKeyDataPostRequest {
 	r.cipheringKeyInfo = &cipheringKeyInfo
 	return r
+}
+
+// GetCipheringKeyInfo returns the cipheringKeyInfo set with CipheringKeyInfo, or nil if it was not set.
+func (r ApiCipheringKeyDataPostRequest) GetCipheringKeyInfo() *models.CipheringKeyInfo {
+	return r.cipheringKeyInfo
 }
 
 func (r ApiCipheringKeyDataPostRequest) Execute() (*models.CipheringKeyResponse, *http.Response, error) {

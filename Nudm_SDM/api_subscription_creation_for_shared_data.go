@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SubscriptionCreationForSharedDataAPI interface {
@@ -56,6 +56,11 @@ type ApiSubscribeToSharedDataRequest struct {
 func (r ApiSubscribeToSharedDataRequest) SdmSubscription(sdmSubscription models.SdmSubscription) ApiSubscribeToSharedDataRequest {
 	r.sdmSubscription = &sdmSubscription
 	return r
+}
+
+// GetSdmSubscription returns the sdmSubscription set with SdmSubscription, or nil if it was not set.
+func (r ApiSubscribeToSharedDataRequest) GetSdmSubscription() *models.SdmSubscription {
+	return r.sdmSubscription
 }
 
 func (r ApiSubscribeToSharedDataRequest) Execute() (*models.SdmSubscription, *http.Response, error) {

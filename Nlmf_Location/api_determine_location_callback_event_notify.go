@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type DetermineLocationCallbackEventNotifyAPI interface {
@@ -56,6 +56,11 @@ type ApiEventNotifyPostRequest struct {
 func (r ApiEventNotifyPostRequest) EventNotifyDataExt(eventNotifyDataExt models.EventNotifyDataExt) ApiEventNotifyPostRequest {
 	r.eventNotifyDataExt = &eventNotifyDataExt
 	return r
+}
+
+// GetEventNotifyDataExt returns the eventNotifyDataExt set with EventNotifyDataExt, or nil if it was not set.
+func (r ApiEventNotifyPostRequest) GetEventNotifyDataExt() *models.EventNotifyDataExt {
+	return r.eventNotifyDataExt
 }
 
 func (r ApiEventNotifyPostRequest) Execute() (*http.Response, error) {

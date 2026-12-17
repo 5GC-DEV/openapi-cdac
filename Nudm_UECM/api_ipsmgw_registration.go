@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IPSMGWRegistrationAPI interface {
@@ -59,6 +59,11 @@ type ApiIpSmGwRegistrationRequest struct {
 func (r ApiIpSmGwRegistrationRequest) IpSmGwRegistration(ipSmGwRegistration models.IpSmGwRegistration) ApiIpSmGwRegistrationRequest {
 	r.ipSmGwRegistration = &ipSmGwRegistration
 	return r
+}
+
+// GetIpSmGwRegistration returns the ipSmGwRegistration set with IpSmGwRegistration, or nil if it was not set.
+func (r ApiIpSmGwRegistrationRequest) GetIpSmGwRegistration() *models.IpSmGwRegistration {
+	return r.ipSmGwRegistration
 }
 
 func (r ApiIpSmGwRegistrationRequest) Execute() (*models.IpSmGwRegistration, *http.Response, error) {

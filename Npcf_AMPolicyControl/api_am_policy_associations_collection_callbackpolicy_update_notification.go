@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type AMPolicyAssociationsCollectionCallbackpolicyUpdateNotificationAPI interface {
@@ -56,6 +56,11 @@ type ApiPolicyUpdateNotificationUpdatePostRequest struct {
 func (r ApiPolicyUpdateNotificationUpdatePostRequest) PolicyUpdate(policyUpdate models.PolicyUpdate) ApiPolicyUpdateNotificationUpdatePostRequest {
 	r.policyUpdate = &policyUpdate
 	return r
+}
+
+// GetPolicyUpdate returns the policyUpdate set with PolicyUpdate, or nil if it was not set.
+func (r ApiPolicyUpdateNotificationUpdatePostRequest) GetPolicyUpdate() *models.PolicyUpdate {
+	return r.policyUpdate
 }
 
 func (r ApiPolicyUpdateNotificationUpdatePostRequest) Execute() (*models.AmRequestedValueRep, *http.Response, error) {

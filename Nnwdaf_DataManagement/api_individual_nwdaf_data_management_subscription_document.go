@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualNWDAFDataManagementSubscriptionDocumentAPI interface {
@@ -270,6 +270,11 @@ type ApiUpdateNWDAFDataSubscriptionRequest struct {
 func (r ApiUpdateNWDAFDataSubscriptionRequest) NnwdafDataManagementSubsc(nnwdafDataManagementSubsc models.NnwdafDataManagementSubsc) ApiUpdateNWDAFDataSubscriptionRequest {
 	r.nnwdafDataManagementSubsc = &nnwdafDataManagementSubsc
 	return r
+}
+
+// GetNnwdafDataManagementSubsc returns the nnwdafDataManagementSubsc set with NnwdafDataManagementSubsc, or nil if it was not set.
+func (r ApiUpdateNWDAFDataSubscriptionRequest) GetNnwdafDataManagementSubsc() *models.NnwdafDataManagementSubsc {
+	return r.nnwdafDataManagementSubsc
 }
 
 func (r ApiUpdateNWDAFDataSubscriptionRequest) Execute() (*models.NnwdafDataManagementSubsc, *http.Response, error) {

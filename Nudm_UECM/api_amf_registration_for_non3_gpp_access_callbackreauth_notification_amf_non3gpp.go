@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type AMFRegistrationForNon3GPPAccessCallbackreauthNotificationAmfNon3gppAPI interface {
@@ -55,6 +55,11 @@ type ApiReauthNotificationAmfNon3gppRequestBodyReauthNotifyCallbackUriPostReques
 func (r ApiReauthNotificationAmfNon3gppRequestBodyReauthNotifyCallbackUriPostRequest) ReauthNotificationInfo(reauthNotificationInfo models.ReauthNotificationInfo) ApiReauthNotificationAmfNon3gppRequestBodyReauthNotifyCallbackUriPostRequest {
 	r.reauthNotificationInfo = &reauthNotificationInfo
 	return r
+}
+
+// GetReauthNotificationInfo returns the reauthNotificationInfo set with ReauthNotificationInfo, or nil if it was not set.
+func (r ApiReauthNotificationAmfNon3gppRequestBodyReauthNotifyCallbackUriPostRequest) GetReauthNotificationInfo() *models.ReauthNotificationInfo {
+	return r.reauthNotificationInfo
 }
 
 func (r ApiReauthNotificationAmfNon3gppRequestBodyReauthNotifyCallbackUriPostRequest) Execute() (*http.Response, error) {

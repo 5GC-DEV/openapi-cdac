@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ApplicationEventSubscriptionCollectionCallbackAfEventExposureNotifAPI interface {
@@ -55,6 +55,11 @@ type ApiAfEventExposureNotifPostRequest struct {
 func (r ApiAfEventExposureNotifPostRequest) AfEventExposureNotif(afEventExposureNotif models.AfEventExposureNotif) ApiAfEventExposureNotifPostRequest {
 	r.afEventExposureNotif = &afEventExposureNotif
 	return r
+}
+
+// GetAfEventExposureNotif returns the afEventExposureNotif set with AfEventExposureNotif, or nil if it was not set.
+func (r ApiAfEventExposureNotifPostRequest) GetAfEventExposureNotif() *models.AfEventExposureNotif {
+	return r.afEventExposureNotif
 }
 
 func (r ApiAfEventExposureNotifPostRequest) Execute() (*http.Response, error) {

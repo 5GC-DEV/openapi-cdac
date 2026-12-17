@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type AccessAndMobilityPolicyDataDocumentAPI interface {
@@ -60,6 +60,11 @@ type ApiReadAccessAndMobilityPolicyDataRequest struct {
 func (r ApiReadAccessAndMobilityPolicyDataRequest) SuppFeat(suppFeat string) ApiReadAccessAndMobilityPolicyDataRequest {
 	r.suppFeat = &suppFeat
 	return r
+}
+
+// GetSuppFeat returns the suppFeat set with SuppFeat, or nil if it was not set.
+func (r ApiReadAccessAndMobilityPolicyDataRequest) GetSuppFeat() *string {
+	return r.suppFeat
 }
 
 func (r ApiReadAccessAndMobilityPolicyDataRequest) Execute() (*models.AmPolicyData, *http.Response, error) {

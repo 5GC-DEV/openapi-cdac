@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type UPSubscribeCallbackUPNotifyAPI interface {
@@ -56,6 +56,11 @@ type ApiUPNotifyPostRequest struct {
 func (r ApiUPNotifyPostRequest) UpNotifyData(upNotifyData models.UpNotifyData) ApiUPNotifyPostRequest {
 	r.upNotifyData = &upNotifyData
 	return r
+}
+
+// GetUpNotifyData returns the upNotifyData set with UpNotifyData, or nil if it was not set.
+func (r ApiUPNotifyPostRequest) GetUpNotifyData() *models.UpNotifyData {
+	return r.upNotifyData
 }
 
 func (r ApiUPNotifyPostRequest) Execute() (*http.Response, error) {

@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualAuthenticationStatusDocumentAPI interface {
@@ -60,6 +60,11 @@ type ApiCreateIndividualAuthenticationStatusRequest struct {
 func (r ApiCreateIndividualAuthenticationStatusRequest) AuthEvent(authEvent models.AuthEvent) ApiCreateIndividualAuthenticationStatusRequest {
 	r.authEvent = &authEvent
 	return r
+}
+
+// GetAuthEvent returns the authEvent set with AuthEvent, or nil if it was not set.
+func (r ApiCreateIndividualAuthenticationStatusRequest) GetAuthEvent() *models.AuthEvent {
+	return r.authEvent
 }
 
 func (r ApiCreateIndividualAuthenticationStatusRequest) Execute() (*http.Response, error) {

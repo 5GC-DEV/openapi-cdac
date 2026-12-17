@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMPoliciesCollectionAPI interface {
@@ -56,6 +56,11 @@ type ApiCreateSMPolicyRequest struct {
 func (r ApiCreateSMPolicyRequest) SmPolicyContextData(smPolicyContextData models.SmPolicyContextData) ApiCreateSMPolicyRequest {
 	r.smPolicyContextData = &smPolicyContextData
 	return r
+}
+
+// GetSmPolicyContextData returns the smPolicyContextData set with SmPolicyContextData, or nil if it was not set.
+func (r ApiCreateSMPolicyRequest) GetSmPolicyContextData() *models.SmPolicyContextData {
+	return r.smPolicyContextData
 }
 
 func (r ApiCreateSMPolicyRequest) Execute() (*models.SmPolicyDecision, *http.Response, error) {

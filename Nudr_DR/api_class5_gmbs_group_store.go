@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type Class5GMBSGroupStoreAPI interface {
@@ -57,6 +57,11 @@ type ApiQuery5GmbsGroupRequest struct {
 func (r ApiQuery5GmbsGroupRequest) Gpsis(gpsis []string) ApiQuery5GmbsGroupRequest {
 	r.gpsis = &gpsis
 	return r
+}
+
+// GetGpsis returns the gpsis set with Gpsis, or nil if it was not set.
+func (r ApiQuery5GmbsGroupRequest) GetGpsis() *[]string {
+	return r.gpsis
 }
 
 func (r ApiQuery5GmbsGroupRequest) Execute() (*map[string]models.MulticastMbsGroupMemb, *http.Response, error) {

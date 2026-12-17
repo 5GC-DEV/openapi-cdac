@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type Class5GVNGroupsInternalDocumentAPI interface {
@@ -57,6 +57,11 @@ type ApiQuery5GVnGroupInternalRequest struct {
 func (r ApiQuery5GVnGroupInternalRequest) InternalGroupIds(internalGroupIds []string) ApiQuery5GVnGroupInternalRequest {
 	r.internalGroupIds = &internalGroupIds
 	return r
+}
+
+// GetInternalGroupIds returns the internalGroupIds set with InternalGroupIds, or nil if it was not set.
+func (r ApiQuery5GVnGroupInternalRequest) GetInternalGroupIds() *[]string {
+	return r.internalGroupIds
 }
 
 func (r ApiQuery5GVnGroupInternalRequest) Execute() (*map[string]models.FiveGVnGroupConfiguration, *http.Response, error) {

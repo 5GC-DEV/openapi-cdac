@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SubscriptionCreationForSharedDataCallbackdatachangeNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiDatachangeNotificationRequestBodyCallbackReferencePostRequest struct {
 func (r ApiDatachangeNotificationRequestBodyCallbackReferencePostRequest) ModificationNotification(modificationNotification models.ModificationNotification) ApiDatachangeNotificationRequestBodyCallbackReferencePostRequest {
 	r.modificationNotification = &modificationNotification
 	return r
+}
+
+// GetModificationNotification returns the modificationNotification set with ModificationNotification, or nil if it was not set.
+func (r ApiDatachangeNotificationRequestBodyCallbackReferencePostRequest) GetModificationNotification() *models.ModificationNotification {
+	return r.modificationNotification
 }
 
 func (r ApiDatachangeNotificationRequestBodyCallbackReferencePostRequest) Execute() (*http.Response, error) {

@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ApplicationSessionsCollectionAPI interface {
@@ -57,6 +57,11 @@ type ApiPostAppSessionsRequest struct {
 func (r ApiPostAppSessionsRequest) AppSessionContext(appSessionContext models.AppSessionContext) ApiPostAppSessionsRequest {
 	r.appSessionContext = &appSessionContext
 	return r
+}
+
+// GetAppSessionContext returns the appSessionContext set with AppSessionContext, or nil if it was not set.
+func (r ApiPostAppSessionsRequest) GetAppSessionContext() *models.AppSessionContext {
+	return r.appSessionContext
 }
 
 func (r ApiPostAppSessionsRequest) Execute() (*models.AppSessionContext, *http.Response, error) {

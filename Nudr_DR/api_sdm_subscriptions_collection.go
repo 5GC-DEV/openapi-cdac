@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SDMSubscriptionsCollectionAPI interface {
@@ -72,6 +72,11 @@ type ApiCreateSdmSubscriptionsRequest struct {
 func (r ApiCreateSdmSubscriptionsRequest) SdmSubscription(sdmSubscription models.SdmSubscription) ApiCreateSdmSubscriptionsRequest {
 	r.sdmSubscription = &sdmSubscription
 	return r
+}
+
+// GetSdmSubscription returns the sdmSubscription set with SdmSubscription, or nil if it was not set.
+func (r ApiCreateSdmSubscriptionsRequest) GetSdmSubscription() *models.SdmSubscription {
+	return r.sdmSubscription
 }
 
 func (r ApiCreateSdmSubscriptionsRequest) Execute() (*models.SdmSubscription, *http.Response, error) {
@@ -306,6 +311,11 @@ type ApiQuerysdmsubscriptionsRequest struct {
 func (r ApiQuerysdmsubscriptionsRequest) SupportedFeatures(supportedFeatures string) ApiQuerysdmsubscriptionsRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiQuerysdmsubscriptionsRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiQuerysdmsubscriptionsRequest) Execute() ([]models.SdmSubscription, *http.Response, error) {

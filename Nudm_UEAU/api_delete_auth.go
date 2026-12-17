@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type DeleteAuthAPI interface {
@@ -60,6 +60,11 @@ type ApiDeleteAuthRequest struct {
 func (r ApiDeleteAuthRequest) AuthEvent(authEvent models.AuthEvent) ApiDeleteAuthRequest {
 	r.authEvent = &authEvent
 	return r
+}
+
+// GetAuthEvent returns the authEvent set with AuthEvent, or nil if it was not set.
+func (r ApiDeleteAuthRequest) GetAuthEvent() *models.AuthEvent {
+	return r.authEvent
 }
 
 func (r ApiDeleteAuthRequest) Execute() (*http.Response, error) {

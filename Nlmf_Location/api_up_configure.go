@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type UPConfigureAPI interface {
@@ -55,6 +55,11 @@ type ApiUpConfigRequest struct {
 func (r ApiUpConfigRequest) UpConfig(upConfig models.UpConfig) ApiUpConfigRequest {
 	r.upConfig = &upConfig
 	return r
+}
+
+// GetUpConfig returns the upConfig set with UpConfig, or nil if it was not set.
+func (r ApiUpConfigRequest) GetUpConfig() *models.UpConfig {
+	return r.upConfig
 }
 
 func (r ApiUpConfigRequest) Execute() (*http.Response, error) {

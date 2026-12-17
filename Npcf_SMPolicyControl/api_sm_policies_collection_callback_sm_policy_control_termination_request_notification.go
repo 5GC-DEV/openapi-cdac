@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMPoliciesCollectionCallbackSmPolicyControlTerminationRequestNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiSmPolicyControlTerminationRequestNotificationTerminatePostRequest struct
 func (r ApiSmPolicyControlTerminationRequestNotificationTerminatePostRequest) SmTerminationNotification(smTerminationNotification models.SmTerminationNotification) ApiSmPolicyControlTerminationRequestNotificationTerminatePostRequest {
 	r.smTerminationNotification = &smTerminationNotification
 	return r
+}
+
+// GetSmTerminationNotification returns the smTerminationNotification set with SmTerminationNotification, or nil if it was not set.
+func (r ApiSmPolicyControlTerminationRequestNotificationTerminatePostRequest) GetSmTerminationNotification() *models.SmTerminationNotification {
+	return r.smTerminationNotification
 }
 
 func (r ApiSmPolicyControlTerminationRequestNotificationTerminatePostRequest) Execute() (*http.Response, error) {

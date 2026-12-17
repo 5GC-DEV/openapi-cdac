@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type UEsLocationInformationDocumentAPI interface {
@@ -60,6 +60,11 @@ type ApiQueryUeLocationRequest struct {
 func (r ApiQueryUeLocationRequest) SupportedFeatures(supportedFeatures string) ApiQueryUeLocationRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiQueryUeLocationRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiQueryUeLocationRequest) Execute() (*models.LocationInfoUdm, *http.Response, error) {

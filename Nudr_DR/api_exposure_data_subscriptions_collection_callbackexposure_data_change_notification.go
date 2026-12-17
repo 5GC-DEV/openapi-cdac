@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ExposureDataSubscriptionsCollectionCallbackexposureDataChangeNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiExposureDataChangeNotificationPostRequest struct {
 func (r ApiExposureDataChangeNotificationPostRequest) ExposureDataChangeNotification(exposureDataChangeNotification []models.ExposureDataChangeNotification) ApiExposureDataChangeNotificationPostRequest {
 	r.exposureDataChangeNotification = &exposureDataChangeNotification
 	return r
+}
+
+// GetExposureDataChangeNotification returns the exposureDataChangeNotification set with ExposureDataChangeNotification, or nil if it was not set.
+func (r ApiExposureDataChangeNotificationPostRequest) GetExposureDataChangeNotification() *[]models.ExposureDataChangeNotification {
+	return r.exposureDataChangeNotification
 }
 
 func (r ApiExposureDataChangeNotificationPostRequest) Execute() (*http.Response, error) {

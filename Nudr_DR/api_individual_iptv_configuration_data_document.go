@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualIPTVConfigurationDataDocumentAPI interface {
@@ -84,6 +84,11 @@ type ApiCreateOrReplaceIndividualIPTVConfigurationDataRequest struct {
 func (r ApiCreateOrReplaceIndividualIPTVConfigurationDataRequest) IptvConfigData(iptvConfigData models.IptvConfigData) ApiCreateOrReplaceIndividualIPTVConfigurationDataRequest {
 	r.iptvConfigData = &iptvConfigData
 	return r
+}
+
+// GetIptvConfigData returns the iptvConfigData set with IptvConfigData, or nil if it was not set.
+func (r ApiCreateOrReplaceIndividualIPTVConfigurationDataRequest) GetIptvConfigData() *models.IptvConfigData {
+	return r.iptvConfigData
 }
 
 func (r ApiCreateOrReplaceIndividualIPTVConfigurationDataRequest) Execute() (*models.IptvConfigData, *http.Response, error) {
@@ -505,6 +510,11 @@ type ApiPartialReplaceIndividualIPTVConfigurationDataRequest struct {
 func (r ApiPartialReplaceIndividualIPTVConfigurationDataRequest) IptvConfigDataPatch(iptvConfigDataPatch models.IptvConfigDataPatch) ApiPartialReplaceIndividualIPTVConfigurationDataRequest {
 	r.iptvConfigDataPatch = &iptvConfigDataPatch
 	return r
+}
+
+// GetIptvConfigDataPatch returns the iptvConfigDataPatch set with IptvConfigDataPatch, or nil if it was not set.
+func (r ApiPartialReplaceIndividualIPTVConfigurationDataRequest) GetIptvConfigDataPatch() *models.IptvConfigDataPatch {
+	return r.iptvConfigDataPatch
 }
 
 func (r ApiPartialReplaceIndividualIPTVConfigurationDataRequest) Execute() (*models.IptvConfigData, *http.Response, error) {

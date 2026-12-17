@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMFRegistrationDocumentCallbackstaleCheckNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiStaleCheckNotificationRequestBodyUdmStaleCheckCallbackUriPostRequest str
 func (r ApiStaleCheckNotificationRequestBodyUdmStaleCheckCallbackUriPostRequest) SmfRegistrationInfo(smfRegistrationInfo models.SmfRegistrationInfo) ApiStaleCheckNotificationRequestBodyUdmStaleCheckCallbackUriPostRequest {
 	r.smfRegistrationInfo = &smfRegistrationInfo
 	return r
+}
+
+// GetSmfRegistrationInfo returns the smfRegistrationInfo set with SmfRegistrationInfo, or nil if it was not set.
+func (r ApiStaleCheckNotificationRequestBodyUdmStaleCheckCallbackUriPostRequest) GetSmfRegistrationInfo() *models.SmfRegistrationInfo {
+	return r.smfRegistrationInfo
 }
 
 func (r ApiStaleCheckNotificationRequestBodyUdmStaleCheckCallbackUriPostRequest) Execute() (*http.Response, error) {

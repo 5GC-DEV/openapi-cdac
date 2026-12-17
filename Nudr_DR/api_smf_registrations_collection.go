@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMFRegistrationsCollectionAPI interface {
@@ -60,6 +60,11 @@ type ApiQuerySmfRegListRequest struct {
 func (r ApiQuerySmfRegListRequest) SupportedFeatures(supportedFeatures string) ApiQuerySmfRegListRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiQuerySmfRegListRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiQuerySmfRegListRequest) Execute() ([]models.SmfRegistration, *http.Response, error) {

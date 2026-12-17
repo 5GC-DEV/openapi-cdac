@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SponsorConnectivityDataDocumentAPI interface {
@@ -60,6 +60,11 @@ type ApiReadSponsorConnectivityDataRequest struct {
 func (r ApiReadSponsorConnectivityDataRequest) SuppFeat(suppFeat string) ApiReadSponsorConnectivityDataRequest {
 	r.suppFeat = &suppFeat
 	return r
+}
+
+// GetSuppFeat returns the suppFeat set with SuppFeat, or nil if it was not set.
+func (r ApiReadSponsorConnectivityDataRequest) GetSuppFeat() *string {
+	return r.suppFeat
 }
 
 func (r ApiReadSponsorConnectivityDataRequest) Execute() (*models.SponsorConnectivityData, *http.Response, error) {

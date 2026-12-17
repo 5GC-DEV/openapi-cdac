@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type UpdateThePEIInformationOfThe5GCEPCDomainsDocumentAPI interface {
@@ -59,6 +59,11 @@ type ApiCreateOrUpdatePeiInformationRequest struct {
 func (r ApiCreateOrUpdatePeiInformationRequest) PeiUpdateInfo(peiUpdateInfo models.PeiUpdateInfo) ApiCreateOrUpdatePeiInformationRequest {
 	r.peiUpdateInfo = &peiUpdateInfo
 	return r
+}
+
+// GetPeiUpdateInfo returns the peiUpdateInfo set with PeiUpdateInfo, or nil if it was not set.
+func (r ApiCreateOrUpdatePeiInformationRequest) GetPeiUpdateInfo() *models.PeiUpdateInfo {
+	return r.peiUpdateInfo
 }
 
 func (r ApiCreateOrUpdatePeiInformationRequest) Execute() (*models.PeiUpdateInfo, *http.Response, error) {

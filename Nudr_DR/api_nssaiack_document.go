@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type NSSAIACKDocumentAPI interface {
@@ -60,6 +60,11 @@ type ApiQueryNssaiAckRequest struct {
 func (r ApiQueryNssaiAckRequest) SupportedFeatures(supportedFeatures string) ApiQueryNssaiAckRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiQueryNssaiAckRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiQueryNssaiAckRequest) Execute() (*models.NssaiAckData, *http.Response, error) {

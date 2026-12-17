@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ContextDataDocumentAPI interface {
@@ -60,6 +60,11 @@ type ApiQueryContextDataRequest struct {
 func (r ApiQueryContextDataRequest) ContextDatasetNames(contextDatasetNames []models.ContextDataSetName) ApiQueryContextDataRequest {
 	r.contextDatasetNames = &contextDatasetNames
 	return r
+}
+
+// GetContextDatasetNames returns the contextDatasetNames set with ContextDatasetNames, or nil if it was not set.
+func (r ApiQueryContextDataRequest) GetContextDatasetNames() *[]models.ContextDataSetName {
+	return r.contextDatasetNames
 }
 
 func (r ApiQueryContextDataRequest) Execute() (*models.ContextDataSets, *http.Response, error) {

@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type HSSEventGroupSubscriptionInfoDocumentAPI interface {
@@ -61,6 +61,11 @@ type ApiCreateHssGroupSubscriptionsRequest struct {
 func (r ApiCreateHssGroupSubscriptionsRequest) HssSubscriptionInfo(hssSubscriptionInfo models.HssSubscriptionInfo) ApiCreateHssGroupSubscriptionsRequest {
 	r.hssSubscriptionInfo = &hssSubscriptionInfo
 	return r
+}
+
+// GetHssSubscriptionInfo returns the hssSubscriptionInfo set with HssSubscriptionInfo, or nil if it was not set.
+func (r ApiCreateHssGroupSubscriptionsRequest) GetHssSubscriptionInfo() *models.HssSubscriptionInfo {
+	return r.hssSubscriptionInfo
 }
 
 func (r ApiCreateHssGroupSubscriptionsRequest) Execute() (*models.HssSubscriptionInfo, *http.Response, error) {

@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ServiceSpecificAuthorizationInfoDocumentAPI interface {
@@ -102,6 +102,11 @@ type ApiCreateServiceSpecificAuthorizationInfoRequest struct {
 func (r ApiCreateServiceSpecificAuthorizationInfoRequest) ServiceSpecificAuthorizationInfo(serviceSpecificAuthorizationInfo models.ServiceSpecificAuthorizationInfo) ApiCreateServiceSpecificAuthorizationInfoRequest {
 	r.serviceSpecificAuthorizationInfo = &serviceSpecificAuthorizationInfo
 	return r
+}
+
+// GetServiceSpecificAuthorizationInfo returns the serviceSpecificAuthorizationInfo set with ServiceSpecificAuthorizationInfo, or nil if it was not set.
+func (r ApiCreateServiceSpecificAuthorizationInfoRequest) GetServiceSpecificAuthorizationInfo() *models.ServiceSpecificAuthorizationInfo {
+	return r.serviceSpecificAuthorizationInfo
 }
 
 func (r ApiCreateServiceSpecificAuthorizationInfoRequest) Execute() (*models.ServiceSpecificAuthorizationInfo, *http.Response, error) {
@@ -535,10 +540,20 @@ func (r ApiModifyServiceSpecificAuthorizationInfoRequest) PatchItem(patchItem []
 	return r
 }
 
+// GetPatchItem returns the patchItem set with PatchItem, or nil if it was not set.
+func (r ApiModifyServiceSpecificAuthorizationInfoRequest) GetPatchItem() *[]models.PatchItem {
+	return r.patchItem
+}
+
 // Features required to be supported by the target NF
 func (r ApiModifyServiceSpecificAuthorizationInfoRequest) SupportedFeatures(supportedFeatures string) ApiModifyServiceSpecificAuthorizationInfoRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiModifyServiceSpecificAuthorizationInfoRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiModifyServiceSpecificAuthorizationInfoRequest) Execute() (*models.PatchResult, *http.Response, error) {

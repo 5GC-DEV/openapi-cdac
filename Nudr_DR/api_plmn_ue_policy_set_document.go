@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type PlmnUePolicySetDocumentAPI interface {
@@ -60,6 +60,11 @@ type ApiReadPlmnUePolicySetRequest struct {
 func (r ApiReadPlmnUePolicySetRequest) SuppFeat(suppFeat string) ApiReadPlmnUePolicySetRequest {
 	r.suppFeat = &suppFeat
 	return r
+}
+
+// GetSuppFeat returns the suppFeat set with SuppFeat, or nil if it was not set.
+func (r ApiReadPlmnUePolicySetRequest) GetSuppFeat() *string {
+	return r.suppFeat
 }
 
 func (r ApiReadPlmnUePolicySetRequest) Execute() (*models.UePolicySet, *http.Response, error) {

@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SubscriptionsCollectionCallbackmyNotificationAPI interface {
@@ -56,6 +56,11 @@ type ApiMyNotificationPostRequest struct {
 func (r ApiMyNotificationPostRequest) NnwdafDataManagementNotif(nnwdafDataManagementNotif models.NnwdafDataManagementNotif) ApiMyNotificationPostRequest {
 	r.nnwdafDataManagementNotif = &nnwdafDataManagementNotif
 	return r
+}
+
+// GetNnwdafDataManagementNotif returns the nnwdafDataManagementNotif set with NnwdafDataManagementNotif, or nil if it was not set.
+func (r ApiMyNotificationPostRequest) GetNnwdafDataManagementNotif() *models.NnwdafDataManagementNotif {
+	return r.nnwdafDataManagementNotif
 }
 
 func (r ApiMyNotificationPostRequest) Execute() (*models.NotifResponse, *http.Response, error) {

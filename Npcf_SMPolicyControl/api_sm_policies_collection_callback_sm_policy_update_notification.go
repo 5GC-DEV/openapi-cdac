@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMPoliciesCollectionCallbackSmPolicyUpdateNotificationAPI interface {
@@ -56,6 +56,11 @@ type ApiSmPolicyUpdateNotificationUpdatePostRequest struct {
 func (r ApiSmPolicyUpdateNotificationUpdatePostRequest) SmPolicyNotification(smPolicyNotification models.SmPolicyNotification) ApiSmPolicyUpdateNotificationUpdatePostRequest {
 	r.smPolicyNotification = &smPolicyNotification
 	return r
+}
+
+// GetSmPolicyNotification returns the smPolicyNotification set with SmPolicyNotification, or nil if it was not set.
+func (r ApiSmPolicyUpdateNotificationUpdatePostRequest) GetSmPolicyNotification() *models.SmPolicyNotification {
+	return r.smPolicyNotification
 }
 
 func (r ApiSmPolicyUpdateNotificationUpdatePostRequest) Execute() (*models.SmPoliciesPost200Response, *http.Response, error) {

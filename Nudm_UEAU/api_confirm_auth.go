@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ConfirmAuthAPI interface {
@@ -59,6 +59,11 @@ type ApiConfirmAuthRequest struct {
 func (r ApiConfirmAuthRequest) AuthEvent(authEvent models.AuthEvent) ApiConfirmAuthRequest {
 	r.authEvent = &authEvent
 	return r
+}
+
+// GetAuthEvent returns the authEvent set with AuthEvent, or nil if it was not set.
+func (r ApiConfirmAuthRequest) GetAuthEvent() *models.AuthEvent {
+	return r.authEvent
 }
 
 func (r ApiConfirmAuthRequest) Execute() (*models.AuthEvent, *http.Response, error) {

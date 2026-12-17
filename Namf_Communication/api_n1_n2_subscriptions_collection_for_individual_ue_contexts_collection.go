@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type N1N2SubscriptionsCollectionForIndividualUEContextsCollectionAPI interface {
@@ -59,6 +59,11 @@ type ApiN1N2MessageSubscribeRequest struct {
 func (r ApiN1N2MessageSubscribeRequest) UeN1N2InfoSubscriptionCreateData(ueN1N2InfoSubscriptionCreateData models.UeN1N2InfoSubscriptionCreateData) ApiN1N2MessageSubscribeRequest {
 	r.ueN1N2InfoSubscriptionCreateData = &ueN1N2InfoSubscriptionCreateData
 	return r
+}
+
+// GetUeN1N2InfoSubscriptionCreateData returns the ueN1N2InfoSubscriptionCreateData set with UeN1N2InfoSubscriptionCreateData, or nil if it was not set.
+func (r ApiN1N2MessageSubscribeRequest) GetUeN1N2InfoSubscriptionCreateData() *models.UeN1N2InfoSubscriptionCreateData {
+	return r.ueN1N2InfoSubscriptionCreateData
 }
 
 func (r ApiN1N2MessageSubscribeRequest) Execute() (*models.UeN1N2InfoSubscriptionCreatedData, *http.Response, error) {

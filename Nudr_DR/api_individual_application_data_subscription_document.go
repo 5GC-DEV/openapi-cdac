@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualApplicationDataSubscriptionDocumentAPI interface {
@@ -461,6 +461,11 @@ type ApiReplaceIndividualApplicationDataSubscriptionRequest struct {
 func (r ApiReplaceIndividualApplicationDataSubscriptionRequest) ApplicationDataSubs(applicationDataSubs models.ApplicationDataSubs) ApiReplaceIndividualApplicationDataSubscriptionRequest {
 	r.applicationDataSubs = &applicationDataSubs
 	return r
+}
+
+// GetApplicationDataSubs returns the applicationDataSubs set with ApplicationDataSubs, or nil if it was not set.
+func (r ApiReplaceIndividualApplicationDataSubscriptionRequest) GetApplicationDataSubs() *models.ApplicationDataSubs {
+	return r.applicationDataSubs
 }
 
 func (r ApiReplaceIndividualApplicationDataSubscriptionRequest) Execute() (*models.ApplicationDataSubs, *http.Response, error) {

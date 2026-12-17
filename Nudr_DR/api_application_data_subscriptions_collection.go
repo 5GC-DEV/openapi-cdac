@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ApplicationDataSubscriptionsCollectionAPI interface {
@@ -68,6 +68,11 @@ type ApiCreateIndividualApplicationDataSubscriptionRequest struct {
 func (r ApiCreateIndividualApplicationDataSubscriptionRequest) ApplicationDataSubs(applicationDataSubs models.ApplicationDataSubs) ApiCreateIndividualApplicationDataSubscriptionRequest {
 	r.applicationDataSubs = &applicationDataSubs
 	return r
+}
+
+// GetApplicationDataSubs returns the applicationDataSubs set with ApplicationDataSubs, or nil if it was not set.
+func (r ApiCreateIndividualApplicationDataSubscriptionRequest) GetApplicationDataSubs() *models.ApplicationDataSubs {
+	return r.applicationDataSubs
 }
 
 func (r ApiCreateIndividualApplicationDataSubscriptionRequest) Execute() (*models.ApplicationDataSubs, *http.Response, error) {
@@ -298,6 +303,11 @@ type ApiReadApplicationDataChangeSubscriptionsRequest struct {
 func (r ApiReadApplicationDataChangeSubscriptionsRequest) DataFilter(dataFilter models.DataFilter) ApiReadApplicationDataChangeSubscriptionsRequest {
 	r.dataFilter = &dataFilter
 	return r
+}
+
+// GetDataFilter returns the dataFilter set with DataFilter, or nil if it was not set.
+func (r ApiReadApplicationDataChangeSubscriptionsRequest) GetDataFilter() *models.DataFilter {
+	return r.dataFilter
 }
 
 func (r ApiReadApplicationDataChangeSubscriptionsRequest) Execute() ([]models.ApplicationDataSubs, *http.Response, error) {

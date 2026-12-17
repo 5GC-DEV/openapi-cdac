@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type LocationMeasureAPI interface {
@@ -56,6 +56,11 @@ type ApiLocationMeasureRequest struct {
 func (r ApiLocationMeasureRequest) LocMeasurementReq(locMeasurementReq models.LocMeasurementReq) ApiLocationMeasureRequest {
 	r.locMeasurementReq = &locMeasurementReq
 	return r
+}
+
+// GetLocMeasurementReq returns the locMeasurementReq set with LocMeasurementReq, or nil if it was not set.
+func (r ApiLocationMeasureRequest) GetLocMeasurementReq() *models.LocMeasurementReq {
+	return r.locMeasurementReq
 }
 
 func (r ApiLocationMeasureRequest) Execute() (*models.LocMeasurementResp, *http.Response, error) {

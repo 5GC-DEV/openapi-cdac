@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMFSmfRegistrationCallbackstaleCheckNotificationAPI interface {
@@ -56,6 +56,11 @@ type ApiStaleCheckNotificationRequestBodyStaleCheckCallbackUriPostRequest struct
 func (r ApiStaleCheckNotificationRequestBodyStaleCheckCallbackUriPostRequest) PduSessionIds(pduSessionIds models.PduSessionIds) ApiStaleCheckNotificationRequestBodyStaleCheckCallbackUriPostRequest {
 	r.pduSessionIds = &pduSessionIds
 	return r
+}
+
+// GetPduSessionIds returns the pduSessionIds set with PduSessionIds, or nil if it was not set.
+func (r ApiStaleCheckNotificationRequestBodyStaleCheckCallbackUriPostRequest) GetPduSessionIds() *models.PduSessionIds {
+	return r.pduSessionIds
 }
 
 func (r ApiStaleCheckNotificationRequestBodyStaleCheckCallbackUriPostRequest) Execute() (*models.PduSessionIds, *http.Response, error) {

@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SendRoutingInfoSMCustomOperationAPI interface {
@@ -59,6 +59,11 @@ type ApiSendRoutingInfoSmRequest struct {
 func (r ApiSendRoutingInfoSmRequest) RoutingInfoSmRequest(routingInfoSmRequest models.RoutingInfoSmRequest) ApiSendRoutingInfoSmRequest {
 	r.routingInfoSmRequest = &routingInfoSmRequest
 	return r
+}
+
+// GetRoutingInfoSmRequest returns the routingInfoSmRequest set with RoutingInfoSmRequest, or nil if it was not set.
+func (r ApiSendRoutingInfoSmRequest) GetRoutingInfoSmRequest() *models.RoutingInfoSmRequest {
+	return r.routingInfoSmRequest
 }
 
 func (r ApiSendRoutingInfoSmRequest) Execute() (*models.RoutingInfoSmResponse, *http.Response, error) {

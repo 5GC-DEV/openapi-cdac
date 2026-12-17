@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ParameterProvisionProfileDataFor5GMBSGroupDocumentAPI interface {
@@ -60,10 +60,20 @@ func (r ApiQuery5GMbsGroupPPDataRequest) ExtGroupIds(extGroupIds []string) ApiQu
 	return r
 }
 
+// GetExtGroupIds returns the extGroupIds set with ExtGroupIds, or nil if it was not set.
+func (r ApiQuery5GMbsGroupPPDataRequest) GetExtGroupIds() *[]string {
+	return r.extGroupIds
+}
+
 // Supported Features
 func (r ApiQuery5GMbsGroupPPDataRequest) SupportedFeatures(supportedFeatures string) ApiQuery5GMbsGroupPPDataRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiQuery5GMbsGroupPPDataRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiQuery5GMbsGroupPPDataRequest) Execute() (*models.Pp5gMbsGroupProfileData, *http.Response, error) {

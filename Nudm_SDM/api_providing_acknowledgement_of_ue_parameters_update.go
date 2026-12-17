@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ProvidingAcknowledgementOfUEParametersUpdateAPI interface {
@@ -58,6 +58,11 @@ type ApiUpuAckRequest struct {
 func (r ApiUpuAckRequest) AcknowledgeInfo(acknowledgeInfo models.AcknowledgeInfo) ApiUpuAckRequest {
 	r.acknowledgeInfo = &acknowledgeInfo
 	return r
+}
+
+// GetAcknowledgeInfo returns the acknowledgeInfo set with AcknowledgeInfo, or nil if it was not set.
+func (r ApiUpuAckRequest) GetAcknowledgeInfo() *models.AcknowledgeInfo {
+	return r.acknowledgeInfo
 }
 
 func (r ApiUpuAckRequest) Execute() (*http.Response, error) {

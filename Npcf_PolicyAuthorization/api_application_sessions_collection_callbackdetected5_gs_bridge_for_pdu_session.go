@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ApplicationSessionsCollectionCallbackdetected5GsBridgeForPduSessionAPI interface {
@@ -56,6 +56,11 @@ type ApiDetected5GsBridgeForPduSessionNewBridgePostRequest struct {
 func (r ApiDetected5GsBridgeForPduSessionNewBridgePostRequest) PduSessionTsnBridge(pduSessionTsnBridge models.PduSessionTsnBridge) ApiDetected5GsBridgeForPduSessionNewBridgePostRequest {
 	r.pduSessionTsnBridge = &pduSessionTsnBridge
 	return r
+}
+
+// GetPduSessionTsnBridge returns the pduSessionTsnBridge set with PduSessionTsnBridge, or nil if it was not set.
+func (r ApiDetected5GsBridgeForPduSessionNewBridgePostRequest) GetPduSessionTsnBridge() *models.PduSessionTsnBridge {
+	return r.pduSessionTsnBridge
 }
 
 func (r ApiDetected5GsBridgeForPduSessionNewBridgePostRequest) Execute() (*http.Response, error) {

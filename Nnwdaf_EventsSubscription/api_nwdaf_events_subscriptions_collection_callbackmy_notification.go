@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type NWDAFEventsSubscriptionsCollectionCallbackmyNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiMyNotificationPostRequest struct {
 func (r ApiMyNotificationPostRequest) NnwdafEventsSubscriptionNotification(nnwdafEventsSubscriptionNotification []models.NnwdafEventsSubscriptionNotification) ApiMyNotificationPostRequest {
 	r.nnwdafEventsSubscriptionNotification = &nnwdafEventsSubscriptionNotification
 	return r
+}
+
+// GetNnwdafEventsSubscriptionNotification returns the nnwdafEventsSubscriptionNotification set with NnwdafEventsSubscriptionNotification, or nil if it was not set.
+func (r ApiMyNotificationPostRequest) GetNnwdafEventsSubscriptionNotification() *[]models.NnwdafEventsSubscriptionNotification {
+	return r.nnwdafEventsSubscriptionNotification
 }
 
 func (r ApiMyNotificationPostRequest) Execute() (*http.Response, error) {

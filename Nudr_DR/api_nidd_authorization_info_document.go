@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type NIDDAuthorizationInfoDocumentAPI interface {
@@ -97,6 +97,11 @@ type ApiCreateNIDDAuthorizationInfoRequest struct {
 func (r ApiCreateNIDDAuthorizationInfoRequest) NiddAuthorizationInfo(niddAuthorizationInfo models.NiddAuthorizationInfo) ApiCreateNIDDAuthorizationInfoRequest {
 	r.niddAuthorizationInfo = &niddAuthorizationInfo
 	return r
+}
+
+// GetNiddAuthorizationInfo returns the niddAuthorizationInfo set with NiddAuthorizationInfo, or nil if it was not set.
+func (r ApiCreateNIDDAuthorizationInfoRequest) GetNiddAuthorizationInfo() *models.NiddAuthorizationInfo {
+	return r.niddAuthorizationInfo
 }
 
 func (r ApiCreateNIDDAuthorizationInfoRequest) Execute() (*models.NiddAuthorizationInfo, *http.Response, error) {
@@ -522,10 +527,20 @@ func (r ApiModifyNiddAuthorizationInfoRequest) PatchItem(patchItem []models.Patc
 	return r
 }
 
+// GetPatchItem returns the patchItem set with PatchItem, or nil if it was not set.
+func (r ApiModifyNiddAuthorizationInfoRequest) GetPatchItem() *[]models.PatchItem {
+	return r.patchItem
+}
+
 // Features required to be supported by the target NF
 func (r ApiModifyNiddAuthorizationInfoRequest) SupportedFeatures(supportedFeatures string) ApiModifyNiddAuthorizationInfoRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiModifyNiddAuthorizationInfoRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiModifyNiddAuthorizationInfoRequest) Execute() (*models.PatchResult, *http.Response, error) {

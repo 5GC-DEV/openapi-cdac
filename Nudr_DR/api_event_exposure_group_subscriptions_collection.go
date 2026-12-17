@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type EventExposureGroupSubscriptionsCollectionAPI interface {
@@ -72,6 +72,11 @@ type ApiCreateEeGroupSubscriptionsRequest struct {
 func (r ApiCreateEeGroupSubscriptionsRequest) EeSubscription(eeSubscription models.EeSubscription) ApiCreateEeGroupSubscriptionsRequest {
 	r.eeSubscription = &eeSubscription
 	return r
+}
+
+// GetEeSubscription returns the eeSubscription set with EeSubscription, or nil if it was not set.
+func (r ApiCreateEeGroupSubscriptionsRequest) GetEeSubscription() *models.EeSubscription {
+	return r.eeSubscription
 }
 
 func (r ApiCreateEeGroupSubscriptionsRequest) Execute() (*models.EeSubscription, *http.Response, error) {
@@ -306,6 +311,11 @@ type ApiQueryEeGroupSubscriptionsRequest struct {
 func (r ApiQueryEeGroupSubscriptionsRequest) SupportedFeatures(supportedFeatures string) ApiQueryEeGroupSubscriptionsRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiQueryEeGroupSubscriptionsRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiQueryEeGroupSubscriptionsRequest) Execute() ([]models.EeSubscription, *http.Response, error) {

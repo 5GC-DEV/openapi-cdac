@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type GenerateGBAAuthenticationVectorsAPI interface {
@@ -59,6 +59,11 @@ type ApiGenerateGbaAvRequest struct {
 func (r ApiGenerateGbaAvRequest) GbaAuthenticationInfoRequest(gbaAuthenticationInfoRequest models.GbaAuthenticationInfoRequest) ApiGenerateGbaAvRequest {
 	r.gbaAuthenticationInfoRequest = &gbaAuthenticationInfoRequest
 	return r
+}
+
+// GetGbaAuthenticationInfoRequest returns the gbaAuthenticationInfoRequest set with GbaAuthenticationInfoRequest, or nil if it was not set.
+func (r ApiGenerateGbaAvRequest) GetGbaAuthenticationInfoRequest() *models.GbaAuthenticationInfoRequest {
+	return r.gbaAuthenticationInfoRequest
 }
 
 func (r ApiGenerateGbaAvRequest) Execute() (*models.GbaAuthenticationInfoResult, *http.Response, error) {

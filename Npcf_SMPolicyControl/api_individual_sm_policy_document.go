@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualSMPolicyDocumentAPI interface {
@@ -84,6 +84,11 @@ type ApiDeleteSMPolicyRequest struct {
 func (r ApiDeleteSMPolicyRequest) SmPolicyDeleteData(smPolicyDeleteData models.SmPolicyDeleteData) ApiDeleteSMPolicyRequest {
 	r.smPolicyDeleteData = &smPolicyDeleteData
 	return r
+}
+
+// GetSmPolicyDeleteData returns the smPolicyDeleteData set with SmPolicyDeleteData, or nil if it was not set.
+func (r ApiDeleteSMPolicyRequest) GetSmPolicyDeleteData() *models.SmPolicyDeleteData {
+	return r.smPolicyDeleteData
 }
 
 func (r ApiDeleteSMPolicyRequest) Execute() (*http.Response, error) {
@@ -538,6 +543,11 @@ type ApiUpdateSMPolicyRequest struct {
 func (r ApiUpdateSMPolicyRequest) SmPolicyUpdateContextData(smPolicyUpdateContextData models.SmPolicyUpdateContextData) ApiUpdateSMPolicyRequest {
 	r.smPolicyUpdateContextData = &smPolicyUpdateContextData
 	return r
+}
+
+// GetSmPolicyUpdateContextData returns the smPolicyUpdateContextData set with SmPolicyUpdateContextData, or nil if it was not set.
+func (r ApiUpdateSMPolicyRequest) GetSmPolicyUpdateContextData() *models.SmPolicyUpdateContextData {
+	return r.smPolicyUpdateContextData
 }
 
 func (r ApiUpdateSMPolicyRequest) Execute() (*models.SmPolicyDecision, *http.Response, error) {

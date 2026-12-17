@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMFSmfRegistrationCallbackpcscfRestorationNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiPcscfRestorationNotificationRequestBodyPcscfRestorationCallbackUriPostRe
 func (r ApiPcscfRestorationNotificationRequestBodyPcscfRestorationCallbackUriPostRequest) PcscfRestorationNotification(pcscfRestorationNotification models.PcscfRestorationNotification) ApiPcscfRestorationNotificationRequestBodyPcscfRestorationCallbackUriPostRequest {
 	r.pcscfRestorationNotification = &pcscfRestorationNotification
 	return r
+}
+
+// GetPcscfRestorationNotification returns the pcscfRestorationNotification set with PcscfRestorationNotification, or nil if it was not set.
+func (r ApiPcscfRestorationNotificationRequestBodyPcscfRestorationCallbackUriPostRequest) GetPcscfRestorationNotification() *models.PcscfRestorationNotification {
+	return r.pcscfRestorationNotification
 }
 
 func (r ApiPcscfRestorationNotificationRequestBodyPcscfRestorationCallbackUriPostRequest) Execute() (*http.Response, error) {

@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ApplicationSessionsCollectionCallbackterminationRequestAPI interface {
@@ -56,6 +56,11 @@ type ApiTerminationRequestTerminatePostRequest struct {
 func (r ApiTerminationRequestTerminatePostRequest) TerminationInfo(terminationInfo models.TerminationInfo) ApiTerminationRequestTerminatePostRequest {
 	r.terminationInfo = &terminationInfo
 	return r
+}
+
+// GetTerminationInfo returns the terminationInfo set with TerminationInfo, or nil if it was not set.
+func (r ApiTerminationRequestTerminatePostRequest) GetTerminationInfo() *models.TerminationInfo {
+	return r.terminationInfo
 }
 
 func (r ApiTerminationRequestTerminatePostRequest) Execute() (*http.Response, error) {

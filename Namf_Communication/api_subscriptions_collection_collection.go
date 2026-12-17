@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SubscriptionsCollectionCollectionAPI interface {
@@ -56,6 +56,11 @@ type ApiAMFStatusChangeSubscribeRequest struct {
 func (r ApiAMFStatusChangeSubscribeRequest) SubscriptionDataAmf(subscriptionDataAmf models.SubscriptionDataAmf) ApiAMFStatusChangeSubscribeRequest {
 	r.subscriptionDataAmf = &subscriptionDataAmf
 	return r
+}
+
+// GetSubscriptionDataAmf returns the subscriptionDataAmf set with SubscriptionDataAmf, or nil if it was not set.
+func (r ApiAMFStatusChangeSubscribeRequest) GetSubscriptionDataAmf() *models.SubscriptionDataAmf {
+	return r.subscriptionDataAmf
 }
 
 func (r ApiAMFStatusChangeSubscribeRequest) Execute() (*models.SubscriptionDataAmf, *http.Response, error) {

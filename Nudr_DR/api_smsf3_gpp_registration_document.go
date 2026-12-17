@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMSF3GPPRegistrationDocumentAPI interface {
@@ -84,6 +84,11 @@ type ApiCreateSmsfContext3gppRequest struct {
 func (r ApiCreateSmsfContext3gppRequest) SmsfRegistration(smsfRegistration models.SmsfRegistration) ApiCreateSmsfContext3gppRequest {
 	r.smsfRegistration = &smsfRegistration
 	return r
+}
+
+// GetSmsfRegistration returns the smsfRegistration set with SmsfRegistration, or nil if it was not set.
+func (r ApiCreateSmsfContext3gppRequest) GetSmsfRegistration() *models.SmsfRegistration {
+	return r.smsfRegistration
 }
 
 func (r ApiCreateSmsfContext3gppRequest) Execute() (*models.SmsfRegistration, *http.Response, error) {
@@ -498,10 +503,20 @@ func (r ApiQuerySmsfContext3gppRequest) Fields(fields []string) ApiQuerySmsfCont
 	return r
 }
 
+// GetFields returns the fields set with Fields, or nil if it was not set.
+func (r ApiQuerySmsfContext3gppRequest) GetFields() *[]string {
+	return r.fields
+}
+
 // Supported Features
 func (r ApiQuerySmsfContext3gppRequest) SupportedFeatures(supportedFeatures string) ApiQuerySmsfContext3gppRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiQuerySmsfContext3gppRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiQuerySmsfContext3gppRequest) Execute() (*models.SmsfRegistration, *http.Response, error) {

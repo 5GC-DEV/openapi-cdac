@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type RoamingInformationUpdateAPI interface {
@@ -59,6 +59,11 @@ type ApiUpdateRoamingInformationRequest struct {
 func (r ApiUpdateRoamingInformationRequest) RoamingInfoUpdate(roamingInfoUpdate models.RoamingInfoUpdate) ApiUpdateRoamingInformationRequest {
 	r.roamingInfoUpdate = &roamingInfoUpdate
 	return r
+}
+
+// GetRoamingInfoUpdate returns the roamingInfoUpdate set with RoamingInfoUpdate, or nil if it was not set.
+func (r ApiUpdateRoamingInformationRequest) GetRoamingInfoUpdate() *models.RoamingInfoUpdate {
+	return r.roamingInfoUpdate
 }
 
 func (r ApiUpdateRoamingInformationRequest) Execute() (*models.RoamingInfoUpdate, *http.Response, error) {

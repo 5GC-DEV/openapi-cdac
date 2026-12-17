@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type TriggerThePrimaryReAuthenticationAPI interface {
@@ -58,6 +58,11 @@ type ApiAuthTriggerRequest struct {
 func (r ApiAuthTriggerRequest) AuthTriggerInfo(authTriggerInfo models.AuthTriggerInfo) ApiAuthTriggerRequest {
 	r.authTriggerInfo = &authTriggerInfo
 	return r
+}
+
+// GetAuthTriggerInfo returns the authTriggerInfo set with AuthTriggerInfo, or nil if it was not set.
+func (r ApiAuthTriggerRequest) GetAuthTriggerInfo() *models.AuthTriggerInfo {
+	return r.authTriggerInfo
 }
 
 func (r ApiAuthTriggerRequest) Execute() (*http.Response, error) {

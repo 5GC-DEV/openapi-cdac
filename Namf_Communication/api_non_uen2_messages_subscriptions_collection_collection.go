@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type NonUEN2MessagesSubscriptionsCollectionCollectionAPI interface {
@@ -56,6 +56,11 @@ type ApiNonUeN2InfoSubscribeRequest struct {
 func (r ApiNonUeN2InfoSubscribeRequest) NonUeN2InfoSubscriptionCreateData(nonUeN2InfoSubscriptionCreateData models.NonUeN2InfoSubscriptionCreateData) ApiNonUeN2InfoSubscribeRequest {
 	r.nonUeN2InfoSubscriptionCreateData = &nonUeN2InfoSubscriptionCreateData
 	return r
+}
+
+// GetNonUeN2InfoSubscriptionCreateData returns the nonUeN2InfoSubscriptionCreateData set with NonUeN2InfoSubscriptionCreateData, or nil if it was not set.
+func (r ApiNonUeN2InfoSubscribeRequest) GetNonUeN2InfoSubscriptionCreateData() *models.NonUeN2InfoSubscriptionCreateData {
+	return r.nonUeN2InfoSubscriptionCreateData
 }
 
 func (r ApiNonUeN2InfoSubscribeRequest) Execute() (*models.NonUeN2InfoSubscriptionCreatedData, *http.Response, error) {

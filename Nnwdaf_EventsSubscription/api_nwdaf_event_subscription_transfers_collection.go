@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type NWDAFEventSubscriptionTransfersCollectionAPI interface {
@@ -55,6 +55,11 @@ type ApiCreateNWDAFEventSubscriptionTransferRequest struct {
 func (r ApiCreateNWDAFEventSubscriptionTransferRequest) AnalyticsSubscriptionsTransfer(analyticsSubscriptionsTransfer models.AnalyticsSubscriptionsTransfer) ApiCreateNWDAFEventSubscriptionTransferRequest {
 	r.analyticsSubscriptionsTransfer = &analyticsSubscriptionsTransfer
 	return r
+}
+
+// GetAnalyticsSubscriptionsTransfer returns the analyticsSubscriptionsTransfer set with AnalyticsSubscriptionsTransfer, or nil if it was not set.
+func (r ApiCreateNWDAFEventSubscriptionTransferRequest) GetAnalyticsSubscriptionsTransfer() *models.AnalyticsSubscriptionsTransfer {
+	return r.analyticsSubscriptionsTransfer
 }
 
 func (r ApiCreateNWDAFEventSubscriptionTransferRequest) Execute() (*http.Response, error) {

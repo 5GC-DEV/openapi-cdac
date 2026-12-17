@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type AMF3GppAccessRegistrationInfoRetrievalAPI interface {
@@ -59,6 +59,11 @@ type ApiGet3GppRegistrationRequest struct {
 func (r ApiGet3GppRegistrationRequest) SupportedFeatures(supportedFeatures string) ApiGet3GppRegistrationRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiGet3GppRegistrationRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiGet3GppRegistrationRequest) Execute() (*models.Amf3GppAccessRegistration, *http.Response, error) {

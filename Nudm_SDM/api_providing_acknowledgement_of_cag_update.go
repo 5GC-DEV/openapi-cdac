@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ProvidingAcknowledgementOfCAGUpdateAPI interface {
@@ -58,6 +58,11 @@ type ApiCAGAckRequest struct {
 func (r ApiCAGAckRequest) AcknowledgeInfo(acknowledgeInfo models.AcknowledgeInfo) ApiCAGAckRequest {
 	r.acknowledgeInfo = &acknowledgeInfo
 	return r
+}
+
+// GetAcknowledgeInfo returns the acknowledgeInfo set with AcknowledgeInfo, or nil if it was not set.
+func (r ApiCAGAckRequest) GetAcknowledgeInfo() *models.AcknowledgeInfo {
+	return r.acknowledgeInfo
 }
 
 func (r ApiCAGAckRequest) Execute() (*http.Response, error) {

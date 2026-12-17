@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualApplicationSessionContextDocumentAPI interface {
@@ -86,6 +86,11 @@ type ApiDeleteAppSessionRequest struct {
 func (r ApiDeleteAppSessionRequest) EventsSubscReqData(eventsSubscReqData models.EventsSubscReqData) ApiDeleteAppSessionRequest {
 	r.eventsSubscReqData = &eventsSubscReqData
 	return r
+}
+
+// GetEventsSubscReqData returns the eventsSubscReqData set with EventsSubscReqData, or nil if it was not set.
+func (r ApiDeleteAppSessionRequest) GetEventsSubscReqData() *models.EventsSubscReqData {
+	return r.eventsSubscReqData
 }
 
 func (r ApiDeleteAppSessionRequest) Execute() (*models.AppSessionContext, *http.Response, error) {
@@ -550,6 +555,11 @@ type ApiModAppSessionRequest struct {
 func (r ApiModAppSessionRequest) AppSessionContextUpdateDataPatch(appSessionContextUpdateDataPatch models.AppSessionContextUpdateDataPatch) ApiModAppSessionRequest {
 	r.appSessionContextUpdateDataPatch = &appSessionContextUpdateDataPatch
 	return r
+}
+
+// GetAppSessionContextUpdateDataPatch returns the appSessionContextUpdateDataPatch set with AppSessionContextUpdateDataPatch, or nil if it was not set.
+func (r ApiModAppSessionRequest) GetAppSessionContextUpdateDataPatch() *models.AppSessionContextUpdateDataPatch {
+	return r.appSessionContextUpdateDataPatch
 }
 
 func (r ApiModAppSessionRequest) Execute() (*models.AppSessionContext, *http.Response, error) {

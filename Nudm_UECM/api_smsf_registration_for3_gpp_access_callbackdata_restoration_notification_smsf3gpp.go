@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMSFRegistrationFor3GPPAccessCallbackdataRestorationNotificationSmsf3gppAPI interface {
@@ -55,6 +55,11 @@ type ApiDataRestorationNotificationSmsf3gppRequestBodyDataRestorationCallbackUri
 func (r ApiDataRestorationNotificationSmsf3gppRequestBodyDataRestorationCallbackUriPostRequest) DataRestorationNotification(dataRestorationNotification models.DataRestorationNotification) ApiDataRestorationNotificationSmsf3gppRequestBodyDataRestorationCallbackUriPostRequest {
 	r.dataRestorationNotification = &dataRestorationNotification
 	return r
+}
+
+// GetDataRestorationNotification returns the dataRestorationNotification set with DataRestorationNotification, or nil if it was not set.
+func (r ApiDataRestorationNotificationSmsf3gppRequestBodyDataRestorationCallbackUriPostRequest) GetDataRestorationNotification() *models.DataRestorationNotification {
+	return r.dataRestorationNotification
 }
 
 func (r ApiDataRestorationNotificationSmsf3gppRequestBodyDataRestorationCallbackUriPostRequest) Execute() (*http.Response, error) {

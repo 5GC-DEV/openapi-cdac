@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type NWDAFRegistrationAPI interface {
@@ -61,6 +61,11 @@ type ApiNwdafRegistrationRequest struct {
 func (r ApiNwdafRegistrationRequest) NwdafRegistration(nwdafRegistration models.NwdafRegistration) ApiNwdafRegistrationRequest {
 	r.nwdafRegistration = &nwdafRegistration
 	return r
+}
+
+// GetNwdafRegistration returns the nwdafRegistration set with NwdafRegistration, or nil if it was not set.
+func (r ApiNwdafRegistrationRequest) GetNwdafRegistration() *models.NwdafRegistration {
+	return r.nwdafRegistration
 }
 
 func (r ApiNwdafRegistrationRequest) Execute() (*models.NwdafRegistration, *http.Response, error) {

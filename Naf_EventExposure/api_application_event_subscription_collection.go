@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ApplicationEventSubscriptionCollectionAPI interface {
@@ -56,6 +56,11 @@ type ApiPostAfEventExposureSubscRequest struct {
 func (r ApiPostAfEventExposureSubscRequest) AfEventExposureSubsc(afEventExposureSubsc models.AfEventExposureSubsc) ApiPostAfEventExposureSubscRequest {
 	r.afEventExposureSubsc = &afEventExposureSubsc
 	return r
+}
+
+// GetAfEventExposureSubsc returns the afEventExposureSubsc set with AfEventExposureSubsc, or nil if it was not set.
+func (r ApiPostAfEventExposureSubscRequest) GetAfEventExposureSubsc() *models.AfEventExposureSubsc {
+	return r.afEventExposureSubsc
 }
 
 func (r ApiPostAfEventExposureSubscRequest) Execute() (*models.AfEventExposureSubsc, *http.Response, error) {

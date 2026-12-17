@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualPFDDataDocumentAPI interface {
@@ -84,6 +84,11 @@ type ApiCreateOrReplaceIndividualPFDDataRequest struct {
 func (r ApiCreateOrReplaceIndividualPFDDataRequest) PfdDataForAppExt(pfdDataForAppExt models.PfdDataForAppExt) ApiCreateOrReplaceIndividualPFDDataRequest {
 	r.pfdDataForAppExt = &pfdDataForAppExt
 	return r
+}
+
+// GetPfdDataForAppExt returns the pfdDataForAppExt set with PfdDataForAppExt, or nil if it was not set.
+func (r ApiCreateOrReplaceIndividualPFDDataRequest) GetPfdDataForAppExt() *models.PfdDataForAppExt {
+	return r.pfdDataForAppExt
 }
 
 func (r ApiCreateOrReplaceIndividualPFDDataRequest) Execute() (*models.PfdDataForAppExt, *http.Response, error) {
@@ -506,6 +511,11 @@ type ApiReadIndividualPFDDataRequest struct {
 func (r ApiReadIndividualPFDDataRequest) SuppFeat(suppFeat string) ApiReadIndividualPFDDataRequest {
 	r.suppFeat = &suppFeat
 	return r
+}
+
+// GetSuppFeat returns the suppFeat set with SuppFeat, or nil if it was not set.
+func (r ApiReadIndividualPFDDataRequest) GetSuppFeat() *string {
+	return r.suppFeat
 }
 
 func (r ApiReadIndividualPFDDataRequest) Execute() (*models.PfdDataForAppExt, *http.Response, error) {

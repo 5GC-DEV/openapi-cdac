@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type LocationContextTransferAPI interface {
@@ -55,6 +55,11 @@ type ApiLocationContextTransferRequest struct {
 func (r ApiLocationContextTransferRequest) LocContextData(locContextData models.LocContextData) ApiLocationContextTransferRequest {
 	r.locContextData = &locContextData
 	return r
+}
+
+// GetLocContextData returns the locContextData set with LocContextData, or nil if it was not set.
+func (r ApiLocationContextTransferRequest) GetLocContextData() *models.LocContextData {
+	return r.locContextData
 }
 
 func (r ApiLocationContextTransferRequest) Execute() (*http.Response, error) {

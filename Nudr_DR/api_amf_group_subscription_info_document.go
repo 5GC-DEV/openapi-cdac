@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type AMFGroupSubscriptionInfoDocumentAPI interface {
@@ -61,6 +61,11 @@ type ApiCreateAmfGroupSubscriptionsRequest struct {
 func (r ApiCreateAmfGroupSubscriptionsRequest) AmfSubscriptionInfo(amfSubscriptionInfo []models.AmfSubscriptionInfo) ApiCreateAmfGroupSubscriptionsRequest {
 	r.amfSubscriptionInfo = &amfSubscriptionInfo
 	return r
+}
+
+// GetAmfSubscriptionInfo returns the amfSubscriptionInfo set with AmfSubscriptionInfo, or nil if it was not set.
+func (r ApiCreateAmfGroupSubscriptionsRequest) GetAmfSubscriptionInfo() *[]models.AmfSubscriptionInfo {
+	return r.amfSubscriptionInfo
 }
 
 func (r ApiCreateAmfGroupSubscriptionsRequest) Execute() ([]models.AmfSubscriptionInfo, *http.Response, error) {

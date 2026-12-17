@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type Class5GMBSGroupsInternalDocumentAPI interface {
@@ -57,6 +57,11 @@ type ApiQuery5GMbsGroupInternalRequest struct {
 func (r ApiQuery5GMbsGroupInternalRequest) InternalGroupIds(internalGroupIds []string) ApiQuery5GMbsGroupInternalRequest {
 	r.internalGroupIds = &internalGroupIds
 	return r
+}
+
+// GetInternalGroupIds returns the internalGroupIds set with InternalGroupIds, or nil if it was not set.
+func (r ApiQuery5GMbsGroupInternalRequest) GetInternalGroupIds() *[]string {
+	return r.internalGroupIds
 }
 
 func (r ApiQuery5GMbsGroupInternalRequest) Execute() (*map[string]models.MulticastMbsGroupMemb, *http.Response, error) {

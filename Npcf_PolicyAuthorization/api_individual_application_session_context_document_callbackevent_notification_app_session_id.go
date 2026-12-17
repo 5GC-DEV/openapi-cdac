@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualApplicationSessionContextDocumentCallbackeventNotificationAppSessionIdAPI interface {
@@ -56,6 +56,11 @@ type ApiEventNotificationAppSessionIdNotifyPostRequest struct {
 func (r ApiEventNotificationAppSessionIdNotifyPostRequest) EventsNotification(eventsNotification models.EventsNotification) ApiEventNotificationAppSessionIdNotifyPostRequest {
 	r.eventsNotification = &eventsNotification
 	return r
+}
+
+// GetEventsNotification returns the eventsNotification set with EventsNotification, or nil if it was not set.
+func (r ApiEventNotificationAppSessionIdNotifyPostRequest) GetEventsNotification() *models.EventsNotification {
+	return r.eventsNotification
 }
 
 func (r ApiEventNotificationAppSessionIdNotifyPostRequest) Execute() (*http.Response, error) {

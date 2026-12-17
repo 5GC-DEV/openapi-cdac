@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type GenerateProSeAuthenticationVectorsAPI interface {
@@ -59,6 +59,11 @@ type ApiGenerateProseAVRequest struct {
 func (r ApiGenerateProseAVRequest) ProSeAuthenticationInfoRequest(proSeAuthenticationInfoRequest models.ProSeAuthenticationInfoRequest) ApiGenerateProseAVRequest {
 	r.proSeAuthenticationInfoRequest = &proSeAuthenticationInfoRequest
 	return r
+}
+
+// GetProSeAuthenticationInfoRequest returns the proSeAuthenticationInfoRequest set with ProSeAuthenticationInfoRequest, or nil if it was not set.
+func (r ApiGenerateProseAVRequest) GetProSeAuthenticationInfoRequest() *models.ProSeAuthenticationInfoRequest {
+	return r.proSeAuthenticationInfoRequest
 }
 
 func (r ApiGenerateProseAVRequest) Execute() (*models.ProSeAuthenticationInfoResult, *http.Response, error) {

@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ProvidingAcknowledgementOfSteeringOfRoamingAPI interface {
@@ -58,6 +58,11 @@ type ApiSorAckInfoRequest struct {
 func (r ApiSorAckInfoRequest) AcknowledgeInfo(acknowledgeInfo models.AcknowledgeInfo) ApiSorAckInfoRequest {
 	r.acknowledgeInfo = &acknowledgeInfo
 	return r
+}
+
+// GetAcknowledgeInfo returns the acknowledgeInfo set with AcknowledgeInfo, or nil if it was not set.
+func (r ApiSorAckInfoRequest) GetAcknowledgeInfo() *models.AcknowledgeInfo {
+	return r.acknowledgeInfo
 }
 
 func (r ApiSorAckInfoRequest) Execute() (*http.Response, error) {

@@ -26,9 +26,9 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/logger"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/logger"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type EventsSubscriptionDocumentAPI interface {
@@ -272,6 +272,11 @@ type ApiUpdateEventsSubscRequest struct {
 func (r ApiUpdateEventsSubscRequest) EventsSubscReqData(eventsSubscReqData models.EventsSubscReqData) ApiUpdateEventsSubscRequest {
 	r.eventsSubscReqData = &eventsSubscReqData
 	return r
+}
+
+// GetEventsSubscReqData returns the eventsSubscReqData set with EventsSubscReqData, or nil if it was not set.
+func (r ApiUpdateEventsSubscRequest) GetEventsSubscReqData() *models.EventsSubscReqData {
+	return r.eventsSubscReqData
 }
 
 func (r ApiUpdateEventsSubscRequest) Execute() (*models.EventsSubscPutData, *http.Response, error) {

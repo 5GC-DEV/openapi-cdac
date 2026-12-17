@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SubscriptionsCollectionCallbackrestorationNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiRestorationNotificationDataRestorationCallbackUriPostRequest struct {
 func (r ApiRestorationNotificationDataRestorationCallbackUriPostRequest) DataRestorationNotificationUdr(dataRestorationNotificationUdr models.DataRestorationNotificationUdr) ApiRestorationNotificationDataRestorationCallbackUriPostRequest {
 	r.dataRestorationNotificationUdr = &dataRestorationNotificationUdr
 	return r
+}
+
+// GetDataRestorationNotificationUdr returns the dataRestorationNotificationUdr set with DataRestorationNotificationUdr, or nil if it was not set.
+func (r ApiRestorationNotificationDataRestorationCallbackUriPostRequest) GetDataRestorationNotificationUdr() *models.DataRestorationNotificationUdr {
+	return r.dataRestorationNotificationUdr
 }
 
 func (r ApiRestorationNotificationDataRestorationCallbackUriPostRequest) Execute() (*http.Response, error) {

@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type MulticastMbsGroupMembDocumentAPI interface {
@@ -59,6 +59,11 @@ type ApiCreate5GmbsGroupRequest struct {
 func (r ApiCreate5GmbsGroupRequest) MulticastMbsGroupMemb(multicastMbsGroupMemb models.MulticastMbsGroupMemb) ApiCreate5GmbsGroupRequest {
 	r.multicastMbsGroupMemb = &multicastMbsGroupMemb
 	return r
+}
+
+// GetMulticastMbsGroupMemb returns the multicastMbsGroupMemb set with MulticastMbsGroupMemb, or nil if it was not set.
+func (r ApiCreate5GmbsGroupRequest) GetMulticastMbsGroupMemb() *models.MulticastMbsGroupMemb {
+	return r.multicastMbsGroupMemb
 }
 
 func (r ApiCreate5GmbsGroupRequest) Execute() (*models.MulticastMbsGroupMemb, *http.Response, error) {

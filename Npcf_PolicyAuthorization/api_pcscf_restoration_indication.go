@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type PCSCFRestorationIndicationAPI interface {
@@ -56,6 +56,11 @@ type ApiPcscfRestorationRequest struct {
 func (r ApiPcscfRestorationRequest) PcscfRestorationRequestData(pcscfRestorationRequestData models.PcscfRestorationRequestData) ApiPcscfRestorationRequest {
 	r.pcscfRestorationRequestData = &pcscfRestorationRequestData
 	return r
+}
+
+// GetPcscfRestorationRequestData returns the pcscfRestorationRequestData set with PcscfRestorationRequestData, or nil if it was not set.
+func (r ApiPcscfRestorationRequest) GetPcscfRestorationRequestData() *models.PcscfRestorationRequestData {
+	return r.pcscfRestorationRequestData
 }
 
 func (r ApiPcscfRestorationRequest) Execute() (*http.Response, error) {

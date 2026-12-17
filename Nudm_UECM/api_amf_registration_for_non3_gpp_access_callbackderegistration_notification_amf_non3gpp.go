@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type AMFRegistrationForNon3GPPAccessCallbackderegistrationNotificationAmfNon3gppAPI interface {
@@ -55,6 +55,11 @@ type ApiDeregistrationNotificationAmfNon3gppRequestBodyDeregCallbackUriPostReque
 func (r ApiDeregistrationNotificationAmfNon3gppRequestBodyDeregCallbackUriPostRequest) DeregistrationData(deregistrationData models.DeregistrationData) ApiDeregistrationNotificationAmfNon3gppRequestBodyDeregCallbackUriPostRequest {
 	r.deregistrationData = &deregistrationData
 	return r
+}
+
+// GetDeregistrationData returns the deregistrationData set with DeregistrationData, or nil if it was not set.
+func (r ApiDeregistrationNotificationAmfNon3gppRequestBodyDeregCallbackUriPostRequest) GetDeregistrationData() *models.DeregistrationData {
+	return r.deregistrationData
 }
 
 func (r ApiDeregistrationNotificationAmfNon3gppRequestBodyDeregCallbackUriPostRequest) Execute() (*http.Response, error) {

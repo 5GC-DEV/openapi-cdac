@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ExposureDataSubscriptionsCollectionAPI interface {
@@ -56,6 +56,11 @@ type ApiCreateIndividualExposureDataSubscriptionRequest struct {
 func (r ApiCreateIndividualExposureDataSubscriptionRequest) ExposureDataSubscription(exposureDataSubscription models.ExposureDataSubscription) ApiCreateIndividualExposureDataSubscriptionRequest {
 	r.exposureDataSubscription = &exposureDataSubscription
 	return r
+}
+
+// GetExposureDataSubscription returns the exposureDataSubscription set with ExposureDataSubscription, or nil if it was not set.
+func (r ApiCreateIndividualExposureDataSubscriptionRequest) GetExposureDataSubscription() *models.ExposureDataSubscription {
+	return r.exposureDataSubscription
 }
 
 func (r ApiCreateIndividualExposureDataSubscriptionRequest) Execute() (*models.ExposureDataSubscription, *http.Response, error) {

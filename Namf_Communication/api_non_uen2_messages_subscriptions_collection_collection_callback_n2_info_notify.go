@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type NonUEN2MessagesSubscriptionsCollectionCollectionCallbackN2InfoNotifyAPI interface {
@@ -56,6 +56,11 @@ type ApiNonUeN2InfoNotifyRequest struct {
 func (r ApiNonUeN2InfoNotifyRequest) N2InformationNotification(n2InformationNotification models.N2InformationNotification) ApiNonUeN2InfoNotifyRequest {
 	r.n2InformationNotification = &n2InformationNotification
 	return r
+}
+
+// GetN2InformationNotification returns the n2InformationNotification set with N2InformationNotification, or nil if it was not set.
+func (r ApiNonUeN2InfoNotifyRequest) GetN2InformationNotification() *models.N2InformationNotification {
+	return r.n2InformationNotification
 }
 
 func (r ApiNonUeN2InfoNotifyRequest) Execute() (*http.Response, error) {

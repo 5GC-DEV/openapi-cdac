@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type TriggerSORInfoUpdateAPI interface {
@@ -59,6 +59,11 @@ type ApiUpdateSORInfoRequest struct {
 func (r ApiUpdateSORInfoRequest) SorUpdateInfo(sorUpdateInfo models.SorUpdateInfo) ApiUpdateSORInfoRequest {
 	r.sorUpdateInfo = &sorUpdateInfo
 	return r
+}
+
+// GetSorUpdateInfo returns the sorUpdateInfo set with SorUpdateInfo, or nil if it was not set.
+func (r ApiUpdateSORInfoRequest) GetSorUpdateInfo() *models.SorUpdateInfo {
+	return r.sorUpdateInfo
 }
 
 func (r ApiUpdateSORInfoRequest) Execute() (*models.SorInfo, *http.Response, error) {

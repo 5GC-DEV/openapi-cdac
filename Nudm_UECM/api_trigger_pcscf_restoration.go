@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type TriggerPCSCFRestorationAPI interface {
@@ -55,6 +55,11 @@ type ApiTriggerPCSCFRestorationRequest struct {
 func (r ApiTriggerPCSCFRestorationRequest) TriggerRequest(triggerRequest models.TriggerRequest) ApiTriggerPCSCFRestorationRequest {
 	r.triggerRequest = &triggerRequest
 	return r
+}
+
+// GetTriggerRequest returns the triggerRequest set with TriggerRequest, or nil if it was not set.
+func (r ApiTriggerPCSCFRestorationRequest) GetTriggerRequest() *models.TriggerRequest {
+	return r.triggerRequest
 }
 
 func (r ApiTriggerPCSCFRestorationRequest) Execute() (*http.Response, error) {

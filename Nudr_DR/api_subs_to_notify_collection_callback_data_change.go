@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SubsToNotifyCollectionCallbackDataChangeAPI interface {
@@ -55,6 +55,11 @@ type ApiOnDataChangeRequestBodyCallbackReferencePostRequest struct {
 func (r ApiOnDataChangeRequestBodyCallbackReferencePostRequest) Body(body models.DataChangeNotify) ApiOnDataChangeRequestBodyCallbackReferencePostRequest {
 	r.body = &body
 	return r
+}
+
+// GetBody returns the body set with Body, or nil if it was not set.
+func (r ApiOnDataChangeRequestBodyCallbackReferencePostRequest) GetBody() *models.DataChangeNotify {
+	return r.body
 }
 
 func (r ApiOnDataChangeRequestBodyCallbackReferencePostRequest) Execute() (*http.Response, error) {

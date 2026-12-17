@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ApplicationDataSubscriptionsCollectionCallbackapplicationDataChangeNotifAPI interface {
@@ -55,6 +55,11 @@ type ApiApplicationDataChangeNotifPostRequest struct {
 func (r ApiApplicationDataChangeNotifPostRequest) ApplicationDataChangeNotif(applicationDataChangeNotif []models.ApplicationDataChangeNotif) ApiApplicationDataChangeNotifPostRequest {
 	r.applicationDataChangeNotif = &applicationDataChangeNotif
 	return r
+}
+
+// GetApplicationDataChangeNotif returns the applicationDataChangeNotif set with ApplicationDataChangeNotif, or nil if it was not set.
+func (r ApiApplicationDataChangeNotifPostRequest) GetApplicationDataChangeNotif() *[]models.ApplicationDataChangeNotif {
+	return r.applicationDataChangeNotif
 }
 
 func (r ApiApplicationDataChangeNotifPostRequest) Execute() (*http.Response, error) {

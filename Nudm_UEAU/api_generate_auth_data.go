@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type GenerateAuthDataAPI interface {
@@ -59,6 +59,11 @@ type ApiGenerateAuthDataRequest struct {
 func (r ApiGenerateAuthDataRequest) AuthenticationInfoRequest(authenticationInfoRequest models.AuthenticationInfoRequest) ApiGenerateAuthDataRequest {
 	r.authenticationInfoRequest = &authenticationInfoRequest
 	return r
+}
+
+// GetAuthenticationInfoRequest returns the authenticationInfoRequest set with AuthenticationInfoRequest, or nil if it was not set.
+func (r ApiGenerateAuthDataRequest) GetAuthenticationInfoRequest() *models.AuthenticationInfoRequest {
+	return r.authenticationInfoRequest
 }
 
 func (r ApiGenerateAuthDataRequest) Execute() (*models.AuthenticationInfoResult, *http.Response, error) {

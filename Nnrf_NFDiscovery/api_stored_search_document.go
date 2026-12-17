@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type StoredSearchDocumentAPI interface {
@@ -60,6 +60,11 @@ type ApiRetrieveStoredSearchRequest struct {
 func (r ApiRetrieveStoredSearchRequest) AcceptEncoding(acceptEncoding string) ApiRetrieveStoredSearchRequest {
 	r.acceptEncoding = &acceptEncoding
 	return r
+}
+
+// GetAcceptEncoding returns the acceptEncoding set with AcceptEncoding, or nil if it was not set.
+func (r ApiRetrieveStoredSearchRequest) GetAcceptEncoding() *string {
+	return r.acceptEncoding
 }
 
 func (r ApiRetrieveStoredSearchRequest) Execute() (*models.StoredSearchResult, *http.Response, error) {

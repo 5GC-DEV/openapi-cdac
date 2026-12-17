@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SCPDomainRoutingInformationSubscriptionsCollectionCallbackScpDomainRoutingInformationChangeAPI interface {
@@ -59,10 +59,20 @@ func (r ApiOnScpDomainRoutingInformationChangePostRequest) ContentEncoding(conte
 	return r
 }
 
+// GetContentEncoding returns the contentEncoding set with ContentEncoding, or nil if it was not set.
+func (r ApiOnScpDomainRoutingInformationChangePostRequest) GetContentEncoding() *string {
+	return r.contentEncoding
+}
+
 // Notification content
 func (r ApiOnScpDomainRoutingInformationChangePostRequest) ScpDomainRoutingInfoNotification(scpDomainRoutingInfoNotification models.ScpDomainRoutingInfoNotification) ApiOnScpDomainRoutingInformationChangePostRequest {
 	r.scpDomainRoutingInfoNotification = &scpDomainRoutingInfoNotification
 	return r
+}
+
+// GetScpDomainRoutingInfoNotification returns the scpDomainRoutingInfoNotification set with ScpDomainRoutingInfoNotification, or nil if it was not set.
+func (r ApiOnScpDomainRoutingInformationChangePostRequest) GetScpDomainRoutingInfoNotification() *models.ScpDomainRoutingInfoNotification {
+	return r.scpDomainRoutingInfoNotification
 }
 
 func (r ApiOnScpDomainRoutingInformationChangePostRequest) Execute() (*http.Response, error) {

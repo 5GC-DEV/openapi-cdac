@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMSFRegistrationForNon3GPPAccessAPI interface {
@@ -59,6 +59,11 @@ type ApiNon3GppSmsfRegistrationRequest struct {
 func (r ApiNon3GppSmsfRegistrationRequest) SmsfRegistration(smsfRegistration models.SmsfRegistration) ApiNon3GppSmsfRegistrationRequest {
 	r.smsfRegistration = &smsfRegistration
 	return r
+}
+
+// GetSmsfRegistration returns the smsfRegistration set with SmsfRegistration, or nil if it was not set.
+func (r ApiNon3GppSmsfRegistrationRequest) GetSmsfRegistration() *models.SmsfRegistration {
+	return r.smsfRegistration
 }
 
 func (r ApiNon3GppSmsfRegistrationRequest) Execute() (*models.SmsfRegistration, *http.Response, error) {

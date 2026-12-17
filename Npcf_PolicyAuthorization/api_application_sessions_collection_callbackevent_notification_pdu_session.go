@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ApplicationSessionsCollectionCallbackeventNotificationPduSessionAPI interface {
@@ -56,6 +56,11 @@ type ApiEventNotificationPduSessionPduSessionPostRequest struct {
 func (r ApiEventNotificationPduSessionPduSessionPostRequest) PduSessionEventNotification(pduSessionEventNotification models.PduSessionEventNotification) ApiEventNotificationPduSessionPduSessionPostRequest {
 	r.pduSessionEventNotification = &pduSessionEventNotification
 	return r
+}
+
+// GetPduSessionEventNotification returns the pduSessionEventNotification set with PduSessionEventNotification, or nil if it was not set.
+func (r ApiEventNotificationPduSessionPduSessionPostRequest) GetPduSessionEventNotification() *models.PduSessionEventNotification {
+	return r.pduSessionEventNotification
 }
 
 func (r ApiEventNotificationPduSessionPduSessionPostRequest) Execute() (*http.Response, error) {

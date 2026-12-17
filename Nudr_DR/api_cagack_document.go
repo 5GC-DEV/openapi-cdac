@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type CAGACKDocumentAPI interface {
@@ -60,6 +60,11 @@ type ApiQueryCagAckRequest struct {
 func (r ApiQueryCagAckRequest) SupportedFeatures(supportedFeatures string) ApiQueryCagAckRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiQueryCagAckRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiQueryCagAckRequest) Execute() (*models.CagAckData, *http.Response, error) {

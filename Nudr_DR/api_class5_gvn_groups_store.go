@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type Class5GVNGroupsStoreAPI interface {
@@ -57,6 +57,11 @@ type ApiQuery5GVnGroupRequest struct {
 func (r ApiQuery5GVnGroupRequest) Gpsis(gpsis []string) ApiQuery5GVnGroupRequest {
 	r.gpsis = &gpsis
 	return r
+}
+
+// GetGpsis returns the gpsis set with Gpsis, or nil if it was not set.
+func (r ApiQuery5GVnGroupRequest) GetGpsis() *[]string {
+	return r.gpsis
 }
 
 func (r ApiQuery5GVnGroupRequest) Execute() (*map[string]models.FiveGVnGroupConfiguration, *http.Response, error) {

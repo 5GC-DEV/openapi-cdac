@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type TriggerAMFFor3GPPAccessDeregistrationAPI interface {
@@ -58,6 +58,11 @@ type ApiDeregAMFRequest struct {
 func (r ApiDeregAMFRequest) AmfDeregInfo(amfDeregInfo models.AmfDeregInfo) ApiDeregAMFRequest {
 	r.amfDeregInfo = &amfDeregInfo
 	return r
+}
+
+// GetAmfDeregInfo returns the amfDeregInfo set with AmfDeregInfo, or nil if it was not set.
+func (r ApiDeregAMFRequest) GetAmfDeregInfo() *models.AmfDeregInfo {
+	return r.amfDeregInfo
 }
 
 func (r ApiDeregAMFRequest) Execute() (*http.Response, error) {

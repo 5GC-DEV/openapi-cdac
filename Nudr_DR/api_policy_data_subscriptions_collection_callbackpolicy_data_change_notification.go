@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type PolicyDataSubscriptionsCollectionCallbackpolicyDataChangeNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiPolicyDataChangeNotificationPostRequest struct {
 func (r ApiPolicyDataChangeNotificationPostRequest) PolicyDataChangeNotification(policyDataChangeNotification []models.PolicyDataChangeNotification) ApiPolicyDataChangeNotificationPostRequest {
 	r.policyDataChangeNotification = &policyDataChangeNotification
 	return r
+}
+
+// GetPolicyDataChangeNotification returns the policyDataChangeNotification set with PolicyDataChangeNotification, or nil if it was not set.
+func (r ApiPolicyDataChangeNotificationPostRequest) GetPolicyDataChangeNotification() *[]models.PolicyDataChangeNotification {
+	return r.policyDataChangeNotification
 }
 
 func (r ApiPolicyDataChangeNotificationPostRequest) Execute() (*http.Response, error) {

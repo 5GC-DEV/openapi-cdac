@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type UPSubscribeAPI interface {
@@ -56,6 +56,11 @@ type ApiUpSubscriptionsRequest struct {
 func (r ApiUpSubscriptionsRequest) UpSubscription(upSubscription models.UpSubscription) ApiUpSubscriptionsRequest {
 	r.upSubscription = &upSubscription
 	return r
+}
+
+// GetUpSubscription returns the upSubscription set with UpSubscription, or nil if it was not set.
+func (r ApiUpSubscriptionsRequest) GetUpSubscription() *models.UpSubscription {
+	return r.upSubscription
 }
 
 func (r ApiUpSubscriptionsRequest) Execute() (*models.UpSubscription, *http.Response, error) {

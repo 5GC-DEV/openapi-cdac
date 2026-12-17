@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualPolicyDataSubscriptionDocumentAPI interface {
@@ -248,6 +248,11 @@ type ApiReplaceIndividualPolicyDataSubscriptionRequest struct {
 func (r ApiReplaceIndividualPolicyDataSubscriptionRequest) PolicyDataSubscription(policyDataSubscription models.PolicyDataSubscription) ApiReplaceIndividualPolicyDataSubscriptionRequest {
 	r.policyDataSubscription = &policyDataSubscription
 	return r
+}
+
+// GetPolicyDataSubscription returns the policyDataSubscription set with PolicyDataSubscription, or nil if it was not set.
+func (r ApiReplaceIndividualPolicyDataSubscriptionRequest) GetPolicyDataSubscription() *models.PolicyDataSubscription {
+	return r.policyDataSubscription
 }
 
 func (r ApiReplaceIndividualPolicyDataSubscriptionRequest) Execute() (*models.PolicyDataSubscription, *http.Response, error) {

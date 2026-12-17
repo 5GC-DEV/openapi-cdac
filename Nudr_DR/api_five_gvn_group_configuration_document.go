@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type FiveGVnGroupConfigurationDocumentAPI interface {
@@ -59,6 +59,11 @@ type ApiCreate5GVnGroupRequest struct {
 func (r ApiCreate5GVnGroupRequest) FiveGVnGroupConfiguration(fiveGVnGroupConfiguration models.FiveGVnGroupConfiguration) ApiCreate5GVnGroupRequest {
 	r.fiveGVnGroupConfiguration = &fiveGVnGroupConfiguration
 	return r
+}
+
+// GetFiveGVnGroupConfiguration returns the fiveGVnGroupConfiguration set with FiveGVnGroupConfiguration, or nil if it was not set.
+func (r ApiCreate5GVnGroupRequest) GetFiveGVnGroupConfiguration() *models.FiveGVnGroupConfiguration {
+	return r.fiveGVnGroupConfiguration
 }
 
 func (r ApiCreate5GVnGroupRequest) Execute() (*models.FiveGVnGroupConfiguration, *http.Response, error) {

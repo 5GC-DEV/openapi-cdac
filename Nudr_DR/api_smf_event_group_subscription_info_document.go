@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMFEventGroupSubscriptionInfoDocumentAPI interface {
@@ -61,6 +61,11 @@ type ApiCreateSmfGroupSubscriptionsRequest struct {
 func (r ApiCreateSmfGroupSubscriptionsRequest) SmfSubscriptionInfo(smfSubscriptionInfo models.SmfSubscriptionInfo) ApiCreateSmfGroupSubscriptionsRequest {
 	r.smfSubscriptionInfo = &smfSubscriptionInfo
 	return r
+}
+
+// GetSmfSubscriptionInfo returns the smfSubscriptionInfo set with SmfSubscriptionInfo, or nil if it was not set.
+func (r ApiCreateSmfGroupSubscriptionsRequest) GetSmfSubscriptionInfo() *models.SmfSubscriptionInfo {
+	return r.smfSubscriptionInfo
 }
 
 func (r ApiCreateSmfGroupSubscriptionsRequest) Execute() (*models.SmfSubscriptionInfo, *http.Response, error) {

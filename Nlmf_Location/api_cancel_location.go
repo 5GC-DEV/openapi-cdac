@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type CancelLocationAPI interface {
@@ -55,6 +55,11 @@ type ApiCancelLocationRequest struct {
 func (r ApiCancelLocationRequest) CancelLocData(cancelLocData models.CancelLocData) ApiCancelLocationRequest {
 	r.cancelLocData = &cancelLocData
 	return r
+}
+
+// GetCancelLocData returns the cancelLocData set with CancelLocData, or nil if it was not set.
+func (r ApiCancelLocationRequest) GetCancelLocData() *models.CancelLocData {
+	return r.cancelLocData
 }
 
 func (r ApiCancelLocationRequest) Execute() (*http.Response, error) {

@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualAppliedBDTPolicyDataDocumentAPI interface {
@@ -84,6 +84,11 @@ type ApiCreateIndividualAppliedBdtPolicyDataRequest struct {
 func (r ApiCreateIndividualAppliedBdtPolicyDataRequest) BdtPolicyDataAD(bdtPolicyDataAD models.BdtPolicyDataAD) ApiCreateIndividualAppliedBdtPolicyDataRequest {
 	r.bdtPolicyDataAD = &bdtPolicyDataAD
 	return r
+}
+
+// GetBdtPolicyDataAD returns the bdtPolicyDataAD set with BdtPolicyDataAD, or nil if it was not set.
+func (r ApiCreateIndividualAppliedBdtPolicyDataRequest) GetBdtPolicyDataAD() *models.BdtPolicyDataAD {
+	return r.bdtPolicyDataAD
 }
 
 func (r ApiCreateIndividualAppliedBdtPolicyDataRequest) Execute() (*models.BdtPolicyDataAD, *http.Response, error) {
@@ -505,6 +510,11 @@ type ApiUpdateIndividualAppliedBdtPolicyDataRequest struct {
 func (r ApiUpdateIndividualAppliedBdtPolicyDataRequest) BdtPolicyDataPatchAD(bdtPolicyDataPatchAD models.BdtPolicyDataPatchAD) ApiUpdateIndividualAppliedBdtPolicyDataRequest {
 	r.bdtPolicyDataPatchAD = &bdtPolicyDataPatchAD
 	return r
+}
+
+// GetBdtPolicyDataPatchAD returns the bdtPolicyDataPatchAD set with BdtPolicyDataPatchAD, or nil if it was not set.
+func (r ApiUpdateIndividualAppliedBdtPolicyDataRequest) GetBdtPolicyDataPatchAD() *models.BdtPolicyDataPatchAD {
+	return r.bdtPolicyDataPatchAD
 }
 
 func (r ApiUpdateIndividualAppliedBdtPolicyDataRequest) Execute() (*models.BdtPolicyDataAD, *http.Response, error) {

@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type NWDAFEventsSubscriptionsCollectionAPI interface {
@@ -56,6 +56,11 @@ type ApiCreateNWDAFEventsSubscriptionRequest struct {
 func (r ApiCreateNWDAFEventsSubscriptionRequest) NnwdafEventsSubscription(nnwdafEventsSubscription models.NnwdafEventsSubscription) ApiCreateNWDAFEventsSubscriptionRequest {
 	r.nnwdafEventsSubscription = &nnwdafEventsSubscription
 	return r
+}
+
+// GetNnwdafEventsSubscription returns the nnwdafEventsSubscription set with NnwdafEventsSubscription, or nil if it was not set.
+func (r ApiCreateNWDAFEventsSubscriptionRequest) GetNnwdafEventsSubscription() *models.NnwdafEventsSubscription {
+	return r.nnwdafEventsSubscription
 }
 
 func (r ApiCreateNWDAFEventsSubscriptionRequest) Execute() (*models.NnwdafEventsSubscription, *http.Response, error) {

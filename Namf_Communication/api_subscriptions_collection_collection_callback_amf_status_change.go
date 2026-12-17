@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SubscriptionsCollectionCollectionCallbackAmfStatusChangeAPI interface {
@@ -56,6 +56,11 @@ type ApiAmfStatusChangeNotifyOnSubscriptionUpdateRequest struct {
 func (r ApiAmfStatusChangeNotifyOnSubscriptionUpdateRequest) AmfStatusChangeNotification(amfStatusChangeNotification models.AmfStatusChangeNotification) ApiAmfStatusChangeNotifyOnSubscriptionUpdateRequest {
 	r.amfStatusChangeNotification = &amfStatusChangeNotification
 	return r
+}
+
+// GetAmfStatusChangeNotification returns the amfStatusChangeNotification set with AmfStatusChangeNotification, or nil if it was not set.
+func (r ApiAmfStatusChangeNotifyOnSubscriptionUpdateRequest) GetAmfStatusChangeNotification() *models.AmfStatusChangeNotification {
+	return r.amfStatusChangeNotification
 }
 
 func (r ApiAmfStatusChangeNotifyOnSubscriptionUpdateRequest) Execute() (*http.Response, error) {

@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualInfluenceDataSubscriptionDocumentAPI interface {
@@ -461,6 +461,11 @@ type ApiReplaceIndividualInfluenceDataSubscriptionRequest struct {
 func (r ApiReplaceIndividualInfluenceDataSubscriptionRequest) TrafficInfluSub(trafficInfluSub models.TrafficInfluSub) ApiReplaceIndividualInfluenceDataSubscriptionRequest {
 	r.trafficInfluSub = &trafficInfluSub
 	return r
+}
+
+// GetTrafficInfluSub returns the trafficInfluSub set with TrafficInfluSub, or nil if it was not set.
+func (r ApiReplaceIndividualInfluenceDataSubscriptionRequest) GetTrafficInfluSub() *models.TrafficInfluSub {
+	return r.trafficInfluSub
 }
 
 func (r ApiReplaceIndividualInfluenceDataSubscriptionRequest) Execute() (*models.TrafficInfluSub, *http.Response, error) {

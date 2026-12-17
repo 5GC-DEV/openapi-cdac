@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type IndividualServiceParameterDataDocumentAPI interface {
@@ -84,6 +84,11 @@ type ApiCreateOrReplaceServiceParameterDataRequest struct {
 func (r ApiCreateOrReplaceServiceParameterDataRequest) ServiceParameterData(serviceParameterData models.ServiceParameterData) ApiCreateOrReplaceServiceParameterDataRequest {
 	r.serviceParameterData = &serviceParameterData
 	return r
+}
+
+// GetServiceParameterData returns the serviceParameterData set with ServiceParameterData, or nil if it was not set.
+func (r ApiCreateOrReplaceServiceParameterDataRequest) GetServiceParameterData() *models.ServiceParameterData {
+	return r.serviceParameterData
 }
 
 func (r ApiCreateOrReplaceServiceParameterDataRequest) Execute() (*models.ServiceParameterData, *http.Response, error) {
@@ -505,6 +510,11 @@ type ApiUpdateIndividualServiceParameterDataRequest struct {
 func (r ApiUpdateIndividualServiceParameterDataRequest) ServiceParameterDataPatch(serviceParameterDataPatch models.ServiceParameterDataPatch) ApiUpdateIndividualServiceParameterDataRequest {
 	r.serviceParameterDataPatch = &serviceParameterDataPatch
 	return r
+}
+
+// GetServiceParameterDataPatch returns the serviceParameterDataPatch set with ServiceParameterDataPatch, or nil if it was not set.
+func (r ApiUpdateIndividualServiceParameterDataRequest) GetServiceParameterDataPatch() *models.ServiceParameterDataPatch {
+	return r.serviceParameterDataPatch
 }
 
 func (r ApiUpdateIndividualServiceParameterDataRequest) Execute() (*models.ServiceParameterData, *http.Response, error) {

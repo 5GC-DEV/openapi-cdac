@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type InfluenceDataSubscriptionsCollectionCallbacktrafficInfluenceDataChangeNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiTrafficInfluenceDataChangeNotificationPostRequest struct {
 func (r ApiTrafficInfluenceDataChangeNotificationPostRequest) ApplicationDataInfluenceDataSubsToNotifyPostRequestInner(applicationDataInfluenceDataSubsToNotifyPostRequestInner []models.ApplicationDataInfluenceDataSubsToNotifyPostRequestInner) ApiTrafficInfluenceDataChangeNotificationPostRequest {
 	r.applicationDataInfluenceDataSubsToNotifyPostRequestInner = &applicationDataInfluenceDataSubsToNotifyPostRequestInner
 	return r
+}
+
+// GetApplicationDataInfluenceDataSubsToNotifyPostRequestInner returns the applicationDataInfluenceDataSubsToNotifyPostRequestInner set with ApplicationDataInfluenceDataSubsToNotifyPostRequestInner, or nil if it was not set.
+func (r ApiTrafficInfluenceDataChangeNotificationPostRequest) GetApplicationDataInfluenceDataSubsToNotifyPostRequestInner() *[]models.ApplicationDataInfluenceDataSubsToNotifyPostRequestInner {
+	return r.applicationDataInfluenceDataSubsToNotifyPostRequestInner
 }
 
 func (r ApiTrafficInfluenceDataChangeNotificationPostRequest) Execute() (*http.Response, error) {

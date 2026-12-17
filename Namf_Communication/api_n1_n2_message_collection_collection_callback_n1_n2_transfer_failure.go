@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type N1N2MessageCollectionCollectionCallbackN1N2TransferFailureAPI interface {
@@ -56,6 +56,11 @@ type ApiN1N2TransferFailureNotificationRequest struct {
 func (r ApiN1N2TransferFailureNotificationRequest) N1N2MsgTxfrFailureNotification(n1N2MsgTxfrFailureNotification models.N1N2MsgTxfrFailureNotification) ApiN1N2TransferFailureNotificationRequest {
 	r.n1N2MsgTxfrFailureNotification = &n1N2MsgTxfrFailureNotification
 	return r
+}
+
+// GetN1N2MsgTxfrFailureNotification returns the n1N2MsgTxfrFailureNotification set with N1N2MsgTxfrFailureNotification, or nil if it was not set.
+func (r ApiN1N2TransferFailureNotificationRequest) GetN1N2MsgTxfrFailureNotification() *models.N1N2MsgTxfrFailureNotification {
+	return r.n1N2MsgTxfrFailureNotification
 }
 
 func (r ApiN1N2TransferFailureNotificationRequest) Execute() (*http.Response, error) {

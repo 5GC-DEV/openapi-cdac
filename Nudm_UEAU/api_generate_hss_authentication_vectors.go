@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type GenerateHSSAuthenticationVectorsAPI interface {
@@ -61,6 +61,11 @@ type ApiGenerateAvRequest struct {
 func (r ApiGenerateAvRequest) HssAuthenticationInfoRequest(hssAuthenticationInfoRequest models.HssAuthenticationInfoRequest) ApiGenerateAvRequest {
 	r.hssAuthenticationInfoRequest = &hssAuthenticationInfoRequest
 	return r
+}
+
+// GetHssAuthenticationInfoRequest returns the hssAuthenticationInfoRequest set with HssAuthenticationInfoRequest, or nil if it was not set.
+func (r ApiGenerateAvRequest) GetHssAuthenticationInfoRequest() *models.HssAuthenticationInfoRequest {
+	return r.hssAuthenticationInfoRequest
 }
 
 func (r ApiGenerateAvRequest) Execute() (*models.HssAuthenticationInfoResult, *http.Response, error) {

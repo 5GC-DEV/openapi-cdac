@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type AMPolicyAssociationsCollectionAPI interface {
@@ -56,6 +56,11 @@ type ApiCreateIndividualAMPolicyAssociationRequest struct {
 func (r ApiCreateIndividualAMPolicyAssociationRequest) PolicyAssociationRequest(policyAssociationRequest models.PolicyAssociationRequest) ApiCreateIndividualAMPolicyAssociationRequest {
 	r.policyAssociationRequest = &policyAssociationRequest
 	return r
+}
+
+// GetPolicyAssociationRequest returns the policyAssociationRequest set with PolicyAssociationRequest, or nil if it was not set.
+func (r ApiCreateIndividualAMPolicyAssociationRequest) GetPolicyAssociationRequest() *models.PolicyAssociationRequest {
+	return r.policyAssociationRequest
 }
 
 func (r ApiCreateIndividualAMPolicyAssociationRequest) Execute() (*models.PolicyAssociation, *http.Response, error) {

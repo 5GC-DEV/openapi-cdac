@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ParameterUpdateInTheSMFRegistrationAPI interface {
@@ -64,10 +64,20 @@ func (r ApiUpdateSmfRegistrationRequest) SmfRegistrationModification(smfRegistra
 	return r
 }
 
+// GetSmfRegistrationModification returns the smfRegistrationModification set with SmfRegistrationModification, or nil if it was not set.
+func (r ApiUpdateSmfRegistrationRequest) GetSmfRegistrationModification() *models.SmfRegistrationModification {
+	return r.smfRegistrationModification
+}
+
 // Features required to be supported by the target NF
 func (r ApiUpdateSmfRegistrationRequest) SupportedFeatures(supportedFeatures string) ApiUpdateSmfRegistrationRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiUpdateSmfRegistrationRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiUpdateSmfRegistrationRequest) Execute() (*models.PatchResult, *http.Response, error) {

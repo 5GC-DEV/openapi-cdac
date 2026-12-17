@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type AMFRegistrationForNon3GPPAccessAPI interface {
@@ -59,6 +59,11 @@ type ApiNon3GppRegistrationRequest struct {
 func (r ApiNon3GppRegistrationRequest) AmfNon3GppAccessRegistration(amfNon3GppAccessRegistration models.AmfNon3GppAccessRegistration) ApiNon3GppRegistrationRequest {
 	r.amfNon3GppAccessRegistration = &amfNon3GppAccessRegistration
 	return r
+}
+
+// GetAmfNon3GppAccessRegistration returns the amfNon3GppAccessRegistration set with AmfNon3GppAccessRegistration, or nil if it was not set.
+func (r ApiNon3GppRegistrationRequest) GetAmfNon3GppAccessRegistration() *models.AmfNon3GppAccessRegistration {
+	return r.amfNon3GppAccessRegistration
 }
 
 func (r ApiNon3GppRegistrationRequest) Execute() (*models.AmfNon3GppAccessRegistration, *http.Response, error) {

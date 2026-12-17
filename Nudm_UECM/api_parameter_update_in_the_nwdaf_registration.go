@@ -26,8 +26,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type ParameterUpdateInTheNWDAFRegistrationAPI interface {
@@ -64,10 +64,20 @@ func (r ApiUpdateNwdafRegistrationRequest) NwdafRegistrationModification(nwdafRe
 	return r
 }
 
+// GetNwdafRegistrationModification returns the nwdafRegistrationModification set with NwdafRegistrationModification, or nil if it was not set.
+func (r ApiUpdateNwdafRegistrationRequest) GetNwdafRegistrationModification() *models.NwdafRegistrationModification {
+	return r.nwdafRegistrationModification
+}
+
 // Supported Features
 func (r ApiUpdateNwdafRegistrationRequest) SupportedFeatures(supportedFeatures string) ApiUpdateNwdafRegistrationRequest {
 	r.supportedFeatures = &supportedFeatures
 	return r
+}
+
+// GetSupportedFeatures returns the supportedFeatures set with SupportedFeatures, or nil if it was not set.
+func (r ApiUpdateNwdafRegistrationRequest) GetSupportedFeatures() *string {
+	return r.supportedFeatures
 }
 
 func (r ApiUpdateNwdafRegistrationRequest) Execute() (*models.UpdateNwdafRegistration200Response, *http.Response, error) {

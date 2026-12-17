@@ -25,8 +25,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 )
 
 type SMFSmfRegistrationCallbackderegistrationNotificationAPI interface {
@@ -55,6 +55,11 @@ type ApiDeregistrationNotificationRequestBodyDeregCallbackUriPostRequest struct 
 func (r ApiDeregistrationNotificationRequestBodyDeregCallbackUriPostRequest) DeregistrationData(deregistrationData models.DeregistrationData) ApiDeregistrationNotificationRequestBodyDeregCallbackUriPostRequest {
 	r.deregistrationData = &deregistrationData
 	return r
+}
+
+// GetDeregistrationData returns the deregistrationData set with DeregistrationData, or nil if it was not set.
+func (r ApiDeregistrationNotificationRequestBodyDeregCallbackUriPostRequest) GetDeregistrationData() *models.DeregistrationData {
+	return r.deregistrationData
 }
 
 func (r ApiDeregistrationNotificationRequestBodyDeregCallbackUriPostRequest) Execute() (*http.Response, error) {
