@@ -15,7 +15,7 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/5GC-DEV/openapi-cdac/v2/logger"
+	"github.com/omec-project/openapi/v2/logger"
 	"go.uber.org/zap"
 )
 

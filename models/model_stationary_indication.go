@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"slices"
 
-	"github.com/5GC-DEV/openapi-cdac/v2"
+	"github.com/omec-project/openapi/v2"
 )
 
 // StationaryIndication Represents the stationarity of the UE. Possible values are: - STATIONARY: Identifies the UE is stationary - MOBILE: Identifies the UE is mobile

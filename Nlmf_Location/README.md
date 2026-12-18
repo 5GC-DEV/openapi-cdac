@@ -31,7 +31,7 @@ go mod tidy
 Put the package under your project folder and add the following in import:
 
 ```go
-import Nlmf_Location "github.com/5GC-DEV/openapi-cdac/Nlmf_Location"
+import Nlmf_Location "github.com/omec-project/openapi/Nlmf_Location"
 ```
 
 To use a proxy, set the environment variable `HTTP_PROXY`:
