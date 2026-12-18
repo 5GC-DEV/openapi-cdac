@@ -22,7 +22,7 @@ import (
 	"encoding/json"
 	"slices"
 
-	"github.com/omec-project/openapi/v2"
+	"github.com/5GC-DEV/openapi-cdac/v2"
 )
 
 // BatteryIndicationCp Represents the type of power consumption. Possible values are: - BATTERY_RECHARGE: UE powered with rechargeable battery. - BATTERY_REPLACE: UE powered with replaceable battery. - BATTERY_NO_RECHARGE: UE powered with no rechargeable battery. - BATTERY_NO_REPLACE: UE powered with no replaceable battery. - NO_BATTERY: UE not battery powered.

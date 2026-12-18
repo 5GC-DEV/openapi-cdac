@@ -6,9 +6,9 @@ package nrfclient_test
 import (
 	"context"
 
-	"github.com/omec-project/openapi/v2/models"
-	"github.com/omec-project/openapi/v2/nrfclient"
-	"github.com/omec-project/openapi/v2/nrfregistration"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2/nrfclient"
+	"github.com/5GC-DEV/openapi-cdac/v2/nrfregistration"
 )
 
 // An NF keeps its own profile builder and its own record of the NF instance ID, and plugs the

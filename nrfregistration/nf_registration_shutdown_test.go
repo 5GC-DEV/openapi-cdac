@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/5GC-DEV/openapi-cdac/v2/models"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )

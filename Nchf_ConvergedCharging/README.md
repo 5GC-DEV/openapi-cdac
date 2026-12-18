@@ -30,7 +30,7 @@ go mod tidy
 Put the package under your project folder and add the following in import:
 
 ```go
-import Nchf_ConvergedCharging "github.com/omec-project/openapi/v2/Nchf_ConvergedCharging"
+import Nchf_ConvergedCharging "github.com/5GC-DEV/openapi-cdac/v2/Nchf_ConvergedCharging"
 ```
 
 To use a proxy, set the environment variable `HTTP_PROXY`:
