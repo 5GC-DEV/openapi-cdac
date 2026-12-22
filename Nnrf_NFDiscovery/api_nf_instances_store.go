@@ -20,6 +20,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 
 	"github.com/antihax/optional"
 
@@ -114,7 +115,7 @@ type SearchNFInstancesParamOpts struct {
 }
 
 func (a *NFInstancesStoreApiService) SearchNFInstances(ctx context.Context, targetNfType models.NfType, requesterNfType models.NfType, localVarOptionals *SearchNFInstancesParamOpts) (models.SearchResult, *http.Response, error) {
-	logger.OpenapiLog.Debugln("Entering SearchNFInstances")
+	logger.OpenapiLog.Infoln("Entering SearchNFInstances")
 	var (
 		localVarHTTPMethod   = strings.ToUpper("Get")
 		localVarPostBody     interface{}
@@ -247,7 +248,10 @@ func (a *NFInstancesStoreApiService) SearchNFInstances(ctx context.Context, targ
 		localVarHeaderParams["If-None-Match"] = openapi.ParameterToString(localVarOptionals.IfNoneMatch.Value(), "")
 	}
 
+	prepareRequestStart := time.Now()
 	r, err := openapi.PrepareRequest(ctx, a.client.cfg, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, localVarFormFileName, localVarFileName, localVarFileBytes)
+	prepareRequestDuration := time.Since(prepareRequestStart)
+	logger.OpenapiLog.Infof("PrepareRequest execution time: %v", prepareRequestDuration)
 	if err != nil {
 		fmt.Printf("PrepareRequest failed: %+v", err)
 		return localVarReturnValue, nil, err

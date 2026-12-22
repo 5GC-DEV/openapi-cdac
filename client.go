@@ -599,6 +599,8 @@ func PrepareRequest(
 	fileName string,
 	fileBytes []byte,
 ) (localVarRequest *http.Request, err error) {
+	t0 := time.Now()
+	logger.OpenapiLog.Infof("[TIMING] PrepareRequest START %s %s", method, path)
 	var body *bytes.Buffer
 
 	// Detect postBody type and post.
@@ -632,10 +634,15 @@ func PrepareRequest(
 		body = &bytes.Buffer{}
 		w := multipart.NewWriter(body)
 
+		loopStart := time.Now()
+		logger.OpenapiLog.Infof("[TIMING] formParams-loop START path=%s params=%d", path, len(formParams))
+
 		for k, v := range formParams {
 			for _, iv := range v {
 				if strings.HasPrefix(k, "@") { // file
+					t := time.Now()
 					err = addFile(w, k[1:], iv)
+					logger.OpenapiLog.Infof("[TIMING] formParams file key=%s took=%s", k, time.Since(t))
 					if err != nil {
 						return nil, err
 					}
@@ -644,6 +651,7 @@ func PrepareRequest(
 				}
 			}
 		}
+		logger.OpenapiLog.Infof("[TIMING] formParams-loop END path=%s total=%s", path, time.Since(loopStart))
 		if len(fileBytes) > 0 && fileName != "" {
 			w.Boundary()
 			//_, fileNm := filepath.Split(fileName)
@@ -673,6 +681,7 @@ func PrepareRequest(
 		// Set Content-Length
 		headerParams["Content-Length"] = fmt.Sprintf("%d", body.Len())
 	}
+	logger.OpenapiLog.Infof("[TIMING] PrepareRequest body-built %s took=%s", path, time.Since(t0))
 
 	// Setup path and query parameters
 	url, err := url.Parse(path)
@@ -680,7 +689,7 @@ func PrepareRequest(
 		return nil, err
 	}
 
-	logger.OpenapiLog.Infof("OpenAPI URL: ", url)
+	logger.OpenapiLog.Info("OpenAPI URL: ", url)
 	// Adding Query Param
 	query := url.Query()
 	for k, v := range queryParams {
@@ -718,6 +727,7 @@ func PrepareRequest(
 
 	// Add the user agent to the request.
 	localVarRequest.Header.Add("User-Agent", cfg.UserAgent())
+	logger.OpenapiLog.Infof("[TIMING] PrepareRequest request-built %s took=%s", path, time.Since(t0))
 
 	if ctx != nil {
 		// add context to the request
@@ -728,11 +738,12 @@ func PrepareRequest(
 		// OAuth2 authentication
 		if tok, ok := ctx.Value(ContextOAuth2).(oauth2.TokenSource); ok {
 			// We were able to grab an oauth2 token from the context
+			tokStart := time.Now()
 			var latestToken *oauth2.Token
 			if latestToken, err = tok.Token(); err != nil {
 				return nil, err
 			}
-
+			logger.OpenapiLog.Infof("[TIMING] PrepareRequest oauth-token %s took=%s", path, time.Since(tokStart))
 			latestToken.SetAuthHeader(localVarRequest)
 		}
 
@@ -750,7 +761,7 @@ func PrepareRequest(
 	for header, value := range cfg.DefaultHeader() {
 		localVarRequest.Header.Add(header, value)
 	}
-
+	logger.OpenapiLog.Infof("[TIMING] PrepareRequest END %s total=%s", path, time.Since(t0))
 	return localVarRequest, nil
 }
 
@@ -925,20 +936,47 @@ func Deserialize(v interface{}, b []byte, contentType string) (err error) {
 	}
 }
 
-// add a file to the multipart request
+// // add a file to the multipart request
+// func addFile(w *multipart.Writer, fieldName, path string) error {
+// 	file, err := os.Open(path)
+// 	if err != nil {
+// 		return err
+// 	}
+// 	defer file.Close()
+
+// 	part, err := w.CreateFormFile(fieldName, filepath.Base(path))
+// 	if err != nil {
+// 		return err
+// 	}
+// 	_, err = io.Copy(part, file)
+
+// 	return err
+// }
+
 func addFile(w *multipart.Writer, fieldName, path string) error {
+	t0 := time.Now()
+	logger.OpenapiLog.Infof("[TIMING] addFile START field=%s path=%s", fieldName, path)
+
+	t := time.Now()
 	file, err := os.Open(path)
 	if err != nil {
+		logger.OpenapiLog.Infof("[TIMING] addFile END field=%s open-failed took=%s", fieldName, time.Since(t0))
 		return err
 	}
 	defer file.Close()
+	logger.OpenapiLog.Infof("[TIMING] addFile open field=%s took=%s", fieldName, time.Since(t))
 
 	part, err := w.CreateFormFile(fieldName, filepath.Base(path))
 	if err != nil {
+		logger.OpenapiLog.Infof("[TIMING] addFile END field=%s create-failed took=%s", fieldName, time.Since(t0))
 		return err
 	}
-	_, err = io.Copy(part, file)
 
+	t = time.Now()
+	n, err := io.Copy(part, file)
+	logger.OpenapiLog.Infof("[TIMING] addFile copy field=%s bytes=%d took=%s", fieldName, n, time.Since(t))
+
+	logger.OpenapiLog.Infof("[TIMING] addFile END field=%s total=%s err=%v", fieldName, time.Since(t0), err)
 	return err
 }
 

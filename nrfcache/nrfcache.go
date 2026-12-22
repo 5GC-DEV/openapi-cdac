@@ -139,31 +139,103 @@ type NrfCache struct {
 
 // handleLookup - Checks if the cache has nf cache entry corresponding to the parameters specified.
 // If entry does not exist, perform nrf discovery query. To avoid concurrency issues,
-// nrf discovery query is mutex protected.
+// // nrf discovery query is mutex protected.
+// func (c *NrfCache) handleLookup(nrfUri string, targetNfType, requestNfType models.NfType, param *Nnrf_NFDiscovery.SearchNFInstancesParamOpts) (models.SearchResult, error) {
+// 	var searchResult models.SearchResult
+// 	var err error
+
+// 	c.mutex.RLock()
+// 	searchResult.NfInstances = c.get(param)
+// 	c.mutex.RUnlock()
+
+// 	if len(searchResult.NfInstances) == 0 {
+// 		logger.NrfcacheLog.Warnf("cache miss for nftype %s", targetNfType)
+// 		c.mutex.Lock()
+// 		defer c.mutex.Unlock()
+// 		searchResult.NfInstances = c.get(param)
+// 		if len(searchResult.NfInstances) == 0 {
+// 			searchResult, err = c.nrfDiscoveryQueryCb(nrfUri, targetNfType, requestNfType, param)
+// 			if err != nil {
+// 				return searchResult, err
+// 			}
+
+// 			for i := 0; i < len(searchResult.NfInstances); i++ {
+// 				c.set(&searchResult.NfInstances[i], time.Duration(searchResult.ValidityPeriod))
+// 			}
+// 		}
+// 	}
+// 	return searchResult, err
+// }
+
 func (c *NrfCache) handleLookup(nrfUri string, targetNfType, requestNfType models.NfType, param *Nnrf_NFDiscovery.SearchNFInstancesParamOpts) (models.SearchResult, error) {
+	t0 := time.Now()
+	id := "none" // the PCF query has no SUPI
+	if param != nil && param.Supi.IsSet() {
+		id = param.Supi.Value()
+	}
+	logger.NrfcacheLog.Infof("[TIMING] handleLookup START supi=%s nftype=%s", id, targetNfType)
+
 	var searchResult models.SearchResult
 	var err error
 
+	// 1. Read lock + lookup
+	t := time.Now()
 	c.mutex.RLock()
+	rlockWait := time.Since(t)
+	t = time.Now()
 	searchResult.NfInstances = c.get(param)
+	getDur := time.Since(t)
 	c.mutex.RUnlock()
 
-	if len(searchResult.NfInstances) == 0 {
-		logger.NrfcacheLog.Warnf("cache miss for nftype %s", targetNfType)
-		c.mutex.Lock()
-		defer c.mutex.Unlock()
-		searchResult.NfInstances = c.get(param)
-		if len(searchResult.NfInstances) == 0 {
-			searchResult, err = c.nrfDiscoveryQueryCb(nrfUri, targetNfType, requestNfType, param)
-			if err != nil {
-				return searchResult, err
-			}
-
-			for i := 0; i < len(searchResult.NfInstances); i++ {
-				c.set(&searchResult.NfInstances[i], time.Duration(searchResult.ValidityPeriod))
-			}
-		}
+	if len(searchResult.NfInstances) > 0 {
+		logger.NrfcacheLog.Infof("[TIMING] handleLookup END supi=%s result=HIT rlock-wait=%s get=%s total=%s",
+			id, rlockWait, getDur, time.Since(t0))
+		return searchResult, err
 	}
+
+	// 2. Miss: take the write lock
+	logger.NrfcacheLog.Warnf("cache miss for nftype %s", targetNfType)
+	logger.NrfcacheLog.Infof("[TIMING] handleLookup MISS supi=%s rlock-wait=%s get=%s", id, rlockWait, getDur)
+
+	t = time.Now()
+	c.mutex.Lock()
+	wlockWait := time.Since(t)
+	lockAcquired := time.Now()
+	defer c.mutex.Unlock()
+	logger.NrfcacheLog.Infof("[TIMING] handleLookup wlock-acquired supi=%s wlock-wait=%s", id, wlockWait)
+
+	// 3. Second check under the write lock
+	t = time.Now()
+	searchResult.NfInstances = c.get(param)
+	get2Dur := time.Since(t)
+
+	if len(searchResult.NfInstances) == 0 {
+		// 4. NRF query while holding the lock
+		t = time.Now()
+		searchResult, err = c.nrfDiscoveryQueryCb(nrfUri, targetNfType, requestNfType, param)
+		nrfDur := time.Since(t)
+		if err != nil {
+			logger.NrfcacheLog.Infof("[TIMING] handleLookup END supi=%s result=NRF-ERROR wlock-wait=%s nrf-query=%s lock-held=%s total=%s err=%v",
+				id, wlockWait, nrfDur, time.Since(lockAcquired), time.Since(t0), err)
+			return searchResult, err
+		}
+
+		// 5. Store results
+		t = time.Now()
+		for i := 0; i < len(searchResult.NfInstances); i++ {
+			c.set(&searchResult.NfInstances[i], time.Duration(searchResult.ValidityPeriod))
+		}
+		setDur := time.Since(t)
+
+		logger.NrfcacheLog.Infof("[TIMING] handleLookup END supi=%s result=NRF-QUERY wlock-wait=%s get2=%s nrf-query=%s set=%s lock-held=%s total=%s validity=%d stored=%d cacheSize=%d",
+			id, wlockWait, get2Dur, nrfDur, setDur, time.Since(lockAcquired), time.Since(t0),
+			searchResult.ValidityPeriod, len(searchResult.NfInstances), len(c.cache))
+		return searchResult, err
+	}
+
+	// Another goroutine filled the cache while this one waited for the write lock
+	logger.NrfcacheLog.Infof("[TIMING] handleLookup END supi=%s result=HIT-AFTER-WAIT wlock-wait=%s get2=%s total=%s",
+		id, wlockWait, get2Dur, time.Since(t0))
 	return searchResult, err
 }
 
